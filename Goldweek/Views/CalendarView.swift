@@ -961,6 +961,10 @@ struct DayCell: View {
                 .font(.system(isWide ? .title3 : .body, weight: (isToday || isRecommended) ? .bold : .regular))
                 .foregroundStyle(textColor)
                 .underline(differentiateWithoutColor && (isHoliday || isHomeHoliday) && !isSelected)
+                // 일곱 칸 격자라 칸 너비는 늘릴 수 없다. 아주 큰 글자에서는 '…'로 자르지 않고
+                // 칸에 들어갈 만큼만 줄여 날짜를 끝까지 읽히게 한다.
+                .lineLimit(1)
+                .minimumScaleFactor(0.4)
                 .offset(y: secondaryDay == nil ? 0 : (isWide ? -7 : -5))
 
             if let secondaryDay {

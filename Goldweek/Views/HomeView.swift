@@ -2418,15 +2418,17 @@ struct BurnoutPaceCard: View {
     private var paceSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             // 범례 — 라벨/값은 트랙에서 분리해 좌·우로 배치(겹침 방지)
-            HStack(alignment: .top, spacing: 8) {
-                paceLegend(label: Strings.paceYearProgressLabel,
-                           value: "\(Int(yearProgress * 100))%",
-                           color: Color(.systemGray),
-                           usesNowMarker: true)
-                Spacer(minLength: 12)
-                paceLegend(label: Strings.paceUsageLabel,
-                           value: "\(Int(usageProgress * 100))%",
-                           color: paceColor)
+            // 한 줄에 둘이 안 들어가면(큰 글자) 위아래로 세운다 — 글자가 한 자씩 꺾이지 않게
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 8) {
+                    yearLegend
+                    Spacer(minLength: 12)
+                    usageLegend
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    yearLegend
+                    usageLegend
+                }
             }
 
             // 단일 연간 축 + 두 핀 (텍스트 없이 마커만)
@@ -2466,6 +2468,19 @@ struct BurnoutPaceCard: View {
             }
             .frame(height: 22)
         }
+    }
+
+    private var yearLegend: some View {
+        paceLegend(label: Strings.paceYearProgressLabel,
+                   value: "\(Int(yearProgress * 100))%",
+                   color: Color(.systemGray),
+                   usesNowMarker: true)
+    }
+
+    private var usageLegend: some View {
+        paceLegend(label: Strings.paceUsageLabel,
+                   value: "\(Int(usageProgress * 100))%",
+                   color: paceColor)
     }
 
     private func paceLegend(label: String, value: String, color: Color, usesNowMarker: Bool = false) -> some View {
