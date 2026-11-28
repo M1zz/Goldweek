@@ -579,6 +579,14 @@ struct HomeOfferCard: View {
     let title: String
     let onChoose: (Bool) -> Void
 
+    @ViewBuilder
+    private var offerButtons: some View {
+        Button(Strings.homeOfferYes) { onChoose(true) }
+            .buttonStyle(.borderedProminent)
+        Button(Strings.homeOfferNo) { onChoose(false) }
+            .buttonStyle(.bordered)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label {
@@ -591,11 +599,10 @@ struct HomeOfferCard: View {
             }
             .font(.body.weight(.semibold))
 
-            HStack(spacing: 10) {
-                Button(Strings.homeOfferYes) { onChoose(true) }
-                    .buttonStyle(.borderedProminent)
-                Button(Strings.homeOfferNo) { onChoose(false) }
-                    .buttonStyle(.bordered)
+            // 두 단추가 한 줄에 안 들어가면(큰 글자) 위아래로 — 단추 글이 한 자씩 꺾이지 않게
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { offerButtons.fixedSize() }
+                VStack(alignment: .leading, spacing: 10) { offerButtons }
             }
             .font(.body)
         }
@@ -2184,6 +2191,7 @@ struct PastLeaveQuickEntrySheet: View {
 // MARK: - 휴가 페이스 카드 (소진 속도 + 번아웃 신호)
 struct BurnoutPaceCard: View {
     @Bindable var profile: UserProfile
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let allLeaveRecords: [LeaveRecord]
 
     /// 번아웃 평가 — 렌더당 1회만 계산 (예측 루프 중복 방지)
@@ -2523,21 +2531,72 @@ struct BurnoutPaceCard: View {
     }
 
     // MARK: - 번아웃 섹션
+    private var burnoutTitle: some View {
+        Text(Strings.burnoutSectionTitle)
+            .font(.body.weight(.semibold))
+    }
+
+    @ViewBuilder
+    private var personalCycle: some View {
+        if assessment.cycleIsPersonalized {
+            Text(Strings.personalCycleLabel(assessment.personalCycleDays))
+                .font(.body)
+                .foregroundStyle(.secondary)
+        }
+    }
+
     private var burnoutSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
-                Text(Strings.burnoutSectionTitle)
-                    .font(.body.weight(.semibold))
-                Spacer()
-                if assessment.cycleIsPersonalized {
-                    Text(Strings.personalCycleLabel(assessment.personalCycleDays))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
+            // 제목과 평소 주기가 한 줄에 안 들어가면(큰 글자) 위아래로 — 둘 다 낱말 중간에서 꺾이지 않게
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    burnoutTitle
+                    Spacer()
+                    personalCycle
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    burnoutTitle
+                    personalCycle
                 }
             }
 
-            timelineRow
+            // 아주 큰 글자에서는 가로 선 위에 글을 얹을 자리가 없다(오늘 표식이 위 글과 겹친다) — 두 줄 목록으로
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 10) {
+                    timelineListRow(
+                        title: Strings.burnoutLast,
+                        value: daysSinceLastLeave.map { Strings.burnoutDaysAgo($0) } ?? Strings.burnoutNoLast,
+                        hasData: daysSinceLastLeave != nil,
+                        color: lastLeaveColor
+                    )
+                    timelineListRow(
+                        title: Strings.burnoutNext,
+                        value: daysUntilNextLeave.map { Strings.burnoutDaysAhead($0) } ?? Strings.burnoutNoNext,
+                        hasData: daysUntilNextLeave != nil,
+                        color: AppTheme.Colors.brand
+                    )
+                }
+            } else {
+                timelineRow
+            }
         }
+    }
+
+    private func timelineListRow(title: String, value: String, hasData: Bool, color: Color) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Circle()
+                .fill(hasData ? color : Color(.systemGray4))
+                .frame(width: 10, height: 10)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                Text(value)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(hasData ? .primary : .secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     /// 오늘의 가로 위치 비율 (0 = 지난 휴가 쪽 끝, 1 = 다음 휴가 쪽 끝)
