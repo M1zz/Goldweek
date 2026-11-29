@@ -39,20 +39,6 @@ struct LeaveWidgetData {
         }
     }
 
-    /// 상황별 감성 메시지
-    var anticipationMessage: String {
-        guard hasUpcomingLeave else { return String(localized: "휴가 계획을 세워볼까요?") }
-        switch daysUntilNextLeave {
-        case 0:        return String(localized: "🎉 오늘이에요!")
-        case 1:        return String(localized: "내일이에요!")
-        case 2...3:    return String(localized: "곧 시작해요 ✈️")
-        case 4...7:    return String(localized: "이번 주 안에!")
-        case 8...14:   return String(localized: "다음 주에요")
-        case 15...30:  return String(localized: "이번 달이에요")
-        default:       return String(localized: "기다리고 있어요")
-        }
-    }
-
     static let placeholder = LeaveWidgetData(
         remainingLeave: 10.0,
         totalLeave: 15.0,
@@ -225,12 +211,6 @@ struct DDaySmallView: View {
                     .foregroundStyle(ddayColor)
                     .minimumScaleFactor(0.7)
 
-                // 감성 메시지
-                Text(entry.data.anticipationMessage)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 2)
-
                 Spacer(minLength: 4)
 
                 // 날짜 & 기간
@@ -309,11 +289,6 @@ struct DDayMediumView: View {
                         .font(.system(size: 40, weight: .black, design: .rounded))
                         .foregroundStyle(ddayColor)
                         .minimumScaleFactor(0.6)
-
-                    Text(entry.data.anticipationMessage)
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 2)
                 } else {
                     Spacer()
                     Text("휴가 미정")
@@ -623,15 +598,10 @@ struct LeaveWidgetLargeView: View {
             // D-Day 섹션
             if entry.data.hasUpcomingLeave {
                 HStack(alignment: .bottom, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(entry.data.ddayLabel)
-                            .font(.system(size: 48, weight: .black, design: .rounded))
-                            .foregroundStyle(ddayColor)
-                            .minimumScaleFactor(0.6)
-                        Text(entry.data.anticipationMessage)
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(entry.data.ddayLabel)
+                        .font(.system(size: 48, weight: .black, design: .rounded))
+                        .foregroundStyle(ddayColor)
+                        .minimumScaleFactor(0.6)
                     Spacer()
                     if let nextDate = entry.data.nextLeaveDate {
                         VStack(alignment: .trailing, spacing: 4) {

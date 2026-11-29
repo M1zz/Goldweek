@@ -391,7 +391,6 @@ struct CalendarView: View {
                         holidays: holidays,
                         leaveRecords: leaveRecords,
                         recommendations: recommendations,
-                        showsTravelSuggestions: AppSurface.shared.shows(.everything) && showsMRTSuggestions,
                         originCountry: profile.country,
                         onAddLeave: {
                             AppTips.calendarTap.invalidate(reason: .actionPerformed)
@@ -417,6 +416,7 @@ struct CalendarView: View {
                             country: profile.country,
                             addedIDs: addedRecommendationIDs,
                             leaveRecords: leaveRecords,
+                            showsTravelSuggestions: AppSurface.shared.shows(.everything) && showsMRTSuggestions,
                             onAdd: addLeave(from:)
                         )
                         .id("recommendations")
@@ -1181,8 +1181,6 @@ struct SelectedDateInfo: View {
     let holidays: [Holiday]
     let leaveRecords: [LeaveRecord]
     var recommendations: [LeaveRecommendation] = []
-    /// MRT 여행 큐레이션 카드 노출 여부 (한국어 + 한국 거주 + 직장인일 때만)
-    var showsTravelSuggestions: Bool = false
     var originCountry: Country = .korea
     /// 선택한 날짜로 바로 휴가를 등록하는 액션 (종일 휴가가 없는 날짜에만 노출)
     var onAddLeave: (() -> Void)? = nil
@@ -1209,7 +1207,7 @@ struct SelectedDateInfo: View {
         .sorted { $0.startDate < $1.startDate }
     }
 
-    /// 선택일이 포함된 추천 일정 (있으면 상세 표시)
+    /// 선택일이 포함된 추천 일정 — 상세는 아래 '추천 휴가 일정' 목록이 보여 준다
     var recommendationOnDate: LeaveRecommendation? {
         let dayStart = calendar.startOfDay(for: date)
         return recommendations.first { rec in
@@ -1361,11 +1359,6 @@ struct SelectedDateInfo: View {
                 }
             }
 
-            // 추천 일정 상세 (실제 등록 휴가가 없을 때) — "일정 없음" 대신 표시
-            if leavesOnDate.isEmpty, let rec = recommendationOnDate {
-                recommendationDetail(rec)
-            }
-
             if holidayOnDate == nil && leavesOnDate.isEmpty && recommendationOnDate == nil {
                 Text(Strings.noSchedule)
                     .foregroundStyle(.secondary)
@@ -1395,49 +1388,6 @@ struct SelectedDateInfo: View {
         .padding()
         .cardSurface()
     }
-
-    private func recRangeText(_ rec: LeaveRecommendation) -> String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: Strings.localeIdentifier)
-        f.dateFormat = "M/d (E)"
-        return "\(f.string(from: rec.startDate)) ~ \(f.string(from: rec.endDate))"
-    }
-
-    @ViewBuilder
-    private func recommendationDetail(_ rec: LeaveRecommendation) -> some View {
-        let dateRange = recRangeText(rec)
-
-        VStack(alignment: .leading, spacing: 6) {
-            if !rec.title.isEmpty {
-                Text(rec.title)
-                    .font(.body.weight(.bold))
-                    .foregroundStyle(AppTheme.Colors.brand)
-            }
-
-            Text(dateRange)
-                .font(.body)
-                .foregroundStyle(.secondary)
-
-            Text(Strings.breakLabel(rec.totalDaysOff, leaveUsed: Int(rec.requiredLeaveDays)))
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.primary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(Color.yellow.opacity(0.10))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("\(Strings.recommendedSchedule), \(rec.title), \(Strings.breakLabel(rec.totalDaysOff, leaveUsed: Int(rec.requiredLeaveDays)))"))
-
-        // 추천 일정에 맞춘 마이리얼트립 여행 큐레이션 (한국 직장인 한정)
-        if showsTravelSuggestions {
-            MyRealTripPromoCard(
-                recommendation: rec,
-                originCountry: originCountry,
-                allLeaveRecords: leaveRecords
-            )
-        }
-    }
 }
 
 // MARK: - 나의 연차 일정 리스트
@@ -1447,6 +1397,8 @@ struct CalendarRecommendationSection: View {
     let country: Country
     let addedIDs: Set<UUID>
     let leaveRecords: [LeaveRecord]
+    /// MRT 여행 큐레이션 카드 노출 여부 (한국어 + 한국 거주 + 직장인일 때만)
+    var showsTravelSuggestions: Bool = false
     let onAdd: (LeaveRecommendation) -> Void
 
     @State private var showingPaywall = false
@@ -1474,22 +1426,33 @@ struct CalendarRecommendationSection: View {
 
             ForEach(recommendations) { recommendation in
                 let requiresPro = !addedIDs.contains(recommendation.id) && decision.needsPaywall
-                DetailedRecommendationCard(
-                    recommendation: recommendation,
-                    country: country,
-                    isAdded: addedIDs.contains(recommendation.id),
-                    requiresPro: requiresPro,
-                    onAdd: {
-                        if requiresPro {
-                            showingPaywall = true
-                        } else {
-                            FoldLeavePreview.shared.clear()
-                            onAdd(recommendation)
+                VStack(spacing: 12) {
+                    DetailedRecommendationCard(
+                        recommendation: recommendation,
+                        country: country,
+                        isAdded: addedIDs.contains(recommendation.id),
+                        requiresPro: requiresPro,
+                        onAdd: {
+                            if requiresPro {
+                                showingPaywall = true
+                            } else {
+                                FoldLeavePreview.shared.clear()
+                                onAdd(recommendation)
+                            }
                         }
+                    )
+                    // 아이폰 듀오를 펴면 눌러서 고를 수 있다 — 오른쪽 현황에 넣은 뒤 숫자가 미리 그려진다.
+                    .foldPreviewSelectable(recommendation, isAdded: addedIDs.contains(recommendation.id))
+
+                    // 추천 일정에 맞춘 마이리얼트립 여행 큐레이션 (한국 직장인 한정) — 추천 화면과 같은 자리
+                    if showsTravelSuggestions {
+                        MyRealTripPromoCard(
+                            recommendation: recommendation,
+                            originCountry: country,
+                            allLeaveRecords: leaveRecords
+                        )
                     }
-                )
-                // 아이폰 듀오를 펴면 눌러서 고를 수 있다 — 오른쪽 현황에 넣은 뒤 숫자가 미리 그려진다.
-                .foldPreviewSelectable(recommendation, isAdded: addedIDs.contains(recommendation.id))
+                }
             }
         }
         .sheet(isPresented: $showingPaywall) {

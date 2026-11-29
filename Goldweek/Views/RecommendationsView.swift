@@ -647,10 +647,6 @@ struct DetailedRecommendationCard: View {
             .background(Color(.secondarySystemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
-            Text(recommendation.description)
-                .font(.body)
-                .foregroundStyle(.secondary)
-
             if !recommendation.tags.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {

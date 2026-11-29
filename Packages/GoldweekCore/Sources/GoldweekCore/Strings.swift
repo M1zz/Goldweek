@@ -639,35 +639,6 @@ public enum Strings {
         }
     }
 
-    public static var checkPastRecords: String {
-        switch lang {
-        case .korean: return "지난 휴가 기록을 확인하세요"
-        case .english: return "Check past leave records"
-        case .swedish: return "Se tidigare ledigheter"
-        case .norwegian: return "Se tidligere ferieoppføringer"
-        case .danish: return "Se tidligere ferieregistreringer"
-        case .finnish: return "Katso aiemmat lomamerkinnät"
-        case .polish: return "Sprawdź dawne urlopy"
-        case .czech: return "Zkontroluj minulé záznamy dovolené"
-        case .greek: return "Δες τις προηγούμενες άδειες"
-        case .turkish: return "Geçmiş izin kayıtlarını gör"
-        case .russian: return "Посмотрите прошлые отпуска"
-        case .indonesian: return "Lihat catatan cuti sebelumnya"
-        case .thai: return "ดูบันทึกการลาที่ผ่านมา"
-        case .vietnamese: return "Xem lại các lần nghỉ trước"
-        case .arabic: return "راجع إجازاتك السابقة"
-        case .dutch: return "Bekijk eerder verlof"
-        case .japanese: return "過去の休暇記録を確認"
-        case .chinese: return "查看过去的休假记录"
-        case .german: return "Vergangene Urlaube ansehen"
-        case .french: return "Consultez vos congés passés"
-        case .spanish: return "Consulta tus vacaciones pasadas"
-        case .italian: return "Rivedi le tue ferie passate"
-        case .portuguese: return "Veja suas férias anteriores"
-        case .chineseTraditional: return "查看過去的休假紀錄"
-        }
-    }
-
     public static var vacation: String {
         switch lang {
         case .korean: return "휴가"
@@ -5785,30 +5756,30 @@ public enum Strings {
 
     public static var onboardingSubtitle: String {
         switch lang {
-        case .korean: return "최소 연차로 최대 연휴를\n공휴일을 활용한 황금연휴 플랜"
-        case .english: return "Maximum days off with minimum PTO\nAI plans your perfect long weekend"
-        case .swedish: return "Maximalt med ledigt för minimalt med semester\nAI planerar din perfekta långhelg"
-        case .norwegian: return "Maksimalt med fridager for minst mulig ferie\nAI planlegger den perfekte langhelgen"
-        case .danish: return "Flest mulige dage fri med færrest mulige feriedage\nAI planlægger din perfekte forlængede weekend"
-        case .finnish: return "Mahdollisimman monta vapaapäivää mahdollisimman vähällä lomalla\nTekoäly suunnittelee täydellisen pitkän viikonlopun"
-        case .polish: return "Maksimum wolnego za minimum urlopu\nAI zaplanuje Twój idealny długi weekend"
-        case .czech: return "Maximum volna s minimem dovolené\nAI naplánuje tvůj dokonalý prodloužený víkend"
-        case .greek: return "Μέγιστες ημέρες ρεπό με ελάχιστη άδεια\nΤο AI σχεδιάζει το τέλειο μακρύ Σαββατοκύριακο"
-        case .turkish: return "En az izinle en fazla tatil günü\nYapay zekâ mükemmel uzun hafta sonunu planlar"
-        case .russian: return "Максимум отдыха при минимуме отпуска\nИИ спланирует ваши длинные выходные"
-        case .indonesian: return "Libur maksimal, cuti minimal\nAI rancang libur panjang terbaikmu"
-        case .thai: return "ลาน้อยที่สุด หยุดได้มากที่สุด\nAI วางแผนวันหยุดยาวที่ลงตัวให้คุณ"
-        case .vietnamese: return "Nghỉ thật nhiều, tốn ít phép nhất\nAI lên kế hoạch kỳ nghỉ dài cho bạn"
-        case .arabic: return "أطول عطلة بأقل إجازة\nخطط ذكية تستغل العطل الرسمية"
-        case .dutch: return "Maximaal vrije dagen met minimaal verlof\nAI plant jouw perfecte lange weekend"
-        case .japanese: return "最少の有給で最大の連休を\n祝日を活かしたゴールデンプラン"
-        case .chinese: return "最少年假，最长假期\n善用节假日的黄金组合"
-        case .german: return "Maximale freie Tage mit minimalem Urlaub\nKI plant dein perfektes langes Wochenende"
-        case .french: return "Un maximum de jours off avec un minimum de congés\nL'IA planifie votre week-end prolongé idéal"
-        case .spanish: return "Más días libres con menos vacaciones\nUn plan de puentes con los festivos"
-        case .italian: return "Più giorni liberi con meno ferie\nPonti perfetti sfruttando le festività"
-        case .portuguese: return "Mais dias livres com menos férias\nFeriadões planejados com os feriados"
-        case .chineseTraditional: return "用最少特休換最長連假\n善用國定假日的黃金連假計畫"
+        case .korean: return "최소 연차로 최대 연휴를"
+        case .english: return "Maximum days off with minimum PTO"
+        case .swedish: return "Maximalt med ledigt för minimalt med semester"
+        case .norwegian: return "Maksimalt med fridager for minst mulig ferie"
+        case .danish: return "Flest mulige dage fri med færrest mulige feriedage"
+        case .finnish: return "Mahdollisimman monta vapaapäivää mahdollisimman vähällä lomalla"
+        case .polish: return "Maksimum wolnego za minimum urlopu"
+        case .czech: return "Maximum volna s minimem dovolené"
+        case .greek: return "Μέγιστες ημέρες ρεπό με ελάχιστη άδεια"
+        case .turkish: return "En az izinle en fazla tatil günü"
+        case .russian: return "Максимум отдыха при минимуме отпуска"
+        case .indonesian: return "Libur maksimal, cuti minimal"
+        case .thai: return "ลาน้อยที่สุด หยุดได้มากที่สุด"
+        case .vietnamese: return "Nghỉ thật nhiều, tốn ít phép nhất"
+        case .arabic: return "أطول عطلة بأقل إجازة"
+        case .dutch: return "Maximaal vrije dagen met minimaal verlof"
+        case .japanese: return "最少の有給で最大の連休を"
+        case .chinese: return "最少年假，最长假期"
+        case .german: return "Maximale freie Tage mit minimalem Urlaub"
+        case .french: return "Un maximum de jours off avec un minimum de congés"
+        case .spanish: return "Más días libres con menos vacaciones"
+        case .italian: return "Più giorni liberi con meno ferie"
+        case .portuguese: return "Mais dias livres com menos férias"
+        case .chineseTraditional: return "用最少特休換最長連假"
         }
     }
 
@@ -5957,35 +5928,6 @@ public enum Strings {
         }
     }
 
-
-    public static var onboardingHeroBadge: String {
-        switch lang {
-        case .korean: return "황금연휴 플래너"
-        case .english: return "Long weekend planner"
-        case .swedish: return "Långhelgsplanerare"
-        case .norwegian: return "Langhelgsplanlegger"
-        case .danish: return "Planlægger til forlænget weekend"
-        case .finnish: return "Pitkien viikonloppujen suunnittelija"
-        case .polish: return "Planer długich weekendów"
-        case .czech: return "Plánovač prodloužených víkendů"
-        case .greek: return "Σχεδιασμός μακρού Σαββατοκύριακου"
-        case .turkish: return "Uzun hafta sonu planlayıcı"
-        case .russian: return "Планировщик длинных выходных"
-        case .indonesian: return "Perencana libur panjang"
-        case .thai: return "วางแผนวันหยุดยาว"
-        case .vietnamese: return "Lên kế hoạch kỳ nghỉ dài"
-        case .arabic: return "مخطط العطلات الطويلة"
-        case .dutch: return "Planner voor lange weekenden"
-        case .japanese: return "黄金連休プランナー"
-        case .chinese: return "黄金假期规划"
-        case .german: return "Planer für lange Wochenenden"
-        case .french: return "Planificateur de longs week-ends"
-        case .spanish: return "Planificador de puentes"
-        case .italian: return "Pianificatore di ponti"
-        case .portuguese: return "Planejador de feriadões"
-        case .chineseTraditional: return "黃金連假規劃"
-        }
-    }
 
     public static var getStarted: String {
         switch lang {

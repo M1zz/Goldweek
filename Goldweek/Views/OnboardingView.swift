@@ -273,15 +273,6 @@ struct HeroPage: View {
             }
 
             VStack(spacing: 14) {
-                // 배지
-                Text(Strings.onboardingHeroBadge)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(AppTheme.Colors.bonus)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(AppTheme.Colors.bonus.opacity(0.12))
-                    .clipShape(Capsule())
-
                 Text(Strings.appName)
                     .font(.system(.largeTitle, weight: .bold))
                     .foregroundStyle(.primary)

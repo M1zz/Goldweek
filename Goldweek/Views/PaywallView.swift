@@ -752,21 +752,16 @@ struct ProBannerView: View {
 
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    if let icon = triggerIcon {
-                        Text(icon)
-                            .font(.body)
-                            .voDecorative()
-                    } else {
-                        Image(systemName: "crown.fill")
-                            .foregroundColor(.yellow)
-                            .font(.body)
-                            .voDecorative()
-                    }
-                    Text(Strings.upgradeToPro)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                if let icon = triggerIcon {
+                    Text(icon)
                         .font(.body)
-                        .fontWeight(.semibold)
+                        .voDecorative()
+                } else {
+                    Image(systemName: "crown.fill")
+                        .foregroundColor(.yellow)
+                        .font(.body)
+                        .voDecorative()
                 }
 
                 Text(displayMessage)
@@ -775,7 +770,7 @@ struct ProBannerView: View {
                     .lineLimit(2)
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(Text("\(Strings.upgradeToPro), \(displayMessage)"))
+            .accessibilityLabel(Text(displayMessage))
 
             Spacer()
 

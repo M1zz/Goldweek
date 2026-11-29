@@ -1723,15 +1723,9 @@ struct LeaveHistoryButton: View {
             action()
         } label: {
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Strings.leaveHistory)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.primary)
-
-                    Text(Strings.checkPastRecords)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
+                Text(Strings.leaveHistory)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
 
                 Spacer()
 
@@ -1744,7 +1738,7 @@ struct LeaveHistoryButton: View {
             .cardSurface()
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("\(Strings.leaveHistory), \(Strings.checkPastRecords)"))
+        .accessibilityLabel(Text(Strings.leaveHistory))
         .accessibilityValue(usedCount > 0 ? Text(Strings.itemCount(usedCount)) : Text(""))
     }
 }
@@ -2384,7 +2378,8 @@ struct BurnoutPaceCard: View {
             if warning == .burnout {
                 timelineRow
             } else {
-                paceSection
+                // 두 숫자는 위 문장이 이미 말한다 — 범례는 이름표만
+                paceSection(showsValues: false)
             }
 
             Button(Strings.homeGotIt) {
@@ -2411,7 +2406,7 @@ struct BurnoutPaceCard: View {
             }
 
             // Section 1: 진행률 vs 사용률 비교
-            paceSection
+            paceSection()
 
             Divider()
 
@@ -2423,8 +2418,15 @@ struct BurnoutPaceCard: View {
     }
 
     // MARK: - 페이스 섹션 (하나의 축 + 두 개의 핀)
-    private var paceSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+    private func paceSection(showsValues: Bool = true) -> some View {
+        let yearLegend = paceLegend(label: Strings.paceYearProgressLabel,
+                                    value: showsValues ? "\(Int(yearProgress * 100))%" : nil,
+                                    color: Color(.systemGray),
+                                    usesNowMarker: true)
+        let usageLegend = paceLegend(label: Strings.paceUsageLabel,
+                                     value: showsValues ? "\(Int(usageProgress * 100))%" : nil,
+                                     color: paceColor)
+        return VStack(alignment: .leading, spacing: 10) {
             // 범례 — 라벨/값은 트랙에서 분리해 좌·우로 배치(겹침 방지)
             // 한 줄에 둘이 안 들어가면(큰 글자) 위아래로 세운다 — 글자가 한 자씩 꺾이지 않게
             ViewThatFits(in: .horizontal) {
@@ -2478,20 +2480,8 @@ struct BurnoutPaceCard: View {
         }
     }
 
-    private var yearLegend: some View {
-        paceLegend(label: Strings.paceYearProgressLabel,
-                   value: "\(Int(yearProgress * 100))%",
-                   color: Color(.systemGray),
-                   usesNowMarker: true)
-    }
-
-    private var usageLegend: some View {
-        paceLegend(label: Strings.paceUsageLabel,
-                   value: "\(Int(usageProgress * 100))%",
-                   color: paceColor)
-    }
-
-    private func paceLegend(label: String, value: String, color: Color, usesNowMarker: Bool = false) -> some View {
+    /// `value` 가 nil 이면 이름표만 그린다 (경고 카드 — 숫자는 문장이 말한다)
+    private func paceLegend(label: String, value: String?, color: Color, usesNowMarker: Bool = false) -> some View {
         HStack(spacing: 6) {
             if usesNowMarker {
                 Capsule()
@@ -2507,11 +2497,13 @@ struct BurnoutPaceCard: View {
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(value)
-                .font(.body.weight(.bold))
-                .foregroundStyle(color)
-                .monospacedDigit()
-                .fixedSize()
+            if let value {
+                Text(value)
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(color)
+                    .monospacedDigit()
+                    .fixedSize()
+            }
         }
     }
 
