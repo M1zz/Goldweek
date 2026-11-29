@@ -1419,6 +1419,9 @@ struct CalendarRecommendationSection: View {
                     .foregroundStyle(.secondary)
             }
 
+            // 날짜 미리보기 범례 — 카드마다 되풀이하지 않고 여기 한 번만
+            RecommendationDateLegend()
+
             // 무료 칸이 거의 끝났다 — 추천 화면과 같은 미리 알림
             if case .allowedNearLimit(let remaining) = decision {
                 FreeLimitNotice(remaining: remaining + 1)

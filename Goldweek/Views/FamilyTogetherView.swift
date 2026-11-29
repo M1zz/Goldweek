@@ -174,13 +174,8 @@ struct FamilyTogetherView: View {
                 } else {
                     ForEach(breaks.prefix(8)) { item in
                         HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(rangeText(item.start, item.end))
-                                    .font(.body.weight(.semibold))
-                                Text(Strings.togetherEveryoneOff)
-                                    .font(.body)
-                                    .foregroundStyle(.secondary)
-                            }
+                            Text(rangeText(item.start, item.end))
+                                .font(.body.weight(.semibold))
                             Spacer()
                             Text(Strings.togetherDaysInRow(item.days))
                                 .font(.body.weight(.semibold))

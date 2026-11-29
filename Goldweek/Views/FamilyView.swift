@@ -41,11 +41,6 @@ struct FamilyView: View {
                                 .foregroundStyle(.blue)
                                 .voDecorative()
                             Text(schedule.ownerName)
-                            Spacer()
-                            Text(Strings.shareUpcomingCount(schedule.upcomingLeaves.count))
-                                .font(.body)
-                                .textCase(nil)
-                                .foregroundStyle(.secondary)
                         }
                     }
                 }

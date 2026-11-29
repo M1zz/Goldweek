@@ -36,7 +36,6 @@ struct SettingsView: View {
         return "\(version) (\(build))"
     }
 
-    @State private var showingPreferences = false
     @State private var showingPastLeaveEntry = false
     @State private var showingResetAlert = false
     @State private var showingBonusLeaveSheet = false
@@ -143,14 +142,6 @@ struct SettingsView: View {
         }
     }
 
-    var usedLeaveCount: Int {
-        leaveRecords.filter { $0.status == .used }.count
-    }
-
-    var plannedLeaveCount: Int {
-        leaveRecords.filter { $0.status == .planned }.count
-    }
-
     /// 이 화면이 쓰는 모든 숫자의 출처 — 홈 카드와 같은 계산기, 같은 입력.
     var usage: LeaveUsageCalculator.Summary {
         LeaveUsageCalculator.currentSummary(records: Array(leaveRecords),
@@ -170,24 +161,6 @@ struct SettingsView: View {
         LeaveUsageCalculator.carryOverIn(year: currentFiscalYear, records: Array(leaveRecords),
                                          annualGrant: profile.totalAnnualLeave, startMonth: profile.yearStart,
                                          usesManual: false)
-    }
-
-    /// 아직 쓸 수 있는 보너스 (만료분 제외) — 홈 카드와 **같은 계산기**를 쓴다
-    var activeBonusLeave: Double { usage.remainingBonus }
-
-    /// 보너스 합산 여부는 홈 카드와 동일하게 includeBonusInStatus 토글을 따른다
-    var totalAvailableLeave: Double {
-        usage.remaining(annualGrant: profile.totalAnnualLeave, includingBonus: includeBonusInStatus)
-    }
-
-    /// 사용률 — 토글 ON이면 보너스를 분모(부여량)와 분자(사용량)에 모두 반영.
-    /// ⚠️ 분자는 확정치(사용 + 예정)다. 홈 카드의 "사용 완료"(예정 제외)와는 뜻이 다르므로
-    ///    같은 값이 아니어도 정상이다 — 이름표가 "사용률"인 이유.
-    var usageRateText: String {
-        let total = usage.total(annualGrant: profile.totalAnnualLeave, includingBonus: includeBonusInStatus)
-        guard total > 0 else { return "0%" }
-        let used = includeBonusInStatus ? committedLeave + usage.usedBonus : committedLeave
-        return "\(Int((used / total) * 100))%"
     }
 
     /// 함께 볼 공휴일 선택을 프로필에 맞춘다 — 나라·지역이 바뀌어 프로필이 값을 지웠을 때
@@ -235,10 +208,6 @@ struct SettingsView: View {
                                     .fontWeight(.semibold)
                                 if case .yearly(let expires) = ProManager.shared.activePlan, let expires {
                                     Text(Strings.yearlyPlanUntil(expires.appFormatted()))
-                                        .font(.body)
-                                        .foregroundStyle(.secondary)
-                                } else {
-                                    Text(Strings.proActiveMessage)
                                         .font(.body)
                                         .foregroundStyle(.secondary)
                                 }
@@ -370,9 +339,6 @@ struct SettingsView: View {
                             .keyboardShortcut(.cancelAction)
                     }
                 }
-            }
-            .sheet(isPresented: $showingPreferences) {
-                PreferencesView(profile: profile)
             }
             .sheet(isPresented: $showingBonusLeaveSheet) {
                 AddBonusLeaveSheet(
@@ -692,8 +658,6 @@ struct SettingsView: View {
                     AppLanguage.current = newValue
                     recommendationEngine.invalidateCache()
                 }
-            } header: {
-                Text(Strings.countryAndLanguage)
             } footer: {
                 // 처음 쓰는 사람에게는 감춘 설정을 설명하지 않는다
                 if !AppSurface.shared.shows(.everything) {
@@ -773,31 +737,7 @@ struct SettingsView: View {
             }
             }
 
-            Section(isLeisure ? Strings.leisureVacationSettings : Strings.annualLeaveSettings) {
-                // 총 사용 가능 연차 표시 — 직장인 모드만
-                if !isLeisure {
-                    HStack(alignment: .center) {
-                        Text(Strings.availableLeaveLabel)
-                            .font(.body)
-                        Spacer()
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text("\(Strings.dayCount(totalAvailableLeave))")
-                                .font(.system(.largeTitle, weight: .bold))
-                                .foregroundStyle(includeBonusInStatus && activeBonusLeave > 0 ? AppTheme.Colors.bonus : .green)
-                            if includeBonusInStatus && activeBonusLeave > 0 {
-                                Text(Strings.baseAndBonus(
-                                    base: formatLeave(usage.remaining(annualGrant: profile.totalAnnualLeave, includingBonus: false)),
-                                    bonus: formatLeave(activeBonusLeave)
-                                ))
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                    .padding(.vertical, 4)
-                    .voCard("\(Strings.availableLeaveLabel) \(Strings.dayCount(totalAvailableLeave))")
-                }
-
+            Section {
                 // 연차 받는 방식 — 1년치를 한 번에, 또는 급여일마다 조금씩 쌓임 (미국 사용자 피드백)
                 if !isLeisure {
                     Picker(Strings.accrualSetting, selection: $accrualPeriodRaw) {
@@ -903,6 +843,9 @@ struct SettingsView: View {
                     }
                 }
                 .onChange(of: holidayBlackoutDays) { _, _ in recommendationEngine.invalidateCache() }
+                Text(Strings.blackoutFooter)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
 
                 // 남은 연차 이월 — 회사가 허락하는 만큼 (네덜란드 피드백). 기한이 있으면 그 전에 쓴 만큼만 남는다.
                 if !isLeisure {
@@ -996,9 +939,6 @@ struct SettingsView: View {
 
                 // 연차를 달력 일수로 세는지 근무일로 세는지 — 묻는 사람이 많다
                 Text(Strings.leaveCountingFooter)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                Text(Strings.blackoutFooter)
                     .font(.body)
                     .foregroundStyle(.secondary)
                 }
@@ -1101,64 +1041,14 @@ struct SettingsView: View {
                 Text(Strings.bonusLeaveFooter)
             }
             } // end if !isLeisure
-
-            // 통계
-            Section(Strings.usageStats) {
-                StatRow(icon: "checkmark.circle.fill", iconColor: .green, title: Strings.completed, value: Strings.itemCount(usedLeaveCount))
-                StatRow(icon: "calendar.badge.clock", iconColor: .blue, title: Strings.plannedLeave, value: Strings.itemCount(plannedLeaveCount))
-                StatRow(icon: "chart.pie.fill", iconColor: .orange, title: Strings.leaveUsageRate, value: usageRateText)
-            }
             }
         }
     }
 
     private var stylePage: some View {
         settingsPage(Strings.vacationStyle) {
-            // 휴가 스타일
-            Section(Strings.vacationStyle) {
-                Button(action: { showingPreferences = true }) {
-                    HStack {
-                        Image(systemName: "slider.horizontal.3")
-                            .foregroundStyle(.blue)
-                            .voDecorative()
-                        Text(Strings.preferencesSettings)
-                        Spacer()
-                        Image(systemName: "chevron.forward")
-                            .foregroundStyle(.secondary)
-                            .voDecorative()
-                    }
-                }
-                .foregroundStyle(.primary)
-
-                // 현재 설정 요약
-                VStack(alignment: .leading, spacing: 8) {
-                    PreferenceSummaryRow(
-                        icon: "clock",
-                        title: Strings.preferredDuration,
-                        value: Strings.durationName(profile.preferredDuration)
-                    )
-
-                    if !profile.preferredSeasons.isEmpty {
-                        PreferenceSummaryRow(
-                            icon: "leaf",
-                            title: Strings.preferredSeason,
-                            value: profile.preferredSeasons.map { $0.icon }.joined(separator: " "),
-                            accessibilityValue: profile.preferredSeasons.map { Strings.seasonName($0) }.joined(separator: ", ")
-                        )
-                    }
-
-                    if !profile.priorityActivities.isEmpty {
-                        PreferenceSummaryRow(
-                            icon: "star",
-                            title: Strings.preferredActivity,
-                            value: profile.priorityActivities.map { $0.icon }.joined(separator: " "),
-                            accessibilityValue: profile.priorityActivities.map { Strings.activityName($0) }.joined(separator: ", ")
-                        )
-                    }
-                }
-                .font(.body)
-                .foregroundStyle(.secondary)
-            }
+            // 길이 · 계절 · 고르는 방식 — 이 화면에서 바로 고친다
+            PreferencesSections(profile: profile)
 
             // 휴식 알림 (Rest Radar)
             if !isLeisure {
@@ -1181,15 +1071,8 @@ struct SettingsView: View {
             Section(Strings.tabHome) {
             Toggle(Strings.upcomingLeaves, isOn: homeChoice($upcomingChoice))
                 .tint(.orange)
-            Toggle(isOn: homeChoice($holidaysChoice)) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Strings.showHolidaysInUpcomingTitle)
-                    Text(Strings.showHolidaysInUpcomingDescription)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .tint(.orange)
+            Toggle(Strings.showHolidaysInUpcomingTitle, isOn: homeChoice($holidaysChoice))
+                .tint(.orange)
             Toggle(isOn: $paceAlways) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Strings.homePaceAlways)
@@ -1361,8 +1244,6 @@ struct SettingsView: View {
                         Text(Strings.resetData)
                     }
                 }
-            } header: {
-                Text(Strings.dataManagement)
             } footer: {
                 if let lastBackup = lastBackupDate {
                     Text(Strings.lastBackup(lastBackup.appFormatted(time: .short)))
@@ -1418,14 +1299,7 @@ struct SettingsView: View {
             NavigationLink(destination: LeeoFeedbackView<GoldweekSpec>()) {
                 Label(Strings.sendFeedback, systemImage: "envelope.badge")
             }
-                DeveloperContactRows()
-            } header: {
-                Text(Strings.contactDeveloperSection)
-            } footer: {
-                Text(Strings.contactDeveloperFooter)
-            }
 
-            Section {
             // 앞으로 만들 기능 — 원본은 GoldweekRoadmap.swift
             NavigationLink(destination: RoadmapScreen()) {
                 Label(RoadmapL10n.entry, systemImage: "map")
@@ -1703,45 +1577,6 @@ struct SettingsView: View {
     }
 }
 
-// MARK: - 개발자 문의
-/// 메일 · 인스타그램 — 도움말 · 지원 화면의 문의 묶음에 들어간다
-struct DeveloperContactRows: View {
-    var body: some View {
-        Group {
-            Link(destination: URL(string: "mailto:leeo@kakao.com")!) {
-                HStack {
-                    Image(systemName: "envelope")
-                        .foregroundStyle(.blue)
-                        .frame(width: 24)
-                        .voDecorative()
-                    Text(Strings.contactByEmail)
-                        .foregroundStyle(.primary)
-                    Spacer()
-                    Image(systemName: "arrow.up.forward.square")
-                        .foregroundStyle(.secondary)
-                        .font(.body)
-                        .voDecorative()
-                }
-            }
-            Link(destination: URL(string: "https://instagram.com/lee25_ios")!) {
-                HStack {
-                    Image(systemName: "paperplane")
-                        .foregroundStyle(.purple)
-                        .frame(width: 24)
-                        .voDecorative()
-                    Text(Strings.contactByInstagram)
-                        .foregroundStyle(.primary)
-                    Spacer()
-                    Image(systemName: "arrow.up.forward.square")
-                        .foregroundStyle(.secondary)
-                        .font(.body)
-                        .voDecorative()
-                }
-            }
-        }
-    }
-}
-
 // MARK: - 선물 · 응원
 
 /// 개발자 응원하기 한 줄. 낸 사람에게는 설명 대신 내 응원 단계(후원자 배지)가 보인다 — 리이오의 어느 앱에서 냈든.
@@ -1821,53 +1656,6 @@ struct GiftPageView: View {
 private enum GiftSendRow {
     static func isShown(_ gift: LeeoGiftStore) -> Bool {
         gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty
-    }
-}
-
-// MARK: - 설정 요약 행
-struct PreferenceSummaryRow: View {
-    let icon: String
-    let title: String
-    let value: String
-    /// 화면에 이모지를 쓰는 경우 VoiceOver용 자연어 값(이름)을 별도 지정
-    var accessibilityValue: String? = nil
-
-    var body: some View {
-        HStack {
-            Image(systemName: icon)
-                .frame(width: 20)
-                .voDecorative()
-            Text(title)
-            Spacer()
-            Text(value)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(accessibilityValue ?? value))
-    }
-}
-
-// MARK: - 통계 행
-struct StatRow: View {
-    let icon: String
-    let iconColor: Color
-    let title: String
-    let value: String
-
-    var body: some View {
-        HStack {
-            Image(systemName: icon)
-                .foregroundStyle(iconColor)
-                .frame(width: 24)
-                .voDecorative()
-            Text(title)
-            Spacer()
-            Text(value)
-                .fontWeight(.medium)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(value))
     }
 }
 

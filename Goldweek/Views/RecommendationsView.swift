@@ -578,46 +578,14 @@ struct DetailedRecommendationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                // 추천 제목은 나라·언어에 따라 길어진다 — 두 줄까지, 넘치면 끝을 줄인다
-                Text("🎯 \(recommendation.title)")
-                    .font(.headline)
-                    .lineLimit(2)
-                    .truncationMode(.tail)
-                    .allowsTightening(true)
-                    .accessibilityLabel(Text(recommendation.title))
-                    .voHeader()
-
-                Spacer()
-
-                if requiresPro {
-                    HStack(spacing: 3) {
-                        Image(systemName: "crown.fill")
-                            .font(.body)
-                            .foregroundStyle(.yellow)
-                            .voDecorative()
-                        Text("Pro")
-                            .font(.body.bold())
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.yellow.opacity(0.12))
-                    .clipShape(Capsule())
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel(Text("Pro"))
-                } else {
-                    VStack(alignment: .trailing) {
-                        Text(Strings.efficiency)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                        Text(recommendation.efficiencyStars)
-                            .font(.body)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel(Text("\(Strings.efficiency) \(recommendation.efficiencyStars)"))
-                }
-            }
+            // 추천 제목은 나라·언어에 따라 길어진다 — 두 줄까지, 넘치면 끝을 줄인다
+            Text("🎯 \(recommendation.title)")
+                .font(.headline)
+                .lineLimit(2)
+                .truncationMode(.tail)
+                .allowsTightening(true)
+                .accessibilityLabel(Text(recommendation.title))
+                .voHeader()
 
             Divider()
 
@@ -625,7 +593,8 @@ struct DetailedRecommendationCard: View {
             RecommendationDatePreview(
                 startDate: recommendation.startDate,
                 endDate: recommendation.endDate,
-                country: country
+                country: country,
+                showsLegend: false
             )
 
             // 요약 정보
@@ -646,22 +615,6 @@ struct DetailedRecommendationCard: View {
             .padding(.vertical, 8)
             .background(Color(.secondarySystemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 8))
-
-            if !recommendation.tags.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(recommendation.tags, id: \.self) { tag in
-                            Text(tag)
-                                .font(.body)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(Color.accentColor.opacity(0.1))
-                                .foregroundStyle(Color.accentColor)
-                                .clipShape(Capsule())
-                        }
-                    }
-                }
-            }
 
             Button(action: onAdd) {
                 HStack {
@@ -701,6 +654,8 @@ struct RecommendationDatePreview: View {
     let endDate: Date
     /// 공휴일 판정 국가 — 빠뜨리면 한국 공휴일로 칠해진다(미국 추수감사절이 "연차"로 보이던 원인)
     let country: Country
+    /// 추천이 여럿인 목록에서는 범례를 목록 위에 한 번만 둔다(`RecommendationDateLegend`)
+    var showsLegend = true
 
     private let calendar = Calendar.app
     private let holidayService = HolidayService()
@@ -760,14 +715,7 @@ struct RecommendationDatePreview: View {
             }
             .padding(.vertical, 4)
 
-            // 긴 언어(러시아어 등)에서 "Празд-ник"처럼 단어가 끊기지 않게 자리가 모자라면 다음 줄로
-            LeaveFlowLayout(spacing: 12, lineSpacing: 4) {
-                MiniLegend(color: .gray.opacity(0.5), text: Strings.workday)
-                MiniLegend(color: .green, text: Strings.annualLeave)
-                MiniLegend(color: .red.opacity(0.7), text: Strings.holiday)
-                MiniLegend(color: .blue.opacity(0.7), text: Strings.weekend)
-            }
-            .font(.body)
+            if showsLegend { RecommendationDateLegend() }
         }
         .padding(12)
         .background(Color(.secondarySystemBackground))
@@ -859,6 +807,20 @@ struct DatePreviewCell: View {
                 .background(dayType.color)
                 .clipShape(Circle())
         }
+    }
+}
+
+// MARK: - 날짜 미리보기 범례
+struct RecommendationDateLegend: View {
+    var body: some View {
+        // 긴 언어(러시아어 등)에서 "Празд-ник"처럼 단어가 끊기지 않게 자리가 모자라면 다음 줄로
+        LeaveFlowLayout(spacing: 12, lineSpacing: 4) {
+            MiniLegend(color: .gray.opacity(0.5), text: Strings.workday)
+            MiniLegend(color: .green, text: Strings.annualLeave)
+            MiniLegend(color: .red.opacity(0.7), text: Strings.holiday)
+            MiniLegend(color: .blue.opacity(0.7), text: Strings.weekend)
+        }
+        .font(.body)
     }
 }
 
@@ -1543,14 +1505,9 @@ struct MyRealTripPromoCard: View {
             didOptIn = true
         } label: {
             HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Strings.travelSuggestionsHeader)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text("\(dateRangeText) · \(recommendation.totalDaysOff)\(Strings.dayUnitSuffix)")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
+                Text(Strings.travelSuggestionsHeader)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
                 Spacer()
                 Text(Strings.mrtOptInShow)
                     .font(.body.weight(.semibold))
@@ -1583,15 +1540,11 @@ struct MyRealTripPromoCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(cityDisplay)
                     .font(.body.weight(.bold))
-                Text(Strings.mrtCityReason(
-                    city: cityDisplay,
-                    season: reasonText,
-                    days: recommendation.totalDaysOff
-                ))
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
+                Text(reasonText)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }

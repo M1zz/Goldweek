@@ -755,14 +755,6 @@ struct HolidayRegionNoticeCard: View {
         }
     }
 
-    private var title: String {
-        switch notice {
-        case .unsupported: return Strings.unsupportedCountryTitle
-        case .chooseRegion: return Strings.chooseRegionTitle
-        case .addCustomHolidays: return Strings.customHolidayNoticeTitle
-        }
-    }
-
     private var message: String {
         switch notice {
         case .unsupported(let code):
@@ -778,14 +770,13 @@ struct HolidayRegionNoticeCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
-                HStack(spacing: 6) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Image(systemName: notice == .chooseRegion ? "map" : notice == .addCustomHolidays ? "calendar.badge.plus" : "globe")
                         .foregroundStyle(.orange)
                         .voDecorative()
-                    Text(title)
+                    Text(message)
                         .font(.body)
-                        .fontWeight(.semibold)
-                        .voHeader()
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Button(action: onDismiss) {
@@ -797,11 +788,6 @@ struct HolidayRegionNoticeCard: View {
                 }
                 .accessibilityLabel(Text(Strings.close))
             }
-
-            Text(message)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
 
             switch notice {
             case .unsupported(let code):
@@ -940,12 +926,6 @@ struct EmptyHomeCard: View {
             Text(Strings.emptyHomeTitle)
                 .font(.headline)
                 .voHeader()
-
-            Text(Strings.emptyHomeMessage)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
 
             Button(action: onAddLeave) {
                 HStack(spacing: 6) {
@@ -2111,8 +2091,6 @@ struct PastLeaveQuickEntrySheet: View {
                             .font(.body)
                             .foregroundStyle(.orange)
                     }
-                } footer: {
-                    Text(Strings.pastLeaveSheetFooter)
                 }
             }
             .navigationTitle(Strings.pastLeaveSheetTitle)

@@ -40,36 +40,6 @@ extension Strings {
         }
     }
 
-    /// 길이 버튼 아래 작은 글씨
-    public static var hoursLengthHint: String {
-        switch currentLang {
-        case .korean: return "시·분"
-        case .english: return "h · min"
-        case .japanese: return "時間・分"
-        case .chinese: return "时·分"
-        case .german: return "Std. · Min."
-        case .french: return "h · min"
-        case .spanish: return "h · min"
-        case .italian: return "ore · min"
-        case .portuguese: return "h · min"
-        case .chineseTraditional: return "時·分"
-        case .dutch: return "u · min"
-        case .swedish: return "tim · min"
-        case .norwegian: return "t · min"
-        case .danish: return "t · min"
-        case .finnish: return "h · min"
-        case .polish: return "godz. · min"
-        case .czech: return "h · min"
-        case .greek: return "ώρ. · λεπ."
-        case .turkish: return "sa · dk"
-        case .russian: return "ч · мин"
-        case .indonesian: return "jam · mnt"
-        case .thai: return "ชม. · นาที"
-        case .vietnamese: return "giờ · phút"
-        case .arabic: return "ساعة · دقيقة"
-        }
-    }
-
     /// 시간 단위 휴가 — 시간 스테퍼
     public static var leaveHoursLabel: String {
         switch currentLang {

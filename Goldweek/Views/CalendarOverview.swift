@@ -35,7 +35,13 @@ struct PeriodNavigator: View {
         let s = calendar.dateComponents([.year, .month], from: start)
         let e = calendar.dateComponents([.year, .month], from: end)
         if span == .twelve, s.month == 1 { return "\(s.year ?? 0)" }
-        return "\(Strings.monthYearFormat(year: s.year ?? 0, month: s.month ?? 1)) – \(Strings.monthYearFormat(year: e.year ?? 0, month: e.month ?? 1))"
+        let first = Strings.monthYearFormat(year: s.year ?? 0, month: s.month ?? 1)
+        let last = Strings.monthYearFormat(year: e.year ?? 0, month: e.month ?? 1)
+        // 구간은 해를 넘지 않는다 — 연도는 한 번만 쓴다. 연도가 앞에 오는 말은 "2026년 1월 – 6월", 뒤에 오는 말은 "Jan – Jun 2026".
+        guard s.year == e.year else { return "\(first) – \(last)" }
+        return first.hasPrefix("\(s.year ?? 0)")
+            ? "\(first) – \(Strings.monthShort(e.month ?? 1))"
+            : "\(Strings.monthShort(s.month ?? 1)) – \(last)"
     }
 
     var body: some View {
@@ -175,7 +181,8 @@ struct MiniMonthView: View {
         let font: Font = large ? .body : .caption2
         let cellHeight: CGFloat = large ? 30 : 18
         VStack(alignment: .leading, spacing: 4) {
-            Text(monthName)
+            // 연도는 위 제목이 말한다 — 달 이름만
+            Text(Strings.monthShort(calendar.component(.month, from: month)))
                 .font(large ? .headline : .subheadline.bold())
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)

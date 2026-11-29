@@ -1037,32 +1037,6 @@ extension Strings {
               .thai: "ลาไปแล้ว \(days) วัน", .vietnamese: "Đã nghỉ \(days) ngày", .arabic: "الإجازات السابقة: \(arDays(days))"])
     }
 
-    public static var quickAddPastHint: String {
-        pick([.korean: "여러 날을 한 번에 고를 수 있어요. 다른 달로 넘겨도 고른 날은 그대로 남아요. 다시 누르면 빠져요.",
-              .english: "Pick as many days as you like. They stay picked when you change months. Tap again to remove one.",
-              .japanese: "何日でもまとめて選べます。月を変えても選んだ日はそのまま。もう一度タップで外せます。",
-              .chinese: "可以一次选多天。换到别的月份，已选的日子也会保留。再点一次即可取消。",
-              .german: "Wähle beliebig viele Tage. Sie bleiben gewählt, wenn du den Monat wechselst. Nochmal tippen entfernt sie.",
-              .french: "Choisissez autant de jours que vous voulez. Ils restent choisis quand vous changez de mois. Touchez à nouveau pour en retirer un.",
-              .spanish: "Elige todos los días que quieras. Siguen elegidos al cambiar de mes. Toca otra vez para quitar uno.",
-              .italian: "Scegli tutti i giorni che vuoi. Restano scelti anche cambiando mese. Tocca di nuovo per toglierne uno.",
-              .portuguese: "Escolha quantos dias quiser. Eles continuam escolhidos ao mudar de mês. Toque de novo para tirar um.",
-              .chineseTraditional: "可以一次選多天。換到別的月份，已選的日子也會保留。再點一次即可取消。",
-              .dutch: "Kies zoveel dagen als je wilt. Ze blijven gekozen als je van maand wisselt. Tik nog eens om er een te verwijderen.",
-              .swedish: "Välj så många dagar du vill. De ligger kvar när du byter månad. Tryck igen för att ta bort en.",
-              .norwegian: "Velg så mange dager du vil. De blir stående når du bytter måned. Trykk igjen for å fjerne en.",
-              .danish: "Vælg så mange dage, du vil. De bliver valgt, når du skifter måned. Tryk igen for at fjerne en.",
-              .finnish: "Valitse niin monta päivää kuin haluat. Ne pysyvät valittuina, vaikka vaihdat kuukautta. Poista napauttamalla uudelleen.",
-              .polish: "Wybierz dowolnie wiele dni. Zostają wybrane po zmianie miesiąca. Stuknij ponownie, aby usunąć.",
-              .czech: "Vyber kolik dní chceš. Zůstanou vybrané i po změně měsíce. Dalším klepnutím den odebereš.",
-              .greek: "Διάλεξε όσες μέρες θέλεις. Μένουν επιλεγμένες όταν αλλάζεις μήνα. Πάτησε ξανά για να αφαιρέσεις μία.",
-              .turkish: "İstediğin kadar gün seç. Ay değiştirince de seçili kalır. Kaldırmak için tekrar dokun.",
-              .russian: "Выбирайте сколько угодно дней. Они сохраняются при смене месяца. Нажмите ещё раз, чтобы убрать.",
-              .indonesian: "Pilih sebanyak hari yang kamu mau. Tetap terpilih saat ganti bulan. Ketuk lagi untuk menghapus.",
-              .thai: "เลือกได้หลายวันพร้อมกัน เปลี่ยนเดือนแล้ววันที่เลือกยังอยู่ แตะซ้ำเพื่อเอาออก",
-              .vietnamese: "Chọn bao nhiêu ngày cũng được. Đổi tháng thì ngày đã chọn vẫn giữ nguyên. Chạm lại để bỏ.", .arabic: "اختر ما تشاء من الأيام. تبقى الأيام المحددة عند تغيير الشهر. اضغط مرة أخرى لإلغاء التحديد."])
-    }
-
     public static func quickAddPastSaved(_ days: Int) -> String {
         pick([.korean: "지난 휴가 \(days)일을 넣었어요", .english: days == 1 ? "Added 1 day you took off" : "Added \(days) days you took off",
               .japanese: "取った休み\(days)日を記録しました", .chinese: "已记下\(days)天休假",

@@ -699,14 +699,16 @@ private struct CustomHolidayRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(holiday.name)
                         .font(.body)
-                    HStack(spacing: 4) {
-                        Image(systemName: holiday.repeatsYearly ? "repeat" : "person.fill")
-                            .font(.body)
-                            .voDecorative()
-                        Text(holiday.repeatsYearly ? Strings.holidayEveryYear : Strings.holidayAddedByMe)
-                            .font(.body)
+                    if holiday.repeatsYearly {
+                        HStack(spacing: 4) {
+                            Image(systemName: "repeat")
+                                .font(.body)
+                                .voDecorative()
+                            Text(Strings.holidayEveryYear)
+                                .font(.body)
+                        }
+                        .foregroundStyle(.purple)
                     }
-                    .foregroundStyle(.purple)
                 }
 
                 Spacer()
@@ -775,9 +777,12 @@ private struct SchoolBreakRow: View {
                         Text("\(item.startDate.appMonthDay) – \(item.endDate.appMonthDay) · \(Strings.breakDays(days))")
                             .font(.body)
                             .foregroundStyle(.secondary)
-                        Text(kindLabel)
-                            .font(.body)
-                            .foregroundStyle(tint)
+                        // 휴가 불가 기간은 화면 제목이, 이름을 비워 넣은 방학은 이름이 이미 종류를 말한다
+                        if item.kind != .blackout, item.name != kindLabel {
+                            Text(kindLabel)
+                                .font(.body)
+                                .foregroundStyle(tint)
+                        }
                     }
                     Spacer()
                 }

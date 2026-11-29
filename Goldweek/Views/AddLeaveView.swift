@@ -79,7 +79,6 @@ struct AddLeaveView: View {
                 if selectedTab == 0 || isLeisure {
                     LeaveRegistrationView(
                         profile: profile,
-                        leaveRecords: Array(leaveRecords.prefix(5)),
                         initialDate: initialDate,
                         initialEndDate: initialEndDate
                     )
@@ -117,14 +116,17 @@ struct LeisureStatusHeader: View {
 
             Spacer()
 
-            VStack(alignment: .trailing, spacing: 4) {
-                Text(goalDays > 0 ? Strings.leisureGoalRemaining : Strings.leisureTotalPlan)
-                    .font(.body)
-                    .fontWeight(.medium)
-                    .foregroundStyle(.secondary)
-                Text(goalDays > 0 ? "\(Strings.dayCount(max(0, goalDays - usedDays)))" : "\(Strings.dayCount(usedDays))")
-                    .font(.title2.bold())
-                    .foregroundStyle(.purple)
+            // 목표가 없으면 오른쪽 칸은 왼쪽과 같은 숫자다 — 목표가 있을 때만
+            if goalDays > 0 {
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text(Strings.leisureGoalRemaining)
+                        .font(.body)
+                        .fontWeight(.medium)
+                        .foregroundStyle(.secondary)
+                    Text("\(Strings.dayCount(max(0, goalDays - usedDays)))")
+                        .font(.title2.bold())
+                        .foregroundStyle(.purple)
+                }
             }
         }
         .padding()
@@ -286,11 +288,11 @@ struct LeaveStatusHeader: View {
 // MARK: - 휴가 등록 뷰
 struct LeaveRegistrationView: View {
     @Bindable var profile: UserProfile
-    let leaveRecords: [LeaveRecord]
     var initialDate: Date? = nil
     var initialEndDate: Date? = nil
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
     /// 처음 열 때 시작일을 바꾸면 아래 onChange 가 끝나는 날을 길이만큼 옮긴다 — 그때 받은 끝나는 날을 쓴다
     @State private var pendingInitialEnd: Date?
 
@@ -312,7 +314,6 @@ struct LeaveRegistrationView: View {
     @State private var note = ""
     @State private var showingAlert = false
     @State private var alertMessage = ""
-    @State private var isSuccess = false
     @State private var isSaving = false
     @State private var selectedBonusLeave: BonusLeave?
     @FocusState private var isNoteFocused: Bool
@@ -494,12 +495,6 @@ struct LeaveRegistrationView: View {
                         Image(systemName: "gift.fill").foregroundStyle(AppTheme.Colors.bonus)
                         Text(Strings.bonusUseSectionHeader)
                     }
-                } footer: {
-                    if selectedBonusLeave != nil {
-                        Text(Strings.bonusUseFooterSelected)
-                    } else {
-                        Text(Strings.bonusUseFooterUnselected)
-                    }
                 }
             }
 
@@ -533,11 +528,6 @@ struct LeaveRegistrationView: View {
                                         .font(.body)
                                         .fontWeight(.semibold)
                                         .cellLabel()
-                                    Text(len == .hours ? Strings.hoursLengthHint
-                                         : len == .quarter ? "0.25\(Strings.dayUnitSuffix)" : len == .half ? "0.5\(Strings.dayUnitSuffix)" : "1\(Strings.dayUnitSuffix)~")
-                                        .font(.body)
-                                        .cellLabel()
-                                        .opacity(0.8)
                                 }
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 10)
@@ -647,8 +637,6 @@ struct LeaveRegistrationView: View {
                     }
                     .padding(.vertical, 4)
                 }
-            } header: {
-                Text(Strings.leaveTypeSection)
             } footer: {
                 if selectedBonusLeave == nil && !category.deductsFromAnnual {
                     HStack(spacing: 4) {
@@ -696,18 +684,9 @@ struct LeaveRegistrationView: View {
                 HStack {
                     Text(Strings.daysUsed)
                     Spacer()
-                    HStack(spacing: 4) {
-                        Text(length == .hours ? Strings.durationText(minutes: durationMinutes) : Strings.leaveLengthName(length))
-                            .font(.body)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(AppTheme.Colors.brand.opacity(0.15))
-                            .foregroundStyle(AppTheme.Colors.brand)
-                            .clipShape(Capsule())
-                        Text("\(String(format: leaveDays == Double(Int(leaveDays)) ? "%.0f" : "%.2g", leaveDays))\(Strings.dayUnitSuffix)")
-                            .foregroundStyle(.blue)
-                            .fontWeight(.semibold)
-                    }
+                    Text("\(String(format: leaveDays == Double(Int(leaveDays)) ? "%.0f" : "%.2g", leaveDays))\(Strings.dayUnitSuffix)")
+                        .foregroundStyle(.blue)
+                        .fontWeight(.semibold)
                 }
 
                 // 내년 휴가를 미리 잡는 중이면 어느 해 연차에서 빠지는지 알린다
@@ -804,15 +783,6 @@ struct LeaveRegistrationView: View {
                     }
                 }
             }
-
-            // 최근 등록 내역
-            if !leaveRecords.isEmpty {
-                Section(Strings.recentRecords) {
-                    ForEach(leaveRecords) { record in
-                        LeaveRecordRow(record: record)
-                    }
-                }
-            }
         }
         .onChange(of: startDate) { oldStart, newStart in
             let calendar = Calendar.app
@@ -879,7 +849,6 @@ struct LeaveRegistrationView: View {
     private func addLeave() {
         guard canAddLeave else {
             alertMessage = addDisabledReason ?? Strings.insufficientLeave
-            isSuccess = false
             showingAlert = true
             HapticFeedback.error()
             return
@@ -922,22 +891,14 @@ struct LeaveRegistrationView: View {
             if BonusLeaveReconciler.reconcile(records: records, bonuses: unusedBonusLeaves) {
                 try? modelContext.save()
             }
-            let typeName = selectedBonusLeave != nil
-                ? Strings.bonusLeaveTypeName(selectedBonusLeave!.type)
-                : categoryName
-            alertMessage = Strings.leaveRegistered(typeName)
-            isSuccess = true
-            // 초기화
-            note = ""
-            startDate = Date()
-            endDate = Date()
-            selectedBonusLeave = nil
             HapticFeedback.success()
             UsageReportingService.record(event: "leave_added:\(customType == nil ? category.rawValue : "custom")")
             if length == .hours { UsageReportingService.record(event: "leave_added_hours") }
+            // 넣었으면 닫는다 — 넣은 휴가는 현황 · 캘린더가 보여 준다
+            dismiss()
         } catch {
             alertMessage = Strings.saveFailed
-            isSuccess = false
+            showingAlert = true
             HapticFeedback.error()
             // 롤백
             if let bonus = selectedBonusLeave {
@@ -948,7 +909,6 @@ struct LeaveRegistrationView: View {
         }
 
         isSaving = false
-        showingAlert = true
     }
 }
 
@@ -1530,70 +1490,6 @@ struct BonusLeaveRow: View {
     }
 }
 
-// MARK: - 연차 기록 행
-struct LeaveRecordRow: View {
-    let record: LeaveRecord
-
-    var dateRangeText: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "M/d"
-
-        if record.type == .half || record.type == .quarter || Calendar.app.isDate(record.startDate, inSameDayAs: record.endDate) {
-            return formatter.string(from: record.startDate)
-        }
-        return "\(formatter.string(from: record.startDate)) - \(formatter.string(from: record.endDate))"
-    }
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    HStack(spacing: 4) {
-                        Image(systemName: record.type.icon)
-                            .font(.body)
-                        Text(record.displayTypeName)
-                    }
-                    .font(.body)
-                    .fontWeight(.medium)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(record.type.themeColor)
-                    .foregroundStyle(.white)
-                    .clipShape(Capsule())
-
-                    Text(Strings.leaveStatusName(record.status))
-                        .font(.body)
-                        .fontWeight(.medium)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(record.status.themeColor)
-                        .foregroundStyle(.white)
-                        .clipShape(Capsule())
-                }
-
-                Text(dateRangeText)
-                    .font(.body.bold())
-
-                if !record.note.isEmpty {
-                    Text(record.note)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Spacer()
-
-            if record.isRecommended {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(AppTheme.Colors.bonus)
-            }
-        }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(record.displayTypeName), \(dateRangeText), \(Strings.leaveStatusName(record.status))")
-    }
-}
-
 #Preview {
     @Previewable @State var profile = UserProfile(name: "Test", yearStartMonth: 1, totalAnnualLeave: 15, usedLeave: 5)
 
@@ -1915,11 +1811,6 @@ struct QuickAddLeaveSheet: View {
             )
             .padding()
             .cardSurface()
-
-            Text(Strings.quickAddPastHint)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .padding()
     }

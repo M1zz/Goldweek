@@ -581,35 +581,6 @@ public enum Strings {
         }
     }
 
-    public static var efficiency: String {
-        switch lang {
-        case .korean: return "효율"
-        case .english: return "Efficiency"
-        case .swedish: return "Effektivitet"
-        case .norwegian: return "Effektivitet"
-        case .danish: return "Effektivitet"
-        case .finnish: return "Tehokkuus"
-        case .polish: return "Efektywność"
-        case .czech: return "Efektivita"
-        case .greek: return "Απόδοση"
-        case .turkish: return "Verimlilik"
-        case .russian: return "Выгода"
-        case .indonesian: return "Efisiensi"
-        case .thai: return "ความคุ้มค่า"
-        case .vietnamese: return "Hiệu quả"
-        case .arabic: return "الكفاءة"
-        case .dutch: return "Efficiëntie"
-        case .japanese: return "効率"
-        case .chinese: return "效率"
-        case .german: return "Effizienz"
-        case .french: return "Efficacité"
-        case .spanish: return "Eficiencia"
-        case .italian: return "Efficienza"
-        case .portuguese: return "Eficiência"
-        case .chineseTraditional: return "效率"
-        }
-    }
-
     public static var leaveHistory: String {
         switch lang {
         case .korean: return "휴가 사용 내역"
@@ -2432,64 +2403,6 @@ public enum Strings {
         }
     }
 
-    public static var availableLeaveLabel: String {
-        switch lang {
-        case .korean: return "사용 가능 연차"
-        case .english: return "Available Leave"
-        case .swedish: return "Tillgänglig semester"
-        case .norwegian: return "Tilgjengelig ferie"
-        case .danish: return "Tilgængelig ferie"
-        case .finnish: return "Käytettävissä oleva loma"
-        case .polish: return "Dostępny urlop"
-        case .czech: return "Dostupná dovolená"
-        case .greek: return "Διαθέσιμη άδεια"
-        case .turkish: return "Kullanılabilir İzin"
-        case .russian: return "Доступно дней"
-        case .indonesian: return "Cuti Tersedia"
-        case .thai: return "วันลาที่ใช้ได้"
-        case .vietnamese: return "Phép còn dùng được"
-        case .arabic: return "الإجازة المتاحة"
-        case .dutch: return "Beschikbare vakantiedagen"
-        case .japanese: return "利用可能有給"
-        case .chinese: return "可用年假"
-        case .german: return "Verfügbarer Urlaub"
-        case .french: return "Congés disponibles"
-        case .spanish: return "Vacaciones disponibles"
-        case .italian: return "Ferie disponibili"
-        case .portuguese: return "Férias disponíveis"
-        case .chineseTraditional: return "可用特休"
-        }
-    }
-
-    public static func baseAndBonus(base: String, bonus: String) -> String {
-        switch lang {
-        case .korean: return "기본 \(base)일 + 보너스 \(bonus)일"
-        case .english: return "Base \(base)d + Bonus \(bonus)d"
-        case .swedish: return "Bas \(base)d + Bonus \(bonus)d"
-        case .norwegian: return "Grunn \(base)d + bonus \(bonus)d"
-        case .danish: return "Basis \(base)d + bonus \(bonus)d"
-        case .finnish: return "Perus \(base) pv + bonus \(bonus) pv"
-        case .polish: return "Podstawa: \(base) d + bonus: \(bonus) d"
-        case .czech: return "Základ \(base) d + bonus \(bonus) d"
-        case .greek: return "Βασική \(base)ημ + Μπόνους \(bonus)ημ"
-        case .turkish: return "Temel \(base)g + Bonus \(bonus)g"
-        case .russian: return "Основные \(base) дн. + бонусные \(bonus) дн."
-        case .indonesian: return "Dasar \(base) hr + Bonus \(bonus) hr"
-        case .thai: return "พื้นฐาน \(base) วัน + โบนัส \(bonus) วัน"
-        case .vietnamese: return "Cơ bản \(base) ngày + Thưởng \(bonus) ngày"
-        case .arabic: return "الأساسي \(arDays(base)) + الإضافي \(arDays(bonus))"
-        case .dutch: return "Basis \(base)d + bonus \(bonus)d"
-        case .japanese: return "基本 \(base)日 + ボーナス \(bonus)日"
-        case .chinese: return "基本 \(base)天 + 奖励 \(bonus)天"
-        case .german: return "Basis \(base) T. + Bonus \(bonus) T."
-        case .french: return "Base \(base) j + bonus \(bonus) j"
-        case .spanish: return "Base \(base) d + extra \(bonus) d"
-        case .italian: return "Base \(base) g + bonus \(bonus) g"
-        case .portuguese: return "Base \(base) d + bônus \(bonus) d"
-        case .chineseTraditional: return "基本 \(base)天 + 獎勵 \(bonus)天"
-        }
-    }
-
     public static var totalLeave: String {
         switch lang {
         case .korean: return "총 연차"
@@ -2690,238 +2603,6 @@ public enum Strings {
         case .italian: return "Stile di ferie"
         case .portuguese: return "Estilo de férias"
         case .chineseTraditional: return "休假風格"
-        }
-    }
-
-    public static var preferencesSettings: String {
-        switch lang {
-        case .korean: return "선호도 설정"
-        case .english: return "Preferences"
-        case .swedish: return "Preferenser"
-        case .norwegian: return "Preferanser"
-        case .danish: return "Præferencer"
-        case .finnish: return "Toiveet"
-        case .polish: return "Preferencje"
-        case .czech: return "Preference"
-        case .greek: return "Προτιμήσεις"
-        case .turkish: return "Tercihler"
-        case .russian: return "Предпочтения"
-        case .indonesian: return "Preferensi"
-        case .thai: return "ความชอบ"
-        case .vietnamese: return "Sở thích"
-        case .arabic: return "التفضيلات"
-        case .dutch: return "Voorkeuren"
-        case .japanese: return "好み設定"
-        case .chinese: return "偏好设置"
-        case .german: return "Vorlieben"
-        case .french: return "Préférences"
-        case .spanish: return "Preferencias"
-        case .italian: return "Preferenze"
-        case .portuguese: return "Preferências"
-        case .chineseTraditional: return "偏好設定"
-        }
-    }
-
-    public static var preferredDuration: String {
-        switch lang {
-        case .korean: return "선호 기간"
-        case .english: return "Duration"
-        case .swedish: return "Längd"
-        case .norwegian: return "Varighet"
-        case .danish: return "Varighed"
-        case .finnish: return "Kesto"
-        case .polish: return "Długość"
-        case .czech: return "Délka"
-        case .greek: return "Διάρκεια"
-        case .turkish: return "Süre"
-        case .russian: return "Длительность"
-        case .indonesian: return "Durasi"
-        case .thai: return "ระยะเวลา"
-        case .vietnamese: return "Thời lượng"
-        case .arabic: return "المدة المفضلة"
-        case .dutch: return "Duur"
-        case .japanese: return "期間"
-        case .chinese: return "偏好时长"
-        case .german: return "Dauer"
-        case .french: return "Durée"
-        case .spanish: return "Duración"
-        case .italian: return "Durata"
-        case .portuguese: return "Duração"
-        case .chineseTraditional: return "偏好天數"
-        }
-    }
-
-    public static var preferredSeason: String {
-        switch lang {
-        case .korean: return "선호 계절"
-        case .english: return "Season"
-        case .swedish: return "Säsong"
-        case .norwegian: return "Sesong"
-        case .danish: return "Sæson"
-        case .finnish: return "Vuodenaika"
-        case .polish: return "Pora roku"
-        case .czech: return "Roční období"
-        case .greek: return "Εποχή"
-        case .turkish: return "Mevsim"
-        case .russian: return "Сезон"
-        case .indonesian: return "Musim"
-        case .thai: return "ฤดูกาล"
-        case .vietnamese: return "Mùa"
-        case .arabic: return "الموسم المفضل"
-        case .dutch: return "Seizoen"
-        case .japanese: return "季節"
-        case .chinese: return "偏好季节"
-        case .german: return "Jahreszeit"
-        case .french: return "Saison"
-        case .spanish: return "Estación"
-        case .italian: return "Stagione"
-        case .portuguese: return "Estação"
-        case .chineseTraditional: return "偏好季節"
-        }
-    }
-
-    public static var preferredActivity: String {
-        switch lang {
-        case .korean: return "선호 활동"
-        case .english: return "Activity"
-        case .swedish: return "Aktivitet"
-        case .norwegian: return "Aktivitet"
-        case .danish: return "Aktivitet"
-        case .finnish: return "Aktiviteetit"
-        case .polish: return "Aktywność"
-        case .czech: return "Aktivita"
-        case .greek: return "Δραστηριότητα"
-        case .turkish: return "Aktivite"
-        case .russian: return "Занятия"
-        case .indonesian: return "Aktivitas"
-        case .thai: return "กิจกรรม"
-        case .vietnamese: return "Hoạt động"
-        case .arabic: return "النشاط المفضل"
-        case .dutch: return "Activiteit"
-        case .japanese: return "活動"
-        case .chinese: return "偏好活动"
-        case .german: return "Aktivität"
-        case .french: return "Activité"
-        case .spanish: return "Actividad"
-        case .italian: return "Attività"
-        case .portuguese: return "Atividade"
-        case .chineseTraditional: return "偏好活動"
-        }
-    }
-
-    public static var usageStats: String {
-        switch lang {
-        case .korean: return "사용 통계"
-        case .english: return "Usage Stats"
-        case .swedish: return "Användningsstatistik"
-        case .norwegian: return "Bruksstatistikk"
-        case .danish: return "Brugsstatistik"
-        case .finnish: return "Käyttötilastot"
-        case .polish: return "Statystyki użycia"
-        case .czech: return "Statistiky čerpání"
-        case .greek: return "Στατιστικά χρήσης"
-        case .turkish: return "Kullanım İstatistikleri"
-        case .russian: return "Статистика"
-        case .indonesian: return "Statistik Pemakaian"
-        case .thai: return "สถิติการใช้"
-        case .vietnamese: return "Thống kê sử dụng"
-        case .arabic: return "إحصاءات الاستخدام"
-        case .dutch: return "Gebruiksstatistieken"
-        case .japanese: return "利用統計"
-        case .chinese: return "使用统计"
-        case .german: return "Nutzungsstatistik"
-        case .french: return "Statistiques d'utilisation"
-        case .spanish: return "Estadísticas de uso"
-        case .italian: return "Statistiche di utilizzo"
-        case .portuguese: return "Estatísticas de uso"
-        case .chineseTraditional: return "使用統計"
-        }
-    }
-
-    public static var completed: String {
-        switch lang {
-        case .korean: return "사용 완료"
-        case .english: return "Completed"
-        case .swedish: return "Genomförd"
-        case .norwegian: return "Fullført"
-        case .danish: return "Gennemført"
-        case .finnish: return "Toteutunut"
-        case .polish: return "Zakończone"
-        case .czech: return "Dokončeno"
-        case .greek: return "Ολοκληρώθηκαν"
-        case .turkish: return "Tamamlanan"
-        case .russian: return "Использовано"
-        case .indonesian: return "Selesai"
-        case .thai: return "ใช้แล้ว"
-        case .vietnamese: return "Đã nghỉ"
-        case .arabic: return "مستخدمة"
-        case .dutch: return "Voltooid"
-        case .japanese: return "使用済み"
-        case .chinese: return "已完成"
-        case .german: return "Genommen"
-        case .french: return "Pris"
-        case .spanish: return "Disfrutadas"
-        case .italian: return "Godute"
-        case .portuguese: return "Usadas"
-        case .chineseTraditional: return "已使用"
-        }
-    }
-
-    public static var plannedLeave: String {
-        switch lang {
-        case .korean: return "예정된 휴가"
-        case .english: return "Planned Leave"
-        case .swedish: return "Planerad ledighet"
-        case .norwegian: return "Planlagt ferie"
-        case .danish: return "Planlagt ferie"
-        case .finnish: return "Suunniteltu loma"
-        case .polish: return "Zaplanowany urlop"
-        case .czech: return "Plánovaná dovolená"
-        case .greek: return "Προγραμματισμένη άδεια"
-        case .turkish: return "Planlanan İzin"
-        case .russian: return "Запланировано"
-        case .indonesian: return "Cuti Terjadwal"
-        case .thai: return "วันลาที่วางแผนไว้"
-        case .vietnamese: return "Phép dự kiến"
-        case .arabic: return "إجازات مخططة"
-        case .dutch: return "Gepland verlof"
-        case .japanese: return "予定の休暇"
-        case .chinese: return "计划中的假期"
-        case .german: return "Geplanter Urlaub"
-        case .french: return "Congés prévus"
-        case .spanish: return "Vacaciones previstas"
-        case .italian: return "Ferie programmate"
-        case .portuguese: return "Férias planejadas"
-        case .chineseTraditional: return "預定的休假"
-        }
-    }
-
-    public static var leaveUsageRate: String {
-        switch lang {
-        case .korean: return "연차 소진율"
-        case .english: return "Usage Rate"
-        case .swedish: return "Användningsgrad"
-        case .norwegian: return "Bruksgrad"
-        case .danish: return "Forbrugsrate"
-        case .finnish: return "Käyttöaste"
-        case .polish: return "Wskaźnik wykorzystania"
-        case .czech: return "Míra čerpání"
-        case .greek: return "Ποσοστό χρήσης"
-        case .turkish: return "Kullanım Oranı"
-        case .russian: return "Доля использования"
-        case .indonesian: return "Tingkat Pemakaian"
-        case .thai: return "อัตราการใช้"
-        case .vietnamese: return "Tỷ lệ sử dụng"
-        case .arabic: return "نسبة استهلاك الإجازة"
-        case .dutch: return "Gebruikspercentage"
-        case .japanese: return "消化率"
-        case .chinese: return "使用率"
-        case .german: return "Nutzungsquote"
-        case .french: return "Taux d'utilisation"
-        case .spanish: return "Tasa de uso"
-        case .italian: return "Tasso di utilizzo"
-        case .portuguese: return "Taxa de uso"
-        case .chineseTraditional: return "特休使用率"
         }
     }
 
@@ -5172,122 +4853,6 @@ public enum Strings {
         }
     }
 
-    public static var contactDeveloperSection: String {
-        switch lang {
-        case .korean: return "개발자에게 문의"
-        case .english: return "Contact the Developer"
-        case .swedish: return "Kontakta utvecklaren"
-        case .norwegian: return "Kontakt utvikleren"
-        case .danish: return "Kontakt udvikleren"
-        case .finnish: return "Ota yhteyttä kehittäjään"
-        case .polish: return "Skontaktuj się z twórcą"
-        case .czech: return "Kontakt na vývojáře"
-        case .greek: return "Επικοινωνία με τον προγραμματιστή"
-        case .turkish: return "Geliştiriciyle İletişime Geç"
-        case .russian: return "Написать разработчику"
-        case .indonesian: return "Hubungi Developer"
-        case .thai: return "ติดต่อนักพัฒนา"
-        case .vietnamese: return "Liên hệ nhà phát triển"
-        case .arabic: return "تواصل مع المطوّر"
-        case .dutch: return "Neem contact op met de ontwikkelaar"
-        case .japanese: return "開発者に問い合わせ"
-        case .chinese: return "联系开发者"
-        case .german: return "Entwickler kontaktieren"
-        case .french: return "Contacter le développeur"
-        case .spanish: return "Contactar al desarrollador"
-        case .italian: return "Contatta lo sviluppatore"
-        case .portuguese: return "Falar com o desenvolvedor"
-        case .chineseTraditional: return "聯絡開發者"
-        }
-    }
-
-    public static var contactByEmail: String {
-        switch lang {
-        case .korean: return "이메일로 문의하기"
-        case .english: return "Contact via Email"
-        case .swedish: return "Kontakta via e-post"
-        case .norwegian: return "Kontakt via e-post"
-        case .danish: return "Kontakt via e-mail"
-        case .finnish: return "Ota yhteyttä sähköpostilla"
-        case .polish: return "Napisz e-mail"
-        case .czech: return "Napsat e-mail"
-        case .greek: return "Επικοινωνία μέσω email"
-        case .turkish: return "E-posta ile İletişim"
-        case .russian: return "Написать на e-mail"
-        case .indonesian: return "Hubungi via Email"
-        case .thai: return "ติดต่อทางอีเมล"
-        case .vietnamese: return "Liên hệ qua email"
-        case .arabic: return "تواصل عبر البريد الإلكتروني"
-        case .dutch: return "Contact via e-mail"
-        case .japanese: return "メールで問い合わせ"
-        case .chinese: return "通过邮件联系"
-        case .german: return "Per E-Mail kontaktieren"
-        case .french: return "Contacter par e-mail"
-        case .spanish: return "Contactar por correo"
-        case .italian: return "Contatta via email"
-        case .portuguese: return "Contato por e-mail"
-        case .chineseTraditional: return "透過電子郵件聯絡"
-        }
-    }
-
-    public static var contactByInstagram: String {
-        switch lang {
-        case .korean: return "인스타그램 DM (@lee25_ios)"
-        case .english: return "Instagram DM (@lee25_ios)"
-        case .swedish: return "Instagram DM (@lee25_ios)"
-        case .norwegian: return "Instagram DM (@lee25_ios)"
-        case .danish: return "Instagram DM (@lee25_ios)"
-        case .finnish: return "Instagram DM (@lee25_ios)"
-        case .polish: return "Instagram DM (@lee25_ios)"
-        case .czech: return "Instagram DM (@lee25_ios)"
-        case .greek: return "Instagram DM (@lee25_ios)"
-        case .turkish: return "Instagram DM (@lee25_ios)"
-        case .russian: return "Instagram Direct (@lee25_ios)"
-        case .indonesian: return "DM Instagram (@lee25_ios)"
-        case .thai: return "DM ทาง Instagram (@lee25_ios)"
-        case .vietnamese: return "Nhắn tin Instagram (@lee25_ios)"
-        case .arabic: return "رسالة على إنستغرام (@lee25_ios)"
-        case .dutch: return "Instagram DM (@lee25_ios)"
-        case .japanese: return "Instagram DM (@lee25_ios)"
-        case .chinese: return "Instagram 私信 (@lee25_ios)"
-        case .german: return "Instagram-DM (@lee25_ios)"
-        case .french: return "DM Instagram (@lee25_ios)"
-        case .spanish: return "DM de Instagram (@lee25_ios)"
-        case .italian: return "DM su Instagram (@lee25_ios)"
-        case .portuguese: return "DM no Instagram (@lee25_ios)"
-        case .chineseTraditional: return "Instagram 私訊 (@lee25_ios)"
-        }
-    }
-
-    public static var contactDeveloperFooter: String {
-        switch lang {
-        case .korean: return "버그 제보와 기능 제안을 환영합니다."
-        case .english: return "Bug reports and feature suggestions are welcome."
-        case .swedish: return "Buggrapporter och funktionsförslag är välkomna."
-        case .norwegian: return "Feilrapporter og forslag til nye funksjoner er velkomne."
-        case .danish: return "Fejlrapporter og forslag til funktioner er meget velkomne."
-        case .finnish: return "Virheilmoitukset ja ominaisuusehdotukset ovat tervetulleita."
-        case .polish: return "Zgłoszenia błędów i pomysły na funkcje są mile widziane."
-        case .czech: return "Hlášení chyb i nápady na funkce uvítáme."
-        case .greek: return "Αναφορές σφαλμάτων και προτάσεις λειτουργιών είναι ευπρόσδεκτες."
-        case .turkish: return "Hata bildirimleri ve özellik önerileri memnuniyetle karşılanır."
-        case .russian: return "Будем рады сообщениям об ошибках и идеям."
-        case .indonesian: return "Laporan bug dan saran fitur sangat kami tunggu."
-        case .thai: return "ยินดีรับรายงานบั๊กและข้อเสนอแนะฟีเจอร์"
-        case .vietnamese: return "Rất mong nhận báo lỗi và góp ý tính năng từ bạn."
-        case .arabic: return "نرحّب ببلاغات الأخطاء واقتراحات الميزات."
-        case .dutch: return "Meldingen van bugs en suggesties voor functies zijn welkom."
-        case .japanese: return "バグ報告や機能提案を歓迎します。"
-        case .chinese: return "欢迎反馈问题和提出功能建议。"
-        case .german: return "Fehlerberichte und Funktionsvorschläge sind willkommen."
-        case .french: return "Signalements de bugs et suggestions bienvenus."
-        case .spanish: return "Los informes de errores y las sugerencias son bienvenidos."
-        case .italian: return "Segnalazioni di bug e suggerimenti sono benvenuti."
-        case .portuguese: return "Relatos de bugs e sugestões são bem-vindos."
-        case .chineseTraditional: return "歡迎回報錯誤與提出功能建議。"
-        }
-    }
-
     public static var confirm: String {
         switch lang {
         case .korean: return "확인"
@@ -5463,35 +5028,6 @@ public enum Strings {
     }
 
     // MARK: - 선호도 설정
-    public static var navTitlePreferences: String {
-        switch lang {
-        case .korean: return "나의 휴가 스타일"
-        case .english: return "My Vacation Style"
-        case .swedish: return "Min semesterstil"
-        case .norwegian: return "Min feriestil"
-        case .danish: return "Min feriestil"
-        case .finnish: return "Oma lomatyylini"
-        case .polish: return "Mój styl wakacji"
-        case .czech: return "Můj styl dovolené"
-        case .greek: return "Το στυλ διακοπών μου"
-        case .turkish: return "Tatil Tarzım"
-        case .russian: return "Мой стиль отпуска"
-        case .indonesian: return "Gaya Liburanku"
-        case .thai: return "สไตล์การเที่ยวของฉัน"
-        case .vietnamese: return "Phong cách du lịch của tôi"
-        case .arabic: return "أسلوبي في الإجازة"
-        case .dutch: return "Mijn vakantiestijl"
-        case .japanese: return "休暇スタイル"
-        case .chinese: return "我的休假风格"
-        case .german: return "Mein Urlaubsstil"
-        case .french: return "Mon style de congés"
-        case .spanish: return "Mi estilo de vacaciones"
-        case .italian: return "Il mio stile di ferie"
-        case .portuguese: return "Meu estilo de férias"
-        case .chineseTraditional: return "我的休假風格"
-        }
-    }
-
     public static var preferredDurationSection: String {
         switch lang {
         case .korean: return "선호하는 휴가 길이"
@@ -5547,35 +5083,6 @@ public enum Strings {
         case .italian: return "Stagione preferita (più scelte)"
         case .portuguese: return "Estação preferida (várias)"
         case .chineseTraditional: return "偏好的季節（可複選）"
-        }
-    }
-
-    public static var vacationStyleSection: String {
-        switch lang {
-        case .korean: return "휴가 스타일"
-        case .english: return "Vacation Style"
-        case .swedish: return "Semesterstil"
-        case .norwegian: return "Feriestil"
-        case .danish: return "Feriestil"
-        case .finnish: return "Lomatyyli"
-        case .polish: return "Styl wakacji"
-        case .czech: return "Styl dovolené"
-        case .greek: return "Στυλ διακοπών"
-        case .turkish: return "Tatil Tarzı"
-        case .russian: return "Стиль отпуска"
-        case .indonesian: return "Gaya Liburan"
-        case .thai: return "สไตล์การเที่ยว"
-        case .vietnamese: return "Phong cách du lịch"
-        case .arabic: return "أسلوب الإجازة"
-        case .dutch: return "Vakantiestijl"
-        case .japanese: return "休暇スタイル"
-        case .chinese: return "休假风格"
-        case .german: return "Urlaubsstil"
-        case .french: return "Style de congés"
-        case .spanish: return "Estilo de vacaciones"
-        case .italian: return "Stile di ferie"
-        case .portuguese: return "Estilo de férias"
-        case .chineseTraditional: return "休假風格"
         }
     }
 
@@ -5663,35 +5170,6 @@ public enum Strings {
         case .italian: return "Evita l'alta stagione"
         case .portuguese: return "Evitar alta temporada"
         case .chineseTraditional: return "避開旺季"
-        }
-    }
-
-    public static var preferredActivitySection: String {
-        switch lang {
-        case .korean: return "주로 하고 싶은 활동"
-        case .english: return "Preferred Activities"
-        case .swedish: return "Önskade aktiviteter"
-        case .norwegian: return "Foretrukne aktiviteter"
-        case .danish: return "Foretrukne aktiviteter"
-        case .finnish: return "Toivotut aktiviteetit"
-        case .polish: return "Preferowane aktywności"
-        case .czech: return "Oblíbené aktivity"
-        case .greek: return "Προτιμώμενες δραστηριότητες"
-        case .turkish: return "Tercih Edilen Aktiviteler"
-        case .russian: return "Любимые занятия"
-        case .indonesian: return "Aktivitas favorit"
-        case .thai: return "กิจกรรมที่ชอบ"
-        case .vietnamese: return "Hoạt động yêu thích"
-        case .arabic: return "الأنشطة المفضلة"
-        case .dutch: return "Favoriete activiteiten"
-        case .japanese: return "したい活動"
-        case .chinese: return "想做的活动"
-        case .german: return "Bevorzugte Aktivitäten"
-        case .french: return "Activités préférées"
-        case .spanish: return "Actividades preferidas"
-        case .italian: return "Attività preferite"
-        case .portuguese: return "Atividades preferidas"
-        case .chineseTraditional: return "最想做的活動"
         }
     }
 
@@ -6819,204 +6297,6 @@ public enum Strings {
             case .summer: return "夏"
             case .fall: return "秋"
             case .winter: return "冬"
-            }
-        }
-    }
-
-    // ActivityType
-    public static func activityName(_ activity: ActivityType) -> String {
-        switch lang {
-        case .korean:
-            switch activity {
-            case .travel: return "여행"
-            case .rest: return "휴식"
-            case .family: return "가족시간"
-            case .hobby: return "취미활동"
-            case .selfCare: return "자기계발"
-            }
-        case .english:
-            switch activity {
-            case .travel: return "Travel"
-            case .rest: return "Rest"
-            case .family: return "Family"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Self-care"
-            }
-        case .swedish:
-            switch activity {
-            case .travel: return "Resa"
-            case .rest: return "Vila"
-            case .family: return "Familj"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Egenvård"
-            }
-        case .norwegian:
-            switch activity {
-            case .travel: return "Reise"
-            case .rest: return "Hvile"
-            case .family: return "Familie"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Egenpleie"
-            }
-        case .danish:
-            switch activity {
-            case .travel: return "Rejse"
-            case .rest: return "Hvile"
-            case .family: return "Familie"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Egenomsorg"
-            }
-        case .finnish:
-            switch activity {
-            case .travel: return "Matkailu"
-            case .rest: return "Lepo"
-            case .family: return "Perhe"
-            case .hobby: return "Harrastus"
-            case .selfCare: return "Itsestä huolehtiminen"
-            }
-        case .polish:
-            switch activity {
-            case .travel: return "Podróż"
-            case .rest: return "Odpoczynek"
-            case .family: return "Rodzina"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Dbanie o siebie"
-            }
-        case .czech:
-            switch activity {
-            case .travel: return "Cestování"
-            case .rest: return "Odpočinek"
-            case .family: return "Rodina"
-            case .hobby: return "Koníček"
-            case .selfCare: return "Péče o sebe"
-            }
-        case .greek:
-            switch activity {
-            case .travel: return "Ταξίδι"
-            case .rest: return "Ξεκούραση"
-            case .family: return "Οικογένεια"
-            case .hobby: return "Χόμπι"
-            case .selfCare: return "Φροντίδα εαυτού"
-            }
-        case .turkish:
-            switch activity {
-            case .travel: return "Seyahat"
-            case .rest: return "Dinlenme"
-            case .family: return "Aile"
-            case .hobby: return "Hobi"
-            case .selfCare: return "Kendine Bakım"
-            }
-        case .russian:
-            switch activity {
-            case .travel: return "Путешествия"
-            case .rest: return "Отдых"
-            case .family: return "Семья"
-            case .hobby: return "Хобби"
-            case .selfCare: return "Забота о себе"
-            }
-        case .indonesian:
-            switch activity {
-            case .travel: return "Liburan"
-            case .rest: return "Istirahat"
-            case .family: return "Keluarga"
-            case .hobby: return "Hobi"
-            case .selfCare: return "Pengembangan diri"
-            }
-        case .thai:
-            switch activity {
-            case .travel: return "เที่ยว"
-            case .rest: return "พักผ่อน"
-            case .family: return "ครอบครัว"
-            case .hobby: return "งานอดิเรก"
-            case .selfCare: return "พัฒนาตัวเอง"
-            }
-        case .vietnamese:
-            switch activity {
-            case .travel: return "Du lịch"
-            case .rest: return "Nghỉ ngơi"
-            case .family: return "Gia đình"
-            case .hobby: return "Sở thích"
-            case .selfCare: return "Phát triển bản thân"
-            }
-        case .arabic:
-            switch activity {
-            case .travel: return "سفر"
-            case .rest: return "استرخاء"
-            case .family: return "وقت مع العائلة"
-            case .hobby: return "هوايات"
-            case .selfCare: return "تطوير الذات"
-            }
-        case .dutch:
-            switch activity {
-            case .travel: return "Reizen"
-            case .rest: return "Rust"
-            case .family: return "Gezin"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Zelfzorg"
-            }
-        case .japanese:
-            switch activity {
-            case .travel: return "旅行"
-            case .rest: return "休息"
-            case .family: return "家族"
-            case .hobby: return "趣味"
-            case .selfCare: return "自己啓発"
-            }
-        case .chinese:
-            switch activity {
-            case .travel: return "旅行"
-            case .rest: return "休息"
-            case .family: return "家庭"
-            case .hobby: return "爱好"
-            case .selfCare: return "自我提升"
-            }
-        case .german:
-            switch activity {
-            case .travel: return "Reisen"
-            case .rest: return "Erholung"
-            case .family: return "Familie"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Selbstfürsorge"
-            }
-        case .french:
-            switch activity {
-            case .travel: return "Voyage"
-            case .rest: return "Repos"
-            case .family: return "Famille"
-            case .hobby: return "Loisirs"
-            case .selfCare: return "Bien-être"
-            }
-        case .spanish:
-            switch activity {
-            case .travel: return "Viaje"
-            case .rest: return "Descanso"
-            case .family: return "Familia"
-            case .hobby: return "Aficiones"
-            case .selfCare: return "Bienestar"
-            }
-        case .italian:
-            switch activity {
-            case .travel: return "Viaggio"
-            case .rest: return "Riposo"
-            case .family: return "Famiglia"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Benessere"
-            }
-        case .portuguese:
-            switch activity {
-            case .travel: return "Viagem"
-            case .rest: return "Descanso"
-            case .family: return "Família"
-            case .hobby: return "Hobby"
-            case .selfCare: return "Autocuidado"
-            }
-        case .chineseTraditional:
-            switch activity {
-            case .travel: return "旅行"
-            case .rest: return "休息"
-            case .family: return "家庭"
-            case .hobby: return "嗜好"
-            case .selfCare: return "自我成長"
             }
         }
     }
@@ -9204,35 +8484,6 @@ public enum Strings {
         }
     }
 
-    public static var leaveTypeSection: String {
-        switch lang {
-        case .korean: return "휴가 유형"
-        case .english: return "Leave Type"
-        case .swedish: return "Typ av ledighet"
-        case .norwegian: return "Ferietype"
-        case .danish: return "Ferietype"
-        case .finnish: return "Loman tyyppi"
-        case .polish: return "Typ urlopu"
-        case .czech: return "Typ dovolené"
-        case .greek: return "Τύπος άδειας"
-        case .turkish: return "İzin Türü"
-        case .russian: return "Тип отпуска"
-        case .indonesian: return "Jenis cuti"
-        case .thai: return "ประเภทการลา"
-        case .vietnamese: return "Loại nghỉ"
-        case .arabic: return "نوع الإجازة"
-        case .dutch: return "Soort verlof"
-        case .japanese: return "休暇タイプ"
-        case .chinese: return "休假类型"
-        case .german: return "Urlaubsart"
-        case .french: return "Type de congé"
-        case .spanish: return "Tipo de ausencia"
-        case .italian: return "Tipo di assenza"
-        case .portuguese: return "Tipo de ausência"
-        case .chineseTraditional: return "假別"
-        }
-    }
-
     public static func noDeductionInfo(_ typeName: String) -> String {
         switch lang {
         case .korean: return "\(typeName)은(는) 연차에서 차감되지 않습니다."
@@ -9467,35 +8718,6 @@ public enum Strings {
         }
     }
 
-    public static var recentRecords: String {
-        switch lang {
-        case .korean: return "최근 등록 내역"
-        case .english: return "Recent Records"
-        case .swedish: return "Senaste poster"
-        case .norwegian: return "Siste oppføringer"
-        case .danish: return "Seneste registreringer"
-        case .finnish: return "Viimeisimmät merkinnät"
-        case .polish: return "Ostatnie wpisy"
-        case .czech: return "Poslední záznamy"
-        case .greek: return "Πρόσφατες εγγραφές"
-        case .turkish: return "Son Kayıtlar"
-        case .russian: return "Недавние записи"
-        case .indonesian: return "Catatan terbaru"
-        case .thai: return "บันทึกล่าสุด"
-        case .vietnamese: return "Ghi gần đây"
-        case .arabic: return "آخر ما سُجّل"
-        case .dutch: return "Recente registraties"
-        case .japanese: return "最近の登録"
-        case .chinese: return "最近记录"
-        case .german: return "Letzte Einträge"
-        case .french: return "Enregistrements récents"
-        case .spanish: return "Registros recientes"
-        case .italian: return "Registrazioni recenti"
-        case .portuguese: return "Registros recentes"
-        case .chineseTraditional: return "最近登記紀錄"
-        }
-    }
-
     public static var alert: String {
         switch lang {
         case .korean: return "알림"
@@ -9551,35 +8773,6 @@ public enum Strings {
         case .italian: return "Non hai abbastanza giorni di ferie."
         case .portuguese: return "Você não tem dias de férias suficientes."
         case .chineseTraditional: return "特休天數不足。"
-        }
-    }
-
-    public static func leaveRegistered(_ typeName: String) -> String {
-        switch lang {
-        case .korean: return "\(typeName)이(가) 등록되었습니다!"
-        case .english: return "\(typeName) has been registered!"
-        case .swedish: return "\(typeName) har registrerats!"
-        case .norwegian: return "\(typeName) er registrert!"
-        case .danish: return "\(typeName) er registreret!"
-        case .finnish: return "\(typeName) kirjattu!"
-        case .polish: return "Dodano: \(typeName)!"
-        case .czech: return "\(typeName) – zapsáno!"
-        case .greek: return "Η άδεια «\(typeName)» καταχωρίστηκε!"
-        case .turkish: return "\(typeName) kaydedildi!"
-        case .russian: return "\(typeName): добавлено!"
-        case .indonesian: return "\(typeName) berhasil dicatat!"
-        case .thai: return "บันทึก\(typeName)แล้ว!"
-        case .vietnamese: return "Đã ghi \(typeName)!"
-        case .arabic: return "تم التسجيل: \(typeName)"
-        case .dutch: return "\(typeName) is geregistreerd!"
-        case .japanese: return "\(typeName)が登録されました！"
-        case .chinese: return "\(typeName)已登记！"
-        case .german: return "\(typeName) wurde eingetragen!"
-        case .french: return "\(typeName) a été enregistré !"
-        case .spanish: return "¡Registrado: \(typeName)!"
-        case .italian: return "Registrato: \(typeName)!"
-        case .portuguese: return "Registrado: \(typeName)!"
-        case .chineseTraditional: return "已登記\(typeName)！"
         }
     }
 
@@ -9902,35 +9095,6 @@ public enum Strings {
         case .italian: return "Pianifica le tue prime ferie"
         case .portuguese: return "Planeje suas primeiras férias"
         case .chineseTraditional: return "規劃你的第一次休假"
-        }
-    }
-
-    public static var emptyHomeMessage: String {
-        switch lang {
-        case .korean: return "휴가를 등록하면 잔여 연차와 다가오는 일정을 한눈에 볼 수 있어요."
-        case .english: return "Register a leave to see your remaining days and upcoming plans at a glance."
-        case .swedish: return "Registrera en ledighet för att se dina återstående dagar och kommande planer med en blick."
-        case .norwegian: return "Registrer ferie for å se gjenværende dager og kommende planer på et øyeblikk."
-        case .danish: return "Registrer ferie for at se dine resterende dage og kommende planer med ét blik."
-        case .finnish: return "Kirjaa loma, niin näet jäljellä olevat päiväsi ja tulevat suunnitelmasi yhdellä silmäyksellä."
-        case .polish: return "Dodaj urlop, aby zobaczyć pozostałe dni i nadchodzące plany w jednym miejscu."
-        case .czech: return "Zapiš dovolenou a hned uvidíš zbývající dny i nadcházející plány."
-        case .greek: return "Καταχώρισε μια άδεια για να βλέπεις με μια ματιά τις υπόλοιπες ημέρες και τα επερχόμενα πλάνα σου."
-        case .turkish: return "Kalan günlerini ve yaklaşan planlarını tek bakışta görmek için bir izin kaydet."
-        case .russian: return "Добавьте отпуск — и остаток дней и ближайшие планы будут видны на одном экране."
-        case .indonesian: return "Catat cuti untuk melihat sisa jatah dan rencana terdekat sekilas."
-        case .thai: return "บันทึกวันลาเพื่อดูวันลาคงเหลือและแผนที่กำลังจะถึงได้ในพริบตา"
-        case .vietnamese: return "Ghi ngày nghỉ để xem nhanh số phép còn lại và kế hoạch sắp tới."
-        case .arabic: return "سجّل إجازة لترى رصيدك المتبقي ومواعيدك القادمة في لمحة."
-        case .dutch: return "Registreer verlof om in één oogopslag je resterende dagen en komende plannen te zien."
-        case .japanese: return "休暇を登録すると、残りの有給と今後の予定が一目でわかります。"
-        case .chinese: return "登记休假后,可一目了然地查看剩余年假和即将到来的日程。"
-        case .german: return "Trage Urlaub ein, um verbleibende Tage und anstehende Pläne auf einen Blick zu sehen."
-        case .french: return "Enregistrez un congé pour voir vos jours restants et vos prochains plans d’un coup d’œil."
-        case .spanish: return "Registra tus vacaciones para ver de un vistazo los días que te quedan y tus próximos planes."
-        case .italian: return "Registra le tue ferie per vedere a colpo d’occhio i giorni rimasti e i prossimi programmi."
-        case .portuguese: return "Registre suas férias para ver num relance os dias restantes e os próximos planos."
-        case .chineseTraditional: return "登記休假後，就能一眼看到剩餘特休和接下來的行程。"
         }
     }
 
@@ -11751,35 +10915,6 @@ public enum Strings {
         }
     }
 
-    public static var statCancelled: String {
-        switch lang {
-        case .korean: return "취소"
-        case .english: return "Cancelled"
-        case .swedish: return "Avbokad"
-        case .norwegian: return "Avlyst"
-        case .danish: return "Aflyst"
-        case .finnish: return "Peruttu"
-        case .polish: return "Anulowany"
-        case .czech: return "Zrušeno"
-        case .greek: return "Ακυρώθηκε"
-        case .turkish: return "İptal edildi"
-        case .russian: return "Отменено"
-        case .indonesian: return "Dibatalkan"
-        case .thai: return "ยกเลิกแล้ว"
-        case .vietnamese: return "Đã hủy"
-        case .arabic: return "ملغاة"
-        case .dutch: return "Geannuleerd"
-        case .japanese: return "キャンセル"
-        case .chinese: return "已取消"
-        case .german: return "Storniert"
-        case .french: return "Annulés"
-        case .spanish: return "Canceladas"
-        case .italian: return "Annullate"
-        case .portuguese: return "Canceladas"
-        case .chineseTraditional: return "已取消"
-        }
-    }
-
     public static func casesCount(_ count: Int) -> String {
         switch lang {
         case .korean: return "\(count)건"
@@ -11840,30 +10975,30 @@ public enum Strings {
 
     public static func noLeaveForYear(_ year: Int) -> String {
         switch lang {
-        case .korean: return "\(year)년에 등록된 휴가가 없습니다.\n새로운 휴가를 등록해보세요."
-        case .english: return "No leave registered for \(year).\nTry registering a new leave."
-        case .swedish: return "Ingen ledighet registrerad för \(year).\nProva att registrera en ny ledighet."
-        case .norwegian: return "Ingen ferie registrert for \(year).\nPrøv å registrere ny ferie."
-        case .danish: return "Ingen ferie registreret for \(year).\nPrøv at registrere en ny ferie."
-        case .finnish: return "Vuodelle \(year) ei ole kirjattu lomia.\nKokeile kirjata uusi loma."
-        case .polish: return "Brak urlopów w \(year).\nSpróbuj dodać nowy urlop."
-        case .czech: return "Pro rok \(year) není zapsaná žádná dovolená.\nZkus přidat novou."
-        case .greek: return "Δεν υπάρχει καταχωρισμένη άδεια για το \(year).\nΔοκίμασε να καταχωρίσεις μια νέα."
-        case .turkish: return "\(year) için kayıtlı izin yok.\nYeni bir izin kaydetmeyi dene."
-        case .russian: return "Нет отпусков за \(year) год.\nДобавьте новый отпуск."
-        case .indonesian: return "Belum ada cuti yang dicatat di \(year).\nCoba catat cuti baru."
-        case .thai: return "ยังไม่มีวันลาที่บันทึกในปี \(year)\nลองบันทึกวันลาใหม่ดู"
-        case .vietnamese: return "Chưa ghi ngày nghỉ nào trong năm \(year).\nHãy thử ghi một ngày nghỉ mới."
-        case .arabic: return "لا توجد إجازات مسجّلة في عام \(year).\nسجّل إجازة جديدة."
-        case .dutch: return "Geen verlof geregistreerd voor \(year).\nProbeer nieuw verlof te registreren."
-        case .japanese: return "\(year)年の休暇がありません。\n新しい休暇を登録してみましょう。"
-        case .chinese: return "\(year)年没有登记的休假。\n请尝试登记新的休假。"
-        case .german: return "Für \(year) ist kein Urlaub eingetragen.\nTrage einen neuen Urlaub ein."
-        case .french: return "Aucun congé enregistré pour \(year).\nEssayez d’en ajouter un."
-        case .spanish: return "No hay vacaciones registradas en \(year).\nPrueba a añadir unas nuevas."
-        case .italian: return "Non ci sono ferie registrate per il \(year).\nProva ad aggiungerne di nuove."
-        case .portuguese: return "Nenhum registro de férias em \(year).\nQue tal registrar novas férias?"
-        case .chineseTraditional: return "\(year) 年沒有登記的休假。\n試著登記新的休假吧。"
+        case .korean: return "\(year)년에 등록된 휴가가 없습니다."
+        case .english: return "No leave registered for \(year)."
+        case .swedish: return "Ingen ledighet registrerad för \(year)."
+        case .norwegian: return "Ingen ferie registrert for \(year)."
+        case .danish: return "Ingen ferie registreret for \(year)."
+        case .finnish: return "Vuodelle \(year) ei ole kirjattu lomia."
+        case .polish: return "Brak urlopów w \(year)."
+        case .czech: return "Pro rok \(year) není zapsaná žádná dovolená."
+        case .greek: return "Δεν υπάρχει καταχωρισμένη άδεια για το \(year)."
+        case .turkish: return "\(year) için kayıtlı izin yok."
+        case .russian: return "Нет отпусков за \(year) год."
+        case .indonesian: return "Belum ada cuti yang dicatat di \(year)."
+        case .thai: return "ยังไม่มีวันลาที่บันทึกในปี \(year)"
+        case .vietnamese: return "Chưa ghi ngày nghỉ nào trong năm \(year)."
+        case .arabic: return "لا توجد إجازات مسجّلة في عام \(year)."
+        case .dutch: return "Geen verlof geregistreerd voor \(year)."
+        case .japanese: return "\(year)年の休暇がありません。"
+        case .chinese: return "\(year)年没有登记的休假。"
+        case .german: return "Für \(year) ist kein Urlaub eingetragen."
+        case .french: return "Aucun congé enregistré pour \(year)."
+        case .spanish: return "No hay vacaciones registradas en \(year)."
+        case .italian: return "Non ci sono ferie registrate per il \(year)."
+        case .portuguese: return "Nenhum registro de férias em \(year)."
+        case .chineseTraditional: return "\(year) 年沒有登記的休假。"
         }
     }
 
@@ -13715,35 +12850,6 @@ public enum Strings {
         }
     }
 
-    public static var pastLeaveSheetFooter: String {
-        switch lang {
-        case .korean: return "날짜별로 개별 입력하려면 + 탭을 이용하세요"
-        case .english: return "Use the + tab to add leave by date"
-        case .swedish: return "Använd +-fliken för att lägga till ledighet efter datum"
-        case .norwegian: return "Bruk +-fanen for å legge til ferie etter dato"
-        case .danish: return "Brug fanen + til at tilføje ferie efter dato"
-        case .finnish: return "Lisää loma päivämäärällä + -välilehdellä"
-        case .polish: return "Użyj karty +, aby dodać urlop według daty"
-        case .czech: return "Na kartě + přidáš dovolenou podle data"
-        case .greek: return "Χρησιμοποίησε την καρτέλα + για να προσθέσεις άδεια ανά ημερομηνία"
-        case .turkish: return "Tarihe göre izin eklemek için + sekmesini kullan"
-        case .russian: return "Чтобы добавить отпуск по датам, откройте вкладку +"
-        case .indonesian: return "Pakai tab + untuk mencatat cuti per tanggal"
-        case .thai: return "ใช้แท็บ + เพื่อบันทึกวันลาตามวันที่"
-        case .vietnamese: return "Dùng tab + để ghi ngày nghỉ theo ngày"
-        case .arabic: return "لإدخال كل إجازة بتاريخها استخدم زر +"
-        case .dutch: return "Gebruik de +-tab om verlof op datum toe te voegen"
-        case .japanese: return "日付別に個別入力するには + タブを使ってください"
-        case .chinese: return "如需按日期单独输入,请使用 + 标签"
-        case .german: return "Nutze den +-Tab, um Urlaub nach Datum einzutragen"
-        case .french: return "Utilisez l'onglet + pour ajouter des congés par date"
-        case .spanish: return "Usa la pestaña + para añadir vacaciones por fecha"
-        case .italian: return "Usa la scheda + per aggiungere ferie per data"
-        case .portuguese: return "Use a aba + para adicionar férias por data"
-        case .chineseTraditional: return "若要依日期逐筆輸入，請使用「+」分頁"
-        }
-    }
-
     // MARK: - Pro 배너 메시지
     public static func proBannerHolidayUpcoming(_ holidayName: String, days: Int) -> String {
         switch lang {
@@ -13978,35 +13084,6 @@ public enum Strings {
         }
     }
 
-    public static var leisureTotalPlan: String {
-        switch lang {
-        case .korean: return "총 계획"
-        case .english: return "Total planned"
-        case .swedish: return "Totalt planerat"
-        case .norwegian: return "Totalt planlagt"
-        case .danish: return "Planlagt i alt"
-        case .finnish: return "Suunniteltu yhteensä"
-        case .polish: return "Razem zaplanowano"
-        case .czech: return "Celkem plánováno"
-        case .greek: return "Σύνολο προγραμματισμένων"
-        case .turkish: return "Toplam planlanan"
-        case .russian: return "Всего запланировано"
-        case .indonesian: return "Total terencana"
-        case .thai: return "วางแผนไว้ทั้งหมด"
-        case .vietnamese: return "Tổng dự kiến"
-        case .arabic: return "إجمالي المخطط"
-        case .dutch: return "Totaal gepland"
-        case .japanese: return "計画合計"
-        case .chinese: return "计划合计"
-        case .german: return "Gesamt geplant"
-        case .french: return "Total planifié"
-        case .spanish: return "Total planificado"
-        case .italian: return "Totale pianificato"
-        case .portuguese: return "Total planejado"
-        case .chineseTraditional: return "計畫總計"
-        }
-    }
-
     public static var bonusUseSectionHeader: String {
         switch lang {
         case .korean: return "보너스 연차 사용"
@@ -14033,64 +13110,6 @@ public enum Strings {
         case .italian: return "Usa ferie bonus"
         case .portuguese: return "Usar folga bônus"
         case .chineseTraditional: return "使用獎勵特休"
-        }
-    }
-
-    public static var bonusUseFooterSelected: String {
-        switch lang {
-        case .korean: return "보너스 연차를 사용합니다. 연차에서 차감되지 않습니다."
-        case .english: return "Bonus leave will be used. It won't be deducted from your annual leave."
-        case .swedish: return "Bonusledighet används. Den dras inte från din semester."
-        case .norwegian: return "Bonusferie brukes. Den trekkes ikke fra årlig ferie."
-        case .danish: return "Bonusferie bruges. Den trækkes ikke fra din årlige ferie."
-        case .finnish: return "Bonusloma käytetään. Sitä ei vähennetä vuosilomastasi."
-        case .polish: return "Zostanie użyty urlop bonusowy. Nie zmniejszy on Twojego urlopu rocznego."
-        case .czech: return "Použije se bonusová dovolená. Neodečte se z ročních dní."
-        case .greek: return "Θα χρησιμοποιηθεί μπόνους άδεια. Δεν θα αφαιρεθεί από την ετήσια άδειά σου."
-        case .turkish: return "Bonus izin kullanılacak. Yıllık izninden düşülmeyecek."
-        case .russian: return "Будут использованы бонусные дни. Из основного отпуска они не вычитаются."
-        case .indonesian: return "Cuti bonus akan dipakai. Jatah cuti tahunanmu tidak berkurang."
-        case .thai: return "จะใช้วันลาโบนัส ไม่หักวันลาพักร้อนของคุณ"
-        case .vietnamese: return "Sẽ dùng phép thưởng. Không trừ vào phép năm của bạn."
-        case .arabic: return "سيُستخدم الرصيد الإضافي، ولن يُخصم شيء من إجازتك السنوية."
-        case .dutch: return "Bonusverlof wordt gebruikt. Het wordt niet van je vakantiedagen afgetrokken."
-        case .japanese: return "ボーナス休暇を使います。年次有給からは差し引かれません。"
-        case .chinese: return "将使用奖励年假,不会从年假中扣除。"
-        case .german: return "Bonusurlaub wird verwendet. Er wird nicht von deinem Jahresurlaub abgezogen."
-        case .french: return "Les congés bonus seront utilisés. Ils ne seront pas déduits de vos congés annuels."
-        case .spanish: return "Se usarán días extra. No se descontarán de tus vacaciones anuales."
-        case .italian: return "Verranno usate le ferie bonus. Non saranno scalate dalle ferie annuali."
-        case .portuguese: return "As folgas bônus serão usadas. Elas não serão descontadas das suas férias."
-        case .chineseTraditional: return "將使用獎勵特休，不會從特休中扣除。"
-        }
-    }
-
-    public static var bonusUseFooterUnselected: String {
-        switch lang {
-        case .korean: return "탭하여 보너스 연차를 선택하면 연차 대신 사용할 수 있습니다."
-        case .english: return "Tap to select bonus leave and use it instead of annual leave."
-        case .swedish: return "Tryck för att välja bonusledighet och använda den i stället för semester."
-        case .norwegian: return "Trykk for å velge bonusferie og bruke den i stedet for årlig ferie."
-        case .danish: return "Tryk for at vælge bonusferie og bruge den i stedet for årlig ferie."
-        case .finnish: return "Napauta valitaksesi bonusloman ja käyttääksesi sitä vuosiloman sijaan."
-        case .polish: return "Stuknij, aby wybrać urlop bonusowy i użyć go zamiast rocznego."
-        case .czech: return "Klepnutím vyber bonusovou dovolenou a použij ji místo ročních dní."
-        case .greek: return "Πάτα για να επιλέξεις μπόνους άδεια και να τη χρησιμοποιήσεις αντί για την ετήσια."
-        case .turkish: return "Yıllık izin yerine kullanmak için bonus izni seçmek üzere dokun."
-        case .russian: return "Нажмите, чтобы выбрать бонусные дни и использовать их вместо отпуска."
-        case .indonesian: return "Ketuk untuk memilih cuti bonus dan memakainya sebagai ganti cuti tahunan."
-        case .thai: return "แตะเพื่อเลือกวันลาโบนัสมาใช้แทนวันลาพักร้อน"
-        case .vietnamese: return "Chạm để chọn phép thưởng và dùng thay cho phép năm."
-        case .arabic: return "اضغط لاختيار رصيد إضافي تستخدمه بدلًا من إجازتك السنوية."
-        case .dutch: return "Tik om bonusverlof te kiezen en het te gebruiken in plaats van vakantiedagen."
-        case .japanese: return "タップしてボーナス休暇を選ぶと、年次有給の代わりに使えます。"
-        case .chinese: return "点击选择奖励年假即可代替年假使用。"
-        case .german: return "Tippe, um Bonusurlaub auszuwählen und ihn statt Jahresurlaub zu nutzen."
-        case .french: return "Touchez pour choisir des congés bonus et les utiliser à la place des congés annuels."
-        case .spanish: return "Toca para elegir días extra y usarlos en lugar de tus vacaciones anuales."
-        case .italian: return "Tocca per scegliere le ferie bonus e usarle al posto delle ferie annuali."
-        case .portuguese: return "Toque para escolher folgas bônus e usá-las no lugar das férias."
-        case .chineseTraditional: return "點一下選擇獎勵特休，即可用來代替特休。"
         }
     }
 
@@ -14536,35 +13555,6 @@ public enum Strings {
     }
 
     // MARK: - 추천 이유
-    public static func mrtCityReason(city: String, season: String, days: Int) -> String {
-        switch lang {
-        case .korean: return "\(days)일 연휴엔 \(city) — \(season)"
-        case .english: return "\(city) for a \(days)-day break — \(season)"
-        case .swedish: return "\(city) för en ledighet på \(days) dagar — \(season)"
-        case .norwegian: return "\(city) på \(days) dagers pause — \(season)"
-        case .danish: return "\(city) på en pause på \(days) dage — \(season)"
-        case .finnish: return "\(city) \(days) päivän tauolle — \(season)"
-        case .polish: return "\(city) na przerwę: \(days) dni — \(season)"
-        case .czech: return "\(city) na \(days) d — \(season)"
-        case .greek: return "\(city) για διάλειμμα \(days) ημερών — \(season)"
-        case .turkish: return "\(days) günlük mola için \(city) — \(season)"
-        case .russian: return "\(city) на \(days) \(ruPlural(days, "день", "дня", "дней")) отдыха — \(season)"
-        case .indonesian: return "\(city) untuk libur \(days) hari — \(season)"
-        case .thai: return "\(city) หยุด \(days) วัน — \(season)"
-        case .vietnamese: return "\(city) nghỉ \(days) ngày — \(season)"
-        case .arabic: return "\(city) لعطلة من \(arDays(days, true)) — \(season)"
-        case .dutch: return "\(city) voor een vrije periode van \(days) dagen — \(season)"
-        case .japanese: return "\(days)日の連休には\(city) — \(season)"
-        case .chinese: return "\(days)天假期就去\(city) — \(season)"
-        case .german: return "\(city) für \(days) freie Tage — \(season)"
-        case .french: return "\(city) pour \(days) jours de pause — \(season)"
-        case .spanish: return "\(city) para un puente de \(days) días — \(season)"
-        case .italian: return "\(city) per un ponte di \(days) giorni — \(season)"
-        case .portuguese: return "\(city) para um feriadão de \(days) dias — \(season)"
-        case .chineseTraditional: return "\(days) 天連假就去\(city) — \(season)"
-        }
-    }
-
     public static var mrtFlightReasonCheapest: String {
         switch lang {
         case .korean: return "가장 저렴"
@@ -15559,35 +14549,6 @@ public enum Strings {
         }
     }
 
-    public static var showHolidaysInUpcomingDescription: String {
-        switch lang {
-        case .korean: return "홈 화면 카드에 다가오는 공휴일도 함께 보여줘요"
-        case .english: return "Also list upcoming public holidays on the home card"
-        case .swedish: return "Visa även kommande helgdagar på hemkortet"
-        case .norwegian: return "List også kommende helligdager på hjemmekortet"
-        case .danish: return "Vis også kommende helligdage på hjemmekortet"
-        case .finnish: return "Listaa tulevat pyhäpäivät myös kotikortilla"
-        case .polish: return "Pokazuj też nadchodzące święta państwowe na karcie głównej"
-        case .czech: return "Zobrazit nadcházející svátky i na domovské kartě"
-        case .greek: return "Εμφάνιση και των επερχόμενων επίσημων αργιών στην αρχική κάρτα"
-        case .turkish: return "Yaklaşan resmî tatilleri ana ekrandaki kartta da listele"
-        case .russian: return "Показывать ближайшие праздники и в карточке на главном экране"
-        case .indonesian: return "Tampilkan juga hari libur nasional terdekat di kartu beranda"
-        case .thai: return "แสดงวันหยุดนักขัตฤกษ์ที่ใกล้เข้ามาในการ์ดหน้าแรกด้วย"
-        case .vietnamese: return "Hiện cả các ngày lễ sắp tới trên thẻ trang chủ"
-        case .arabic: return "تظهر العطل الرسمية القادمة أيضًا في بطاقة الشاشة الرئيسية"
-        case .dutch: return "Toon ook komende feestdagen op de startkaart"
-        case .japanese: return "ホームのカードに今後の祝日も表示します"
-        case .chinese: return "在主页卡片中一并显示即将到来的节假日"
-        case .german: return "Zeigt auf der Startseite auch anstehende Feiertage an"
-        case .french: return "Affiche aussi les prochains jours fériés sur l'accueil"
-        case .spanish: return "Muestra también los próximos festivos en la tarjeta de inicio"
-        case .italian: return "Mostra anche le prossime festività nella scheda Home"
-        case .portuguese: return "Mostra também os próximos feriados no card da tela inicial"
-        case .chineseTraditional: return "在首頁卡片上一併顯示即將到來的國定假日"
-        }
-    }
-
     public static var holidayMgmtRestoreAll: String {
         switch lang {
         case .korean: return "기본 공휴일 모두 복원"
@@ -15904,35 +14865,6 @@ public enum Strings {
         case .italian: return "Festività sostitutiva"
         case .portuguese: return "Feriado transferido"
         case .chineseTraditional: return "補假"
-        }
-    }
-
-    public static var holidayAddedByMe: String {
-        switch lang {
-        case .korean: return "내가 추가"
-        case .english: return "Added by me"
-        case .swedish: return "Tillagd av mig"
-        case .norwegian: return "Lagt til av meg"
-        case .danish: return "Tilføjet af mig"
-        case .finnish: return "Itse lisätty"
-        case .polish: return "Dodane przeze mnie"
-        case .czech: return "Přidáno mnou"
-        case .greek: return "Προστέθηκε από εμένα"
-        case .turkish: return "Benim eklediklerim"
-        case .russian: return "Добавлено мной"
-        case .indonesian: return "Ditambahkan olehku"
-        case .thai: return "เพิ่มเอง"
-        case .vietnamese: return "Tôi tự thêm"
-        case .arabic: return "من إضافتي"
-        case .dutch: return "Door mij toegevoegd"
-        case .japanese: return "自分で追加"
-        case .chinese: return "我添加的"
-        case .german: return "Von mir hinzugefügt"
-        case .french: return "Ajouté par moi"
-        case .spanish: return "Añadido por mí"
-        case .italian: return "Aggiunto da me"
-        case .portuguese: return "Adicionado por mim"
-        case .chineseTraditional: return "我新增的"
         }
     }
 
@@ -16646,35 +15578,6 @@ public enum Strings {
         return [base, extra].compactMap { $0 }.joined(separator: " ")
     }
 
-    public static var chooseRegionTitle: String {
-        switch lang {
-        case .korean: return "일하는 지역을 골라 주세요"
-        case .english: return "Choose your region"
-        case .swedish: return "Välj din region"
-        case .norwegian: return "Velg region"
-        case .danish: return "Vælg din region"
-        case .finnish: return "Valitse alueesi"
-        case .polish: return "Wybierz swój region"
-        case .czech: return "Vyber svůj region"
-        case .greek: return "Επίλεξε την περιοχή σου"
-        case .turkish: return "Bölgeni seç"
-        case .russian: return "Выберите регион"
-        case .indonesian: return "Pilih wilayahmu"
-        case .thai: return "เลือกภูมิภาคของคุณ"
-        case .vietnamese: return "Chọn khu vực của bạn"
-        case .arabic: return "اختر منطقة عملك"
-        case .dutch: return "Kies je regio"
-        case .japanese: return "勤務地の地域を選んでください"
-        case .chinese: return "请选择你工作的地区"
-        case .german: return "Wähle dein Bundesland"
-        case .french: return "Choisissez votre région"
-        case .spanish: return "Elige tu región"
-        case .italian: return "Scegli la tua regione"
-        case .portuguese: return "Escolha sua região"
-        case .chineseTraditional: return "請選擇你工作的地區"
-        }
-    }
-
     public static func chooseRegionMessage(_ country: String) -> String {
         switch lang {
         case .korean: return "\(country)은(는) 지역마다 공휴일이 달라요. 지역을 고르면 그 지역 공휴일까지 반영해 추천해 드려요."
@@ -16730,35 +15633,6 @@ public enum Strings {
         case .italian: return "Scegli regione"
         case .portuguese: return "Escolher região"
         case .chineseTraditional: return "選擇地區"
-        }
-    }
-
-    public static var unsupportedCountryTitle: String {
-        switch lang {
-        case .korean: return "아직 지원하지 않는 국가예요"
-        case .english: return "Your country isn't supported yet"
-        case .swedish: return "Ditt land stöds inte ännu"
-        case .norwegian: return "Landet ditt støttes ikke ennå"
-        case .danish: return "Dit land understøttes endnu ikke"
-        case .finnish: return "Maatasi ei vielä tueta"
-        case .polish: return "Twój kraj nie jest jeszcze obsługiwany"
-        case .czech: return "Tvoje země zatím není podporována"
-        case .greek: return "Η χώρα σου δεν υποστηρίζεται ακόμη"
-        case .turkish: return "Ülken henüz desteklenmiyor"
-        case .russian: return "Ваша страна пока не поддерживается"
-        case .indonesian: return "Negaramu belum didukung"
-        case .thai: return "ยังไม่รองรับประเทศของคุณ"
-        case .vietnamese: return "Chưa hỗ trợ quốc gia của bạn"
-        case .arabic: return "دولتك غير مدعومة بعد"
-        case .dutch: return "Jouw land wordt nog niet ondersteund"
-        case .japanese: return "まだ対応していない国です"
-        case .chinese: return "暂不支持你所在的国家/地区"
-        case .german: return "Dein Land wird noch nicht unterstützt"
-        case .french: return "Votre pays n’est pas encore pris en charge"
-        case .spanish: return "Tu país aún no está disponible"
-        case .italian: return "Il tuo paese non è ancora supportato"
-        case .portuguese: return "Seu país ainda não é suportado"
-        case .chineseTraditional: return "尚未支援你所在的國家／地區"
         }
     }
 
@@ -16818,36 +15692,6 @@ public enum Strings {
         case .italian: return "Inserisci le mie festività"
         case .portuguese: return "Inserir meus feriados"
         case .chineseTraditional: return "自行輸入假日"
-        }
-    }
-
-    /// 직접 입력 모드인데 공휴일이 하나도 없을 때
-    public static var customHolidayNoticeTitle: String {
-        switch lang {
-        case .korean: return "공휴일을 추가해 주세요"
-        case .english: return "Add Your Holidays"
-        case .swedish: return "Lägg till dina helgdagar"
-        case .norwegian: return "Legg til dine helligdager"
-        case .danish: return "Tilføj dine helligdage"
-        case .finnish: return "Lisää omat pyhäpäiväsi"
-        case .polish: return "Dodaj swoje święta"
-        case .czech: return "Přidej své svátky"
-        case .greek: return "Πρόσθεσε τις αργίες σου"
-        case .turkish: return "Tatillerini Ekle"
-        case .russian: return "Добавьте свои праздники"
-        case .indonesian: return "Tambahkan Hari Liburmu"
-        case .thai: return "เพิ่มวันหยุดของคุณ"
-        case .vietnamese: return "Thêm ngày lễ của bạn"
-        case .arabic: return "أضف عطلاتك"
-        case .dutch: return "Voeg je feestdagen toe"
-        case .japanese: return "祝日を追加してください"
-        case .chinese: return "请添加你的假日"
-        case .german: return "Füge deine Feiertage hinzu"
-        case .french: return "Ajoutez vos jours fériés"
-        case .spanish: return "Añade tus festivos"
-        case .italian: return "Aggiungi le tue festività"
-        case .portuguese: return "Adicione seus feriados"
-        case .chineseTraditional: return "請新增你的假日"
         }
     }
 
@@ -20502,35 +19346,6 @@ public enum Strings {
         case .italian: return "Non ci sono ferie in programma"
         case .portuguese: return "Sem férias programadas"
         case .chineseTraditional: return "沒有即將到來的休假"
-        }
-    }
-
-    public static func shareUpcomingCount(_ count: Int) -> String {
-        switch lang {
-        case .korean: return "다가오는 휴가 \(count)건"
-        case .english: return count == 1 ? "1 upcoming leave" : "\(count) upcoming leaves"
-        case .swedish: return count == 1 ? "1 kommande ledighet" : "\(count) kommande ledigheter"
-        case .norwegian: return count == 1 ? "1 kommende ferie" : "\(count) kommende ferier"
-        case .danish: return count == 1 ? "1 kommende ferie" : "\(count) kommende ferier"
-        case .finnish: return count == 1 ? "1 tuleva loma" : "\(count) tulevaa lomaa"
-        case .polish: return count == 1 ? "1 nadchodzący urlop" : "Nadchodzące urlopy: \(count)"
-        case .czech: return count == 1 ? "1 nadcházející dovolená" : "Nadcházející dovolená: \(count)"
-        case .greek: return count == 1 ? "1 επερχόμενη άδεια" : "\(count) επερχόμενες άδειες"
-        case .turkish: return count == 1 ? "1 yaklaşan izin" : "\(count) yaklaşan izin"
-        case .russian: return "\(count) \(ruPlural(count, "предстоящий отпуск", "предстоящих отпуска", "предстоящих отпусков"))"
-        case .indonesian: return "\(count) cuti mendatang"
-        case .thai: return "วันลาที่กำลังจะถึง \(count) รายการ"
-        case .vietnamese: return "\(count) kỳ nghỉ sắp tới"
-        case .arabic: return arCount(count, "إجازة قادمة واحدة", "إجازتان قادمتان", "إجازات قادمة", "إجازة قادمة", "إجازة قادمة")
-        case .dutch: return count == 1 ? "1 komend verlof" : "\(count) komende verloven"
-        case .japanese: return "今後の休暇\(count)件"
-        case .chinese: return "\(count)个即将到来的休假"
-        case .german: return count == 1 ? "1 anstehender Urlaub" : "\(count) anstehende Urlaube"
-        case .french: return count == 1 ? "1 congé à venir" : "\(count) congés à venir"
-        case .spanish: return count == 1 ? "1 descanso próximo" : "\(count) descansos próximos"
-        case .italian: return count == 1 ? "1 periodo di ferie in arrivo" : "\(count) periodi di ferie in arrivo"
-        case .portuguese: return count == 1 ? "1 folga programada" : "\(count) folgas programadas"
-        case .chineseTraditional: return count == 1 ? "即將到來的休假 1 筆" : "即將到來的休假 \(count) 筆"
         }
     }
 

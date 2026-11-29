@@ -349,9 +349,6 @@ struct DDayMediumView: View {
                     ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
                         .progressViewStyle(.linear)
                         .tint(greenColor)
-                    Text("\(Int(entry.data.remainingPercentage * 100))% 남음")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -406,17 +403,6 @@ struct LeaveWidgetSmallView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 3) {
-                Image(systemName: "calendar.badge.clock")
-                    .font(.system(size: 10))
-                    .foregroundStyle(blueColor)
-                Text("연차 현황")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                Spacer()
-            }
-            .padding(.bottom, 8)
-
             VStack(alignment: .leading, spacing: 2) {
                 Text("남은 연차")
                     .font(.system(size: 9))
@@ -446,14 +432,9 @@ struct LeaveWidgetSmallView: View {
 
             Spacer(minLength: 4)
 
-            VStack(alignment: .leading, spacing: 4) {
-                ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
-                    .progressViewStyle(.linear)
-                    .tint(greenColor)
-                Text("\(Int(entry.data.remainingPercentage * 100))% 남음")
-                    .font(.system(size: 9))
-                    .foregroundStyle(.secondary)
-            }
+            ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
+                .progressViewStyle(.linear)
+                .tint(greenColor)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(12)
@@ -468,16 +449,6 @@ struct LeaveWidgetMediumView: View {
     var body: some View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 3) {
-                    Image(systemName: "calendar.badge.clock")
-                        .font(.system(size: 11))
-                        .foregroundStyle(blueColor)
-                    Text("연차 현황")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.bottom, 8)
-
                 Text("남은 연차")
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
@@ -550,20 +521,9 @@ struct LeaveWidgetMediumView: View {
 
                 Spacer(minLength: 8)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("잔여율")
-                            .font(.system(size: 9))
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Text("\(Int(entry.data.remainingPercentage * 100))%")
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(greenColor)
-                    }
-                    ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
-                        .progressViewStyle(.linear)
-                        .tint(greenColor)
-                }
+                ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
+                    .progressViewStyle(.linear)
+                    .tint(greenColor)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 12)
@@ -581,17 +541,11 @@ struct LeaveWidgetLargeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // 헤더
-            HStack {
-                HStack(spacing: 4) {
-                    Image(systemName: "calendar.badge.clock")
-                        .foregroundStyle(blueColor)
-                    Text("Goldweek")
-                        .font(.system(size: 13, weight: .bold))
-                }
-                Spacer()
-                Text("\(formatDays(entry.data.totalAvailable))일 남음")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(greenColor)
+            HStack(spacing: 4) {
+                Image(systemName: "calendar.badge.clock")
+                    .foregroundStyle(blueColor)
+                Text("Goldweek")
+                    .font(.system(size: 13, weight: .bold))
             }
             .padding(.bottom, 10)
 
@@ -677,8 +631,8 @@ struct LeaveWidgetLargeView: View {
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(greenColor)
                     }
-                    Spacer()
                     if entry.data.bonusLeave > 0 {
+                        Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
                             Text("보너스")
                                 .font(.system(size: 9))
@@ -686,15 +640,6 @@ struct LeaveWidgetLargeView: View {
                             Text("+\(formatDays(entry.data.bonusLeave))일")
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(orangeColor)
-                        }
-                    } else {
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text("갱신까지")
-                                .font(.system(size: 9))
-                                .foregroundStyle(.secondary)
-                            Text("\(entry.data.remainingDays)일")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(.secondary)
                         }
                     }
                 }

@@ -221,66 +221,18 @@ struct ShareScheduleView: View {
     }
 }
 
-// MARK: - 공유받은 일정 행 (펼치면 다가오는 휴가 표시)
+// MARK: - 공유받은 일정 행 — 누구의 일정인지만. 휴가 목록은 가족 탭이 보여 준다
 struct SharedScheduleRow: View {
     let schedule: SharedSchedule
 
     var body: some View {
-        DisclosureGroup {
-            let upcoming = schedule.upcomingLeaves
-            if upcoming.isEmpty {
-                Text(Strings.shareNoUpcoming)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-            } else {
-                ForEach(upcoming.prefix(10)) { leave in
-                    HStack {
-                        Image(systemName: leave.type.icon)
-                            .foregroundStyle(.blue)
-                            .frame(width: 24)
-                            .voDecorative()
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(dateRangeText(leave))
-                                .font(.body)
-                            // rawValue는 한국어 고정값이다 — 앱 언어를 따르는 이름으로 그린다
-                            Text(Strings.leaveTypeName(leave.type))
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Text(Strings.leaveStatusName(leave.status))
-                            .font(.body)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(leave.status == .used ? Color.green.opacity(0.15) : Color.blue.opacity(0.15))
-                            .clipShape(Capsule())
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-            }
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "person.crop.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(.blue)
-                    .voDecorative()
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(schedule.ownerName)
-                        .font(.body.weight(.medium))
-                    Text(Strings.shareUpcomingCount(schedule.upcomingLeaves.count))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
-            }
+        HStack(spacing: 12) {
+            Image(systemName: "person.crop.circle.fill")
+                .font(.title2)
+                .foregroundStyle(.blue)
+                .voDecorative()
+            Text(schedule.ownerName)
+                .font(.body.weight(.medium))
         }
-    }
-
-    private func dateRangeText(_ leave: SharedLeaveItem) -> String {
-        let start = leave.startDate.appFormatted()
-        if Calendar.app.isDate(leave.startDate, inSameDayAs: leave.endDate) {
-            return start
-        }
-        let end = leave.endDate.appFormatted()
-        return "\(start) ~ \(end)"
     }
 }

@@ -322,13 +322,6 @@ struct LeaveHistoryView: View {
                 count: yearStats.annualPlannedCount,
                 color: .blue
             )
-
-            StatCard(
-                title: Strings.statCancelled,
-                value: "-",
-                count: yearStats.cancelledCount,
-                color: .gray
-            )
         }
 
         // 종류별 합계 — 휴가 종류마다 쓴 날·시간, 연간 한도가 있으면 남은 양
@@ -411,12 +404,8 @@ struct LeaveHistoryView: View {
                 .foregroundStyle(.secondary)
                 .voDecorative()
 
-            Text(Strings.noLeaveRecords)
-                .font(.headline)
-
             Text(Strings.noLeaveForYear(selectedYear))
-                .font(.body)
-                .foregroundStyle(.secondary)
+                .font(.headline)
                 .multilineTextAlignment(.center)
 
             Spacer()
