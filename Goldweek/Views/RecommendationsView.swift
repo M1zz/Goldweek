@@ -1407,11 +1407,6 @@ struct MyRealTripPromoCard: View {
                     .accessibilityLabel(Text(Strings.a11yCollapse))
                 }
 
-                // 추천 이유 카드 — 도시 + 컨텍스트 이유 강조
-                if let primary = primarySuggestion {
-                    reasonCard(suggestion: primary.0, reasonKey: primary.1)
-                }
-
                 // 본문 — 항공/숙박/투어 3개 섹션 또는 정적 큐레이션 fallback
                 Group {
                     if isLoading {
@@ -1428,6 +1423,10 @@ struct MyRealTripPromoCard: View {
 
                         if hasAnyLive {
                             VStack(alignment: .leading, spacing: 14) {
+                                // 어느 도시의 상품인지 — 도시 카드 줄(아래 fallback)은 카드가 스스로 말하므로 여기에만
+                                if let primary = primarySuggestion {
+                                    reasonCard(suggestion: primary.0, reasonKey: primary.1)
+                                }
                                 if let flights = liveFlights, !flights.isEmpty {
                                     sectionHeader(icon: "airplane", title: Strings.sectionFlight, color: AppTheme.Colors.brand)
                                     ScrollView(.horizontal, showsIndicators: false) {
@@ -1472,8 +1471,7 @@ struct MyRealTripPromoCard: View {
                                     ForEach(suggestions, id: \.0.id) { entry in
                                         TravelSuggestionCard(
                                             suggestion: entry.0,
-                                            reasonKey: entry.1,
-                                            recommendation: recommendation
+                                            reasonKey: entry.1
                                         )
                                     }
                                 }
@@ -2011,7 +2009,6 @@ struct MRTLiveTnaCard: View {
 struct TravelSuggestionCard: View {
     let suggestion: TravelSuggestion
     let reasonKey: String
-    let recommendation: LeaveRecommendation
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -2040,12 +2037,6 @@ struct TravelSuggestionCard: View {
         // service-api 통합 후에는 응답의 deepLinkURL로 직접 상품 페이지 이동.
         let urlString = "https://www.myrealtrip.com/?utm_source=goldweek&utm_medium=app&utm_campaign=travel_suggestions&utm_content=\(suggestion.cityKey)"
         return URL(string: urlString) ?? URL(string: "https://www.myrealtrip.com/")!
-    }
-
-    private var dateRangeText: String {
-        let f = DateFormatter()
-        f.dateFormat = "M/d"
-        return "\(f.string(from: recommendation.startDate))~\(f.string(from: recommendation.endDate))"
     }
 
     var body: some View {
@@ -2105,11 +2096,6 @@ struct TravelSuggestionCard: View {
                         .clipShape(Capsule())
                         .padding(.top, 4)
                     }
-
-                    Text(dateRangeText)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 2)
 
                     HStack(spacing: 3) {
                         Text(Strings.mrtPromoCTA)
@@ -2176,13 +2162,8 @@ struct LeaveActivityRecommendations: View {
                 Image(systemName: "sparkles")
                     .foregroundStyle(AppTheme.Colors.bonus)
                     .voDecorative()
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Strings.leaveActivityTitle)
-                        .font(.body.weight(.semibold))
-                    Text(Strings.leaveActivitySubtitle)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
+                Text(Strings.leaveActivityTitle)
+                    .font(.body.weight(.semibold))
                 Spacer()
             }
 
@@ -2197,8 +2178,7 @@ struct LeaveActivityRecommendations: View {
                         ForEach(Array(suggestions.enumerated()), id: \.element.0.id) { _, entry in
                             TravelSuggestionCard(
                                 suggestion: entry.0,
-                                reasonKey: entry.1,
-                                recommendation: syntheticRecommendation
+                                reasonKey: entry.1
                             )
                         }
                     }

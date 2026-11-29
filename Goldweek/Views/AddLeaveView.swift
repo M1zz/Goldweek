@@ -648,7 +648,7 @@ struct LeaveRegistrationView: View {
             }
 
             // 날짜 선택
-            Section(Strings.dateSelection) {
+            Section {
                 DatePicker(Strings.startDate, selection: $startDate, displayedComponents: .date)
 
                 if length == .full {
@@ -1167,7 +1167,7 @@ struct AddBonusLeaveSheet: View {
                 }
                 .onAppear { if inHours { bonusDays = LeaveLength.days(forMinutes: bonusMinutes) } }
 
-                Section(Strings.typeSection) {
+                Section {
                     Picker(Strings.typeSection, selection: $bonusType) {
                         ForEach(BonusLeaveType.allCases) { type in
                             HStack {
@@ -1305,7 +1305,7 @@ struct EditBonusLeaveSheet: View {
                     }
                 }
 
-                Section(Strings.typeSection) {
+                Section {
                     Picker(Strings.typeSection, selection: $editedType) {
                         ForEach(BonusLeaveType.allCases) { type in
                             HStack {
@@ -1472,15 +1472,7 @@ struct BonusLeaveRow: View {
 
             Spacer()
 
-            if bonus.isUsed {
-                Text(Strings.usedComplete)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color(.systemGray5))
-                    .clipShape(Capsule())
-            } else if editable {
+            if editable {
                 Image(systemName: "pencil.circle")
                     .foregroundStyle(.secondary)
                     .font(.body)

@@ -327,7 +327,7 @@ struct AnniversaryEditSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(Strings.anniversaryKindSection) {
+                Section {
                     Picker(Strings.anniversaryKindSection, selection: $values.kind) {
                         ForEach(AnniversaryKind.allCases) { kind in
                             Label(kind.label, systemImage: kind.symbol).tag(kind)

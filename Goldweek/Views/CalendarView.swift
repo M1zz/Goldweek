@@ -1409,15 +1409,9 @@ struct CalendarRecommendationSection: View {
             used: RecommendationGate.used(records: leaveRecords, recommendations: recommendations),
             hasPro: proManager.isPro)
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
-                Text(Strings.recommendedSchedule)
-                    .font(.headline)
-                    .voHeader()
-                Spacer()
-                Text(Strings.itemCount(recommendations.count))
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-            }
+            Text(Strings.recommendedSchedule)
+                .font(.headline)
+                .voHeader()
 
             // 날짜 미리보기 범례 — 카드마다 되풀이하지 않고 여기 한 번만
             RecommendationDateLegend()

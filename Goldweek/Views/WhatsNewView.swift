@@ -99,10 +99,6 @@ struct WhatsNewView: View {
                             .font(.title.bold())
                             .multilineTextAlignment(.center)
                             .accessibilityAddTraits(.isHeader)
-                        Text(Strings.whatsNewSubtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
                     }
                     .padding(.horizontal, 24)
 

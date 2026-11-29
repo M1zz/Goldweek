@@ -51,10 +51,6 @@ struct ShareScheduleView: View {
                         Image(systemName: "checkmark.icloud.fill")
                             .foregroundStyle(.green)
                         Text(Strings.shareStatusActive)
-                        Spacer()
-                        Text(Strings.shareParticipants(service.participantNames.count))
-                            .foregroundStyle(.secondary)
-                            .font(.body)
                     }
 
                     if service.participantNames.isEmpty {

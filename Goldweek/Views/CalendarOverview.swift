@@ -102,21 +102,15 @@ struct CalendarOverviewGrid: View {
         let holidayKeys: Set<String> = Set(years.flatMap { y in
             DayOffCalendar.shared.holidays(for: y, country: country).filter { !$0.isBreak }.map { Self.key($0.date) }
         })
-        VStack(spacing: 8) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columnCount),
-                      spacing: 12) {
-                ForEach(months, id: \.self) { month in
-                    Button { onSelectMonth(month) } label: {
-                        MiniMonthView(month: month, country: country, holidayKeys: holidayKeys,
-                                      leaveRecords: leaveRecords, large: span == .two)
-                    }
-                    .buttonStyle(.plain)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columnCount),
+                  spacing: 12) {
+            ForEach(months, id: \.self) { month in
+                Button { onSelectMonth(month) } label: {
+                    MiniMonthView(month: month, country: country, holidayKeys: holidayKeys,
+                                  leaveRecords: leaveRecords, large: span == .two)
                 }
+                .buttonStyle(.plain)
             }
-            Text(Strings.calendarOverviewHint)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

@@ -53,8 +53,6 @@ struct LeaveKindsView: View {
                 } label: {
                     Label(Strings.addLeaveKind, systemImage: "plus.circle.fill")
                 }
-            } header: {
-                Text(Strings.allLeaveKindsHeader)
             } footer: {
                 Text([Strings.leaveKindsFooter, Strings.leaveKindsOrderFooter,
                       customTypes.isEmpty ? nil : Strings.deleteLeaveKindNote].compactMap { $0 }.joined(separator: "\n"))
@@ -206,7 +204,7 @@ struct LeaveKindEditor: View {
                 Section {
                     TextField(Strings.leaveKindName, text: $name)
                 }
-                Section(Strings.leaveKindColor) {
+                Section {
                     HStack(spacing: 10) {
                         ForEach(Self.palette, id: \.self) { hex in
                             let c = Color(hex: hex) ?? .blue
@@ -286,7 +284,7 @@ struct LeaveKindEditor: View {
                 }
             )) {
                 HStack(spacing: 6) {
-                    Text(Strings.allowanceToggle)
+                    Text(Strings.allowanceSection)
                     if !ProManager.shared.has(.leaveKindAllowance) {
                         Image(systemName: "crown.fill")
                             .foregroundStyle(.yellow)
@@ -333,8 +331,6 @@ struct LeaveKindEditor: View {
                     }
                 }
             }
-        } header: {
-            Text(Strings.allowanceSection)
         } footer: {
             if hasAllowance {
                 Text(Strings.allowanceFooter)
@@ -377,7 +373,9 @@ struct LeaveKindEditor: View {
                 }
             }
         } footer: {
-            Text(carriesOver ? Strings.allowanceCarryOnFooter : Strings.allowanceCarryOffFooter)
+            if carriesOver {
+                Text(Strings.allowanceCarryOnFooter)
+            }
         }
     }
 

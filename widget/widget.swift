@@ -830,9 +830,6 @@ struct LeaveAccessoryView: View {
                         .font(.system(size: 24, weight: .black, design: .rounded))
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
-                    Text("휴가 계획을 세워볼까요?")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.secondary)
                 }
             }
         }

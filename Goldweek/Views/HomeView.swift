@@ -1409,10 +1409,6 @@ struct SharePlanPreviewSheet: View {
                     }
                 }
 
-                Text(Strings.sharePreviewHint)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-
                 if let image {
                     ShareLink(item: Image(uiImage: image),
                               preview: SharePreview(Strings.shareCardTitle, image: Image(uiImage: image))) {
@@ -1646,7 +1642,7 @@ struct UpcomingLeaveRow: View {
             let count = (Calendar.app.dateComponents([.day],
                                                          from: Calendar.app.startOfDay(for: item.startDate),
                                                          to: Calendar.app.startOfDay(for: item.endDate)).day ?? 0) + 1
-            return "\(Strings.holiday) \(Strings.dayCount(Double(count)))"
+            return Strings.dayCount(Double(count))
         }
     }
 
@@ -1688,7 +1684,8 @@ struct UpcomingLeaveRow: View {
             }
         }
         .padding(.vertical, 12)
-        .voCard("\(item.title), \(dateRangeText), \(trailingText), D-\(daysUntil)")
+        // 공휴일이라는 건 눈으로는 깃발과 빨간 D-day 가, VoiceOver 로는 이 말이 알린다
+        .voCard("\(item.title), \(dateRangeText), \(item.kind == .holiday ? "\(Strings.holiday) " : "")\(trailingText), D-\(daysUntil)")
     }
 }
 

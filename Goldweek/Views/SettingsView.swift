@@ -1054,14 +1054,12 @@ struct SettingsView: View {
             if !isLeisure {
                 Section {
                     Toggle(isOn: $restRadarEnabled) {
-                        Label(Strings.restRadarToggle, systemImage: "bell.badge")
+                        Label(Strings.restRadarSection, systemImage: "bell.badge")
                     }
                     .tint(AppTheme.Colors.brand)
                     .onChange(of: restRadarEnabled) { _, enabled in
                         if !enabled { NotificationService.cancelPending() }
                     }
-                } header: {
-                    Text(Strings.restRadarSection)
                 } footer: {
                     Text(Strings.restRadarFooter)
                 }
@@ -1135,13 +1133,8 @@ struct SettingsView: View {
                     HStack {
                         Image(systemName: "calendar.badge.plus")
                             .foregroundStyle(.green)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(Strings.importFromCalendar)
-                                .foregroundStyle(.primary)
-                            Text(Strings.importFromCalendarDescription)
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                        }
+                        Text(Strings.importFromCalendar)
+                            .foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "chevron.forward")
                             .foregroundStyle(.secondary)
@@ -1673,7 +1666,6 @@ struct CalendarImportSheet: View {
     @State private var isSaving = false
     @State private var resultMessage = ""
     @State private var showingResultAlert = false
-    @State private var importSucceeded = false
 
     private let calendar = Calendar.app
 
@@ -1772,8 +1764,6 @@ struct CalendarImportSheet: View {
                             }
                         } header: {
                             Text(Strings.detectedLeaveCandidates)
-                        } footer: {
-                            Text(Strings.importFromCalendarDescription)
                         }
                     }
                 }
@@ -1802,9 +1792,7 @@ struct CalendarImportSheet: View {
             }
             .task { await scan() }
             .alert(Strings.alert, isPresented: $showingResultAlert) {
-                Button(Strings.confirm, role: .cancel) {
-                    if importSucceeded { dismiss() }
-                }
+                Button(Strings.confirm, role: .cancel) {}
             } message: {
                 Text(resultMessage)
             }
@@ -1868,16 +1856,15 @@ struct CalendarImportSheet: View {
             try modelContext.save()
             UsageReportingService.record(event: "leave_added:calendar_import")
             HapticFeedback.success()
-            importSucceeded = true
-            resultMessage = Strings.leavesImported(inserted.count)
+            // 단추에 건수가 적혀 있다 — 넣었으면 알림 없이 바로 닫는다
+            dismiss()
         } catch {
             inserted.forEach { modelContext.delete($0) }
             HapticFeedback.error()
-            importSucceeded = false
             resultMessage = Strings.saveFailed
+            showingResultAlert = true
         }
         isSaving = false
-        showingResultAlert = true
     }
 }
 

@@ -110,13 +110,14 @@ struct TimeMachineView: View {
     private func createSnapshot() {
         logInfo("사용자 수동 스냅샷 요청", category: .ui)
         let created = TimeMachineService.shared.captureNow(from: modelContext, reason: .manual)
-        resultMessage = created ? Strings.snapshotCreated : Strings.snapshotFailed
         if created {
+            // 새 줄이 바로 아래 목록에 생긴다 — 알림은 실패했을 때만
             HapticFeedback.success()
         } else {
             HapticFeedback.error()
+            resultMessage = Strings.snapshotFailed
+            showingResult = true
         }
-        showingResult = true
         reload()
     }
 

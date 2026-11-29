@@ -35,7 +35,6 @@ struct PhotoImportSheet: View {
     @State private var isSaving = false
     @State private var resultMessage = ""
     @State private var showingResultAlert = false
-    @State private var importSucceeded = false
 
     private let calendar = Calendar.app
 
@@ -87,9 +86,7 @@ struct PhotoImportSheet: View {
             }
             #endif
             .alert(Strings.alert, isPresented: $showingResultAlert) {
-                Button(Strings.confirm, role: .cancel) {
-                    if importSucceeded { dismiss() }
-                }
+                Button(Strings.confirm, role: .cancel) {}
             } message: {
                 Text(resultMessage)
             }
@@ -263,11 +260,8 @@ struct PhotoImportSheet: View {
             } header: {
                 Text(Strings.detectedLeaveCandidates)
             } footer: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(Strings.photoImportFooter)
-                    if duplicateCount > 0 {
-                        Text(Strings.duplicatesExcluded(duplicateCount))
-                    }
+                if duplicateCount > 0 {
+                    Text(Strings.duplicatesExcluded(duplicateCount))
                 }
             }
 
@@ -449,7 +443,6 @@ struct PhotoImportSheet: View {
             guard let bonus = availableBonusLeaves.first(where: { $0.id == bonusID }) else { continue }
             if days > bonus.remainingDays {
                 HapticFeedback.error()
-                importSucceeded = false
                 resultMessage = Strings.insufficientBonus(Strings.bonusLeaveTypeName(bonus.type))
                 showingResultAlert = true
                 return
@@ -489,8 +482,8 @@ struct PhotoImportSheet: View {
             try modelContext.save()
             UsageReportingService.record(event: "leave_added:photo_import")
             HapticFeedback.success()
-            importSucceeded = true
-            resultMessage = Strings.leavesImported(inserted.count)
+            // 단추에 건수가 적혀 있다 — 넣었으면 알림 없이 바로 닫는다
+            dismiss()
         } catch {
             // 롤백
             for entry in deducted {
@@ -499,11 +492,10 @@ struct PhotoImportSheet: View {
             }
             inserted.forEach { modelContext.delete($0) }
             HapticFeedback.error()
-            importSucceeded = false
             resultMessage = Strings.saveFailed
+            showingResultAlert = true
         }
         isSaving = false
-        showingResultAlert = true
     }
 }
 

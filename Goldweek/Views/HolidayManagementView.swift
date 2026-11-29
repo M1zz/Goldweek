@@ -340,12 +340,6 @@ struct HolidayManagementView: View {
             }
             .padding(.horizontal)
             .padding(.top, 8)
-
-            Text(Strings.breakSectionFooter)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal)
-                .padding(.top, 6)
         }
     }
 
@@ -504,12 +498,6 @@ struct HolidayManagementView: View {
             if customHolidaysInOtherYears > 0 {
                 otherYearsLink(customHolidaysInOtherYears)
             }
-
-            Text(Strings.holidayCustomFooter)
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal)
-                .padding(.top, 6)
         }
     }
 }
@@ -544,7 +532,7 @@ private struct AllBreaksAndHolidaysView: View {
             if !yearlyHolidays.isEmpty {
                 Section(Strings.holidayEveryYear) {
                     ForEach(yearlyHolidays) { holiday in
-                        CustomHolidayRow(holiday: holiday, date: holiday.date,
+                        CustomHolidayRow(holiday: holiday, date: holiday.date, showsRepeat: false,
                                          onDelete: { holidayToDelete = holiday })
                             .listRowInsets(EdgeInsets())
                     }
@@ -681,6 +669,8 @@ private struct CustomHolidayRow: View {
     let holiday: CustomHoliday
     /// 보고 있는 해의 날짜 — 매년 반복이면 처음 넣은 날과 다르다
     let date: Date
+    /// '매년' 섹션 아래에서는 섹션 제목이 이미 말하므로 끈다
+    var showsRepeat = true
     let onDelete: () -> Void
 
     var body: some View {
@@ -699,7 +689,7 @@ private struct CustomHolidayRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(holiday.name)
                         .font(.body)
-                    if holiday.repeatsYearly {
+                    if showsRepeat, holiday.repeatsYearly {
                         HStack(spacing: 4) {
                             Image(systemName: "repeat")
                                 .font(.body)
@@ -844,13 +834,7 @@ struct SchoolBreakEditSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                if isBlackout {
-                    Section {
-                        Text(Strings.blackoutPeriodsFooter)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                    }
-                } else { Section {
+                if !isBlackout { Section {
                     Picker(Strings.breakKindSection, selection: $kind) {
                         Text(Strings.childBreakTag).tag(SchoolBreakKind.child)
                         Text(Strings.myBreakLabel).tag(SchoolBreakKind.mine)

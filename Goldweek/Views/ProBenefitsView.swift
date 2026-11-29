@@ -45,10 +45,12 @@ struct ProBenefitsView: View {
             heroSection
             limitsSection
             unlockedSection
+            // 위 등급이 남아 있으면 '살펴보기' 가 같은 요금제 화면을 연다 — 전체 보기는 맨 위 등급에서만
             if let next = ProBenefits.nextTier(after: tier) {
                 upgradeSection(next)
+            } else {
+                allFeaturesSection
             }
-            allFeaturesSection
         }
         .navigationTitle(Strings.benefitsTitle)
         .navigationBarTitleDisplayMode(.inline)
@@ -112,7 +114,8 @@ struct ProBenefitsView: View {
         var id: String { title }
         let symbol: String
         let title: String
-        let value: String
+        /// 쓰는 양(켜짐 · 개수 · 사람 수). 셀 것이 없는 기능은 비운다.
+        var value: String?
     }
 
     /// 등급이 여는 기능과 **지금 그걸 쓰는 모습**(켜짐·개수·사람 수).
@@ -120,8 +123,8 @@ struct ProBenefitsView: View {
         var rows: [ValueRow] = []
         if tier >= .plus {
             rows += [
-                ValueRow(symbol: "sparkles", title: Strings.proFeatureAIAnnualPlanner, value: Strings.stateAvailable),
-                ValueRow(symbol: "calendar", title: Strings.featOtherYears, value: Strings.stateAvailable),
+                ValueRow(symbol: "sparkles", title: Strings.proFeatureAIAnnualPlanner),
+                ValueRow(symbol: "calendar", title: Strings.featOtherYears),
                 ValueRow(symbol: "calendar.badge.plus", title: Strings.calendarExportToggle,
                          value: calendarAutoSync ? Strings.stateOn : Strings.stateOff),
             ]
@@ -149,9 +152,11 @@ struct ProBenefitsView: View {
         Section {
             ForEach(unlockedRows) { row in
                 adaptiveRow(symbol: row.symbol, title: row.title, detail: nil) {
-                    Text(row.value)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                    if let value = row.value {
+                        Text(value)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
             }
         } header: {

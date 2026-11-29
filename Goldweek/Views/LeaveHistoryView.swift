@@ -371,14 +371,6 @@ struct LeaveHistoryView: View {
                                     Label(Strings.delete, systemImage: "trash")
                                 }
                             }
-                            .swipeActions(edge: .leading) {
-                                Button {
-                                    recordToEdit = record
-                                } label: {
-                                    Label(Strings.edit, systemImage: "pencil")
-                                }
-                                .tint(.blue)
-                            }
                     }
                 } header: {
                     Text(Strings.monthLabel(group.month))
@@ -744,8 +736,8 @@ struct EditLeaveSheet: View {
         NavigationStack {
             Form {
                 // 휴가 종류 (카테고리)
-                Section(Strings.leaveCategorySectionHeader) {
-                    Picker(Strings.typeSection, selection: $kindRef) {
+                Section {
+                    Picker(Strings.leaveCategorySectionHeader, selection: $kindRef) {
                         ForEach(LeaveStyleStore.shared.orderedKinds(custom: customLeaveTypes)) { ref in
                             switch ref {
                             case .builtIn(let type):
@@ -793,7 +785,7 @@ struct EditLeaveSheet: View {
                 }
 
                 // 날짜 선택
-                Section(Strings.dateSection) {
+                Section {
                     DatePicker(Strings.startDate, selection: $startDate, displayedComponents: .date)
 
                     if length == .full {

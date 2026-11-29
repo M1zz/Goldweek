@@ -629,15 +629,8 @@ struct SetupPage: View {
 
                 // 연차 기준월 카드
                 VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        Label(Strings.yearStartMonthLabel, systemImage: "arrow.clockwise")
-                            .font(.headline)
-                        Spacer()
-                        Text(yearStartDay == 1 ? Strings.monthShort(yearStartMonth)
-                                               : Strings.monthShort(yearStartMonth) + " " + Strings.dayOfMonth(yearStartDay))
-                            .font(.title3.bold())
-                            .foregroundStyle(AppTheme.Colors.bonus)
-                    }
+                    Label(Strings.yearStartMonthLabel, systemImage: "arrow.clockwise")
+                        .font(.headline)
 
                     Text(Strings.yearStartMonthDesc)
                         .font(.body)
@@ -938,10 +931,6 @@ private struct ProFeatureRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(accent)
-                .font(.system(.title3))
-                .voDecorative()
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)

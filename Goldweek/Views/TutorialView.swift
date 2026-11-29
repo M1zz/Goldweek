@@ -96,8 +96,11 @@ struct TutorialView: View {
             .navigationTitle(Strings.tutorialTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(Strings.tutorialSkip) { dismiss() }
+                // 마지막 장에서는 아래 큰 단추가 같은 일을 한다
+                if currentPage < pages.count - 1 {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(Strings.tutorialSkip) { dismiss() }
+                    }
                 }
             }
         }
