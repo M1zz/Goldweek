@@ -1,3 +1,99 @@
+<!-- leeo-readme:v1 -->
+<div align="center">
+
+<img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/4c/ca/6e4ccac6-74d1-e2e0-15f2-c629549a95ac/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="120" alt="골드위크 아이콘">
+
+# 골드위크 · Goldweek
+
+**최소 연차로 최대 연휴 만들기**
+
+*Turn holidays into long breaks*
+
+<a href="https://apps.apple.com/kr/app/id6755983135"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="44" alt="App Store에서 받기"></a>
+&nbsp;&nbsp;<a href="https://m1zz.github.io/Goldweek/ko/"><img src="https://img.shields.io/badge/소개_페이지-보기-1f6feb?style=for-the-badge" height="44" alt="소개 페이지"></a>
+
+iPhone · iPad
+
+<img src="docs/screenshots/marketing/ko/01-recommend.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/02-home.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/03-calendar.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/04-countries.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/05-settings.png" width="150" alt="스크린샷">
+
+</div>
+
+## 소개
+
+골드위크는 공휴일과 주말 사이 어디에 연차를 끼우면 가장 오래 쉴 수 있는지 찾아 주는 연휴 플래너입니다.  
+달력을 한 장씩 넘기며 계산하지 않아도, 최소 연차로 최대 연휴를 만드는 조합을 한눈에 보여 드립니다.
+
+#### 연휴 추천
+
+- 다가오는 공휴일마다 연차를 며칠 쓰면 며칠을 이어서 쉴 수 있는지 알려 드립니다. 징검다리 휴일도 놓치지 않습니다.
+
+#### 42개 나라 공휴일
+
+- 한국과 일본, 미국, 유럽, 중동, 남미, 오세아니아까지 42개 나라의 공휴일을 담았습니다. 주나 지역마다 공휴일이 다른 나라는 내 지역을 고르고, 목록에 없는 나라는 공휴일을 직접 넣어 쓸 수 있습니다. 주말 요일과 한 주의 시작 요일도 고를 수 있습니다.
+
+#### 연차 관리
+
+- 총 연차, 쓴 연차, 남은 연차를 한 화면에서 확인하세요. 반차와 반반차도 기록할 수 있고, 대체휴무나 포상휴가처럼 따로 받은 휴가는 만료일과 함께 관리합니다. 캘린더에서 날짜를 눌러 바로 등록하고 고칠 수 있으며, 회사 휴가 내역 화면을 찍은 사진으로 기록을 한 번에 불러올 수도 있습니다.
+
+#### 홈 위젯과 백업
+
+- 앱을 열지 않아도 홈 화면 위젯에서 남은 연차와 다가오는 휴가를 볼 수 있습니다. 기록은 iCloud에 백업되고, 가족과 휴가 일정을 함께 볼 수도 있습니다. iPhone과 iPad에서 쓸 수 있습니다.
+
+올해 연차, 그냥 흘려보내지 말고 가장 길게 쉬어 보세요.
+
+#### 구독 안내
+
+- 골드위크 플러스와 프로 구독은 자동 갱신 구독입니다. 갱신일 24시간 전까지 해지하지 않으면 Apple 계정으로 자동 결제되며, 설정의 구독 관리에서 언제든 해지할 수 있습니다.
+- 이용약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+- 개인정보처리방침: https://m1zz.github.io/Goldweek/ko/privacy.html
+
+## English
+
+<details>
+<summary><b>Goldweek - PTO and Vacation</b> — Turn holidays into long breaks</summary>
+
+Goldweek finds the days off that stretch your PTO the furthest.  
+It pairs public holidays with weekends and shows you how to get the longest break for the fewest PTO days.
+
+#### Smart suggestions
+
+- For every upcoming holiday, see how many days to take off and how many days in a row you will get. You will never miss a bridge day again.
+
+#### Holidays in 42 countries
+
+- Public holidays for the US, the UK, Canada, Australia, New Zealand and 36 more countries across Europe, Asia, Latin America, the Middle East and Africa. Where holidays vary by state or region, just pick yours. Country not listed? Add your own holidays. You can also choose your weekend days and the first day of the week.
+
+#### PTO tracking
+
+- See your total, used and remaining days on one screen. Log half days and quarter days, and keep track of extra leave such as comp days along with their expiration dates. Tap a date in the calendar to add or edit time off, or import past leave from a photo of your HR screen.
+
+#### Widget and backup
+
+- Your remaining PTO and upcoming time off sit right on your Home Screen. Your records are backed up to iCloud, and you can share your schedule with family. Works on iPhone and iPad.
+
+Plan ahead, use fewer days and enjoy more time off.
+
+#### Subscriptions
+
+- Goldweek Plus and Pro subscriptions are auto-renewing subscriptions. Payment is charged to your Apple Account and renews unless canceled at least 24 hours before the period ends. Manage or cancel anytime in Settings.
+- Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+- Privacy Policy: https://m1zz.github.io/Goldweek/en/privacy.html
+
+</details>
+
+## 만든 방식
+
+- iOS · Swift · SwiftUI
+- 지원: iPhone, iPad
+- 소개 페이지: https://m1zz.github.io/Goldweek/ko/
+- App Store: https://apps.apple.com/kr/app/id6755983135
+
+## 개발 노트
+
+<details>
+<summary>이전 README · 개발 기록</summary>
+
+<!-- leeo-readme:old -->
 # Goldweek 📅 (골드위크)
 
 <p align="center">
@@ -341,3 +437,10 @@ Cline 아이콘 → MCP Servers → Remote Servers:
 ## License
 
 © 2024 Goldweek. All rights reserved.
+<!-- /leeo-readme:old -->
+
+</details>
+
+---
+
+<p align="center">만든 사람 <a href="https://github.com/M1zz">Leeo</a> · 다른 앱도 보러 오세요</p>
