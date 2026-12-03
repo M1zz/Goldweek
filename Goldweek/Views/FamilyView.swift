@@ -29,7 +29,7 @@ struct FamilyView: View {
                         if upcoming.isEmpty {
                             Text(Strings.shareNoUpcoming)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         } else {
                             ForEach(upcoming) { leave in
                                 FamilyLeaveRow(leave: leave)
@@ -87,7 +87,7 @@ struct FamilyLeaveRow: View {
                 // rawValue는 한국어 고정값이다 — 앱 언어를 따르는 이름으로 그린다
                 Text(Strings.leaveTypeName(leave.type))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
 
             Spacer()
@@ -108,8 +108,8 @@ struct FamilyLeaveRow: View {
                 .font(.body.weight(.semibold))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
-                .background(Color.green.opacity(0.15))
-                .foregroundStyle(.green)
+                .background(AppTheme.Colors.leaf.opacity(0.15))
+                .foregroundStyle(AppTheme.Colors.leaf)
                 .clipShape(Capsule())
         } else if let days = Calendar.app.dateComponents([.day], from: today, to: start).day, days > 0 {
             Text(Strings.familyDday(days))

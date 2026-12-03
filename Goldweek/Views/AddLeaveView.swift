@@ -108,7 +108,7 @@ struct LeisureStatusHeader: View {
                 Text(Strings.statUsed)
                     .font(.body)
                     .fontWeight(.medium)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                 Text("\(Strings.dayCount(usedDays))")
                     .font(.title3.bold())
                     .foregroundStyle(.blue)
@@ -122,7 +122,7 @@ struct LeisureStatusHeader: View {
                     Text(Strings.leisureGoalRemaining)
                         .font(.body)
                         .fontWeight(.medium)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                     Text("\(Strings.dayCount(max(0, goalDays - usedDays)))")
                         .font(.title2.bold())
                         .foregroundStyle(.purple)
@@ -130,7 +130,7 @@ struct LeisureStatusHeader: View {
             }
         }
         .padding()
-        .background(Color(.systemGroupedBackground))
+        .background(AppTheme.Colors.paper)
         .voCard(VoiceOverLabel.leaveBalance(total: goalDays, used: usedDays, remaining: max(0, goalDays - usedDays)))
     }
 }
@@ -218,7 +218,7 @@ struct LeaveStatusHeader: View {
                     Text(Strings.basicLeave)
                         .font(.body)
                         .fontWeight(.medium)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
                     Text("\(Strings.dayCount(remainingLeave))")
@@ -230,13 +230,13 @@ struct LeaveStatusHeader: View {
 
                 Text("+")
                     .font(.title2.bold())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Strings.bonus)
                         .font(.body)
                         .fontWeight(.medium)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
                     Text("\(Strings.dayCount(bonusLeave))")
@@ -248,7 +248,7 @@ struct LeaveStatusHeader: View {
 
                 Text("=")
                     .font(.title2.bold())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
 
                 Spacer()
 
@@ -256,7 +256,7 @@ struct LeaveStatusHeader: View {
                     Text(Strings.totalAvailable)
                         .font(.body)
                         .fontWeight(.medium)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
                     Text("\(Strings.dayCount(totalAvailable))")
@@ -271,7 +271,7 @@ struct LeaveStatusHeader: View {
                     Text(Strings.availableLeave)
                         .font(.body)
                         .fontWeight(.medium)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                     Text("\(Strings.dayCount(totalAvailable))")
                         .font(.title2.bold())
                         .foregroundStyle(AppTheme.Colors.success)
@@ -280,7 +280,7 @@ struct LeaveStatusHeader: View {
             }
         }
         .padding()
-        .background(Color(.systemGroupedBackground))
+        .background(AppTheme.Colors.paper)
         .voCard(voLabel)
     }
 }
@@ -444,7 +444,7 @@ struct LeaveRegistrationView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: bonus.type.icon)
                                     .font(.title3)
-                                    .foregroundStyle(selectedBonusLeave?.id == bonus.id ? .white : AppTheme.Colors.bonus)
+                                    .foregroundStyle(selectedBonusLeave?.id == bonus.id ? AppTheme.Colors.onBrand : AppTheme.Colors.bonus)
                                     .frame(width: 32)
                                     .voDecorative()
 
@@ -466,7 +466,7 @@ struct LeaveRegistrationView: View {
                                     if let exp = bonus.expirationDate {
                                         Text(Strings.expiresBy(exp.appMonthDay))
                                             .font(.body)
-                                            .foregroundStyle(selectedBonusLeave?.id == bonus.id ? .white.opacity(0.7) : AppTheme.Colors.bonus)
+                                            .foregroundStyle(selectedBonusLeave?.id == bonus.id ? AppTheme.Colors.onBrand.opacity(0.8) : AppTheme.Colors.bonus)
                                     }
                                 }
 
@@ -506,7 +506,7 @@ struct LeaveRegistrationView: View {
                     Text(Strings.leaveLengthSectionHeader)
                         .font(.body)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .voHeader()
                     HStack(spacing: 8) {
                         ForEach([LeaveLength.quarter, .half, .full] + (LeaveLength.usesHourlyLeave || length == .hours ? [.hours] : []), id: \.self) { len in
@@ -552,7 +552,7 @@ struct LeaveRegistrationView: View {
                         Text(Strings.leaveCategorySectionHeader)
                             .font(.body)
                             .fontWeight(.semibold)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .voHeader()
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
                             // 기본 종류와 직접 만든 종류(예: ROL, 공부 휴가)를 사용자가 정한 순서로
@@ -663,7 +663,7 @@ struct LeaveRegistrationView: View {
                             Spacer()
                             Text("\(durationMinutes / 60)")
                                 .monospacedDigit()
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                     Stepper(value: minutesBinding, in: 0...55, step: 5) {
@@ -672,12 +672,12 @@ struct LeaveRegistrationView: View {
                             Spacer()
                             Text("\(durationMinutes % 60)")
                                 .monospacedDigit()
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                     Text(Strings.hoursLeaveFooter(workday: Strings.durationText(minutes: LeaveLength.workdayMinutes(on: startDate))))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -711,7 +711,7 @@ struct LeaveRegistrationView: View {
                 if let note = allowanceNote {
                     Label(note.text, systemImage: note.isOver ? "exclamationmark.triangle.fill" : "gauge.with.dots.needle.33percent")
                         .font(.body)
-                        .foregroundStyle(note.isOver ? .orange : AppTheme.Colors.brand)
+                        .foregroundStyle(note.isOver ? AppTheme.Colors.ember : AppTheme.Colors.brand)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -719,7 +719,7 @@ struct LeaveRegistrationView: View {
                 if let warning = blockedWarning {
                     Label(warning, systemImage: "exclamationmark.triangle.fill")
                         .font(.body)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.Colors.ember)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -727,18 +727,18 @@ struct LeaveRegistrationView: View {
                 if length == .full, calendarDays > Int(leaveDays) {
                     Text(Strings.leaveCountingDetail(calendarDays: calendarDays, deducted: Strings.dayCount(leaveDays)))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if startDate < Calendar.app.startOfDay(for: Date()) {
                     HStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.Colors.leaf)
                             .font(.body)
                         Text(Strings.pastLeaveAutoUsed)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
             }
@@ -777,7 +777,7 @@ struct LeaveRegistrationView: View {
                 if let reason = addDisabledReason {
                     HStack(spacing: 4) {
                         Image(systemName: "exclamationmark.circle.fill")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(AppTheme.Colors.ember)
                             .voDecorative()
                         Text(reason)
                     }
@@ -955,7 +955,7 @@ struct BonusLeaveView: View {
                 } label: {
                     HStack {
                         Image(systemName: isPro ? "plus.circle.fill" : "lock.fill")
-                            .foregroundStyle(isPro ? .green : .secondary)
+                            .foregroundStyle(isPro ? AppTheme.Colors.leaf : .secondary)
                         Text(Strings.addBonusLeave)
                             .foregroundStyle(.primary)
                         Spacer()
@@ -963,14 +963,14 @@ struct BonusLeaveView: View {
                             Text("Pro")
                                 .font(.body)
                                 .fontWeight(.bold)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(AppTheme.Colors.onCrown)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
-                                .background(Color.yellow.opacity(0.85))
+                                .background(AppTheme.Colors.crown)
                                 .clipShape(Capsule())
                         } else {
                             Image(systemName: "chevron.forward")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                                 .font(.body)
                         }
                     }
@@ -1009,9 +1009,9 @@ struct BonusLeaveView: View {
                     VStack(spacing: 12) {
                         Image(systemName: "gift")
                             .font(.largeTitle)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         Text(Strings.noBonusLeave)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 24)
@@ -1150,7 +1150,7 @@ struct AddBonusLeaveSheet: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 8)
                                     .background(bonusDays == days ? Color.accentColor : Color(.systemGray5))
-                                    .foregroundStyle(bonusDays == days ? .white : .primary)
+                                    .foregroundStyle(bonusDays == days ? AppTheme.Colors.onBrand : .primary)
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
                             }
                             .buttonStyle(.plain)
@@ -1276,7 +1276,7 @@ struct EditBonusLeaveSheet: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 8)
                                     .background(editedDays == d ? Color.accentColor : Color(.systemGray5))
-                                    .foregroundStyle(editedDays == d ? .white : .primary)
+                                    .foregroundStyle(editedDays == d ? AppTheme.Colors.onBrand : .primary)
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
                             }
                             .buttonStyle(.plain)
@@ -1300,7 +1300,7 @@ struct EditBonusLeaveSheet: View {
                                                    : String(format: "%.2g", max(0, editedDays - bonus.usedDays))
                             ))
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -1396,7 +1396,7 @@ struct BonusHoursInput: View {
             HStack {
                 Text(Strings.leaveMinutesLabel)
                 Spacer()
-                Text("\(minutes % 60)").monospacedDigit().foregroundStyle(.secondary)
+                Text("\(minutes % 60)").monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
             }
         }
         HStack(spacing: 8) {
@@ -1409,7 +1409,7 @@ struct BonusHoursInput: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                         .background(minutes == h * 60 ? Color.accentColor : Color(.systemGray5))
-                        .foregroundStyle(minutes == h * 60 ? .white : .primary)
+                        .foregroundStyle(minutes == h * 60 ? AppTheme.Colors.onBrand : .primary)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(.plain)
@@ -1419,7 +1419,7 @@ struct BonusHoursInput: View {
         Text(Strings.bonusHoursFooter(workday: Strings.durationText(minutes: LeaveLength.workdayMinutes),
                                       days: Strings.dayCount(LeaveLength.days(forMinutes: minutes))))
             .font(.body)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(AppTheme.Colors.inkSoft)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -1451,18 +1451,18 @@ struct BonusLeaveRow: View {
                 if !bonus.reason.isEmpty {
                     Text(bonus.reason)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
 
                 HStack {
                     Text(bonus.grantedDate, format: .dateTime.month().day())
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
 
                     if let expiration = bonus.expirationDate {
                         Text("~")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         Text(expiration, format: .dateTime.month().day())
                             .font(.body)
                             .foregroundStyle(expiration < Date() ? .red : .secondary)
@@ -1474,7 +1474,7 @@ struct BonusLeaveRow: View {
 
             if editable {
                 Image(systemName: "pencil.circle")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .font(.body)
             }
         }
@@ -1635,7 +1635,7 @@ struct QuickAddLeaveSheet: View {
                     }
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppTheme.Colors.paper)
             .navigationTitle(Strings.registerLeave)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1699,7 +1699,7 @@ struct QuickAddLeaveSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: "\(current.start.appMonthDay) – \(current.end.appMonthDay)")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             .accessibilityElement(children: .combine)
             .animation(.snappy, value: current.days)
@@ -1721,7 +1721,7 @@ struct QuickAddLeaveSheet: View {
             if single {
                 Text(Strings.quickAddHint)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -1733,7 +1733,7 @@ struct QuickAddLeaveSheet: View {
                             .font(.body.bold())
                         Text(verbatim: mag.day.appFormatted(date: .full))
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     Spacer(minLength: 8)
                     Button(Strings.quickAddAttach) {
@@ -1742,6 +1742,7 @@ struct QuickAddLeaveSheet: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(AppTheme.Colors.gold)
+                    .onBrandLabel()
                 }
                 .padding()
                 .background(AppTheme.Colors.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
@@ -1755,16 +1756,16 @@ struct QuickAddLeaveSheet: View {
             if leaveDays > 0, !isLeisure, leaveDays > available {
                 Label(Strings.insufficientLeave, systemImage: "exclamationmark.circle.fill")
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
             } else if let warning = blockedWarning {
                 Label(warning, systemImage: "exclamationmark.triangle.fill")
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
                     .fixedSize(horizontal: false, vertical: true)
             } else if start < calendar.startOfDay(for: Date()) {
                 Label(Strings.pastLeaveAutoUsed, systemImage: "checkmark.circle.fill")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -1851,6 +1852,7 @@ struct QuickAddLeaveSheet: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            .onBrandLabel()
             .disabled(mode == .past ? pastDays.isEmpty : !canSave)
         }
         .controlSize(.large)
@@ -1881,7 +1883,7 @@ struct QuickAddLeaveSheet: View {
                     .font(.title2.bold())
                 Text(verbatim: s.start.appFormatted(date: .full))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             if !isLeisure {
                 Text(Strings.quickAddRemaining(shownRemaining))
@@ -1896,6 +1898,7 @@ struct QuickAddLeaveSheet: View {
                 Text(Strings.confirm).font(.body.bold()).frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            .onBrandLabel()
             .controlSize(.large)
             .padding(.top, 8)
         }
@@ -2147,7 +2150,6 @@ private struct QuickAddMonthGrid: View {
 /// 골드위크의 금색 — 연휴 · 효율 색 · 자석 제안
 private extension AppTheme.Colors {
     static var gold: Color {
-        Color(light: Color(red: 0.85, green: 0.6, blue: 0.0),
-              dark: Color(red: 1.0, green: 0.76, blue: 0.2))
+        brand
     }
 }

@@ -384,7 +384,7 @@ struct HomeView: View {
                 .padding()
             }
             // 카드(`cardSurface`)가 바탕에서 떠 보이도록 한 단계 옅은 바탕
-            .background(Color(.systemGroupedBackground))
+            .background(AppTheme.Colors.paper)
             .task(id: "\(offersFirstPlan)-\(firstPlanLeave)-\(profile.country.rawValue)") {
                 findFirstPlan()
             }
@@ -583,6 +583,7 @@ struct HomeOfferCard: View {
     private var offerButtons: some View {
         Button(Strings.homeOfferYes) { onChoose(true) }
             .buttonStyle(.borderedProminent)
+            .onBrandLabel()
         Button(Strings.homeOfferNo) { onChoose(false) }
             .buttonStyle(.bordered)
     }
@@ -627,13 +628,14 @@ struct SurfaceUnlockCard: View {
                 .font(.headline)
             Text(Strings.surfaceFeatureDetail(feature))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             Button(Strings.confirm) {
                 withAnimation(.spring) { AppSurface.shared.confirmPending() }
             }
             .buttonStyle(.borderedProminent)
             .tint(AppTheme.Colors.brand)
+            .onBrandLabel()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -651,7 +653,7 @@ struct AutoDetectBanner: View {
             HStack {
                 HStack(spacing: 6) {
                     Image(systemName: "calendar.badge.plus")
-                        .foregroundStyle(.green)
+                        .foregroundStyle(AppTheme.Colors.leaf)
                         .voDecorative()
                     Text(Strings.autoDetectBannerTitle)
                         .font(.body)
@@ -662,7 +664,7 @@ struct AutoDetectBanner: View {
                 Button(action: onDismiss) {
                     Image(systemName: "xmark")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .frame(width: 28, height: 28)
                         .contentShape(Rectangle())
                 }
@@ -671,7 +673,7 @@ struct AutoDetectBanner: View {
 
             Text(Strings.autoDetectBannerMessage(count))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
 
             Button(action: onReview) {
@@ -684,14 +686,14 @@ struct AutoDetectBanner: View {
                 .font(.body)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
-                .background(Color.green)
-                .foregroundStyle(.white)
+                .background(AppTheme.Colors.leaf)
+                .foregroundStyle(AppTheme.Colors.onLeaf)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             }
             .buttonStyle(.plain)
         }
         .padding()
-        .cardSurface(accent: .green)
+        .cardSurface(accent: AppTheme.Colors.leaf)
     }
 }
 
@@ -772,7 +774,7 @@ struct HolidayRegionNoticeCard: View {
             HStack(alignment: .top) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Image(systemName: notice == .chooseRegion ? "map" : notice == .addCustomHolidays ? "calendar.badge.plus" : "globe")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.Colors.ember)
                         .voDecorative()
                     Text(message)
                         .font(.body)
@@ -782,7 +784,7 @@ struct HolidayRegionNoticeCard: View {
                 Button(action: onDismiss) {
                     Image(systemName: "xmark")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .frame(width: 28, height: 28)
                         .contentShape(Rectangle())
                 }
@@ -830,7 +832,7 @@ struct HolidayRegionNoticeCard: View {
             }
         }
         .padding()
-        .cardSurface(accent: .orange)
+        .cardSurface(accent: AppTheme.Colors.brand)
     }
 
     private func actionLabel(icon: String, text: String, filled: Bool) -> some View {
@@ -843,8 +845,8 @@ struct HolidayRegionNoticeCard: View {
         .font(.body)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(filled ? Color.orange : Color.orange.opacity(0.15))
-        .foregroundStyle(filled ? Color.white : Color.orange)
+        .background(filled ? AppTheme.Colors.brand : AppTheme.Colors.brand.opacity(0.15))
+        .foregroundStyle(filled ? AppTheme.Colors.onBrand : AppTheme.Colors.brand)
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
@@ -869,7 +871,7 @@ struct FirstPlanCard: View {
                 if let onDismiss {
                     Button(action: onDismiss) {
                         Image(systemName: "xmark")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     .accessibilityLabel(Text(Strings.cancel))
                 }
@@ -877,7 +879,7 @@ struct FirstPlanCard: View {
 
             Text(plan.title)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
 
             RecommendationDatePreview(startDate: plan.startDate, endDate: plan.endDate, country: country)
 
@@ -885,10 +887,10 @@ struct FirstPlanCard: View {
                 Label(Strings.leaveRequired(Int(plan.requiredLeaveDays)), systemImage: "briefcase.fill")
                     .foregroundStyle(.blue)
                 Text(Strings.flowArrow)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .voDecorative()
                 Label(Strings.daysOff(plan.totalDaysOff), systemImage: "sun.max.fill")
-                    .foregroundStyle(.green)
+                    .foregroundStyle(AppTheme.Colors.leaf)
             }
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity)
@@ -899,7 +901,7 @@ struct FirstPlanCard: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
                     .background(AppTheme.Colors.brand)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.Colors.onBrand)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
@@ -920,7 +922,7 @@ struct EmptyHomeCard: View {
         VStack(spacing: 12) {
             Image(systemName: "sun.max.fill")
                 .font(.largeTitle)
-                .foregroundStyle(.yellow)
+                .foregroundStyle(AppTheme.Colors.crown)
                 .voDecorative()
 
             Text(Strings.emptyHomeTitle)
@@ -938,7 +940,7 @@ struct EmptyHomeCard: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(AppTheme.Colors.brand)
-                .foregroundStyle(.white)
+                .foregroundStyle(AppTheme.Colors.onBrand)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
@@ -973,7 +975,7 @@ struct FatigueCheckInView: View {
 
                     Text(Strings.fatigueCheckInSubtitle)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .multilineTextAlignment(.center)
                 }
 
@@ -988,9 +990,9 @@ struct FatigueCheckInView: View {
                         .accessibilityLabel(Strings.fatigueCheckInTitle)
                         .accessibilityValue("\(Int(value))")
                     HStack {
-                        Text(Strings.fatigueLow).font(.body).foregroundStyle(.secondary)
+                        Text(Strings.fatigueLow).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
                         Spacer()
-                        Text(Strings.fatigueHigh).font(.body).foregroundStyle(.secondary)
+                        Text(Strings.fatigueHigh).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
                 .padding(.horizontal, 8)
@@ -1006,7 +1008,7 @@ struct FatigueCheckInView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
                             .background(AppTheme.Colors.brand)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AppTheme.Colors.onBrand)
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                     Button {
@@ -1015,7 +1017,7 @@ struct FatigueCheckInView: View {
                     } label: {
                         Text(Strings.fatigueSkip)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .padding(.vertical, 10)
                     }
                 }
@@ -1049,7 +1051,7 @@ struct LeaveStatusCard: View {
         colorScheme == .dark ? .cyan : Color(red: 0.0, green: 0.45, blue: 0.58)
     }
     private var remainingNumberColor: Color {
-        colorScheme == .dark ? .green : Color(red: 0.10, green: 0.48, blue: 0.20)
+        AppTheme.Colors.leaf
     }
     @Query private var allBonusLeaves: [BonusLeave]
     @Query private var allLeaveRecords: [LeaveRecord]
@@ -1196,7 +1198,7 @@ struct LeaveStatusCard: View {
                             if remFrac - previewFrac > 0 {
                                 let remColors: [Color] = isLeisure
                                     ? [.purple, .pink]
-                                    : (includeBonusInStatus && remainingBonusLeave > 0 ? [AppTheme.Colors.bonus, Color.yellow] : [.green, .mint])
+                                    : (includeBonusInStatus && remainingBonusLeave > 0 ? [AppTheme.Colors.bonus, AppTheme.Colors.crown] : [AppTheme.Colors.leaf, AppTheme.Colors.leaf.opacity(0.7)])
                                 LinearGradient(colors: remColors, startPoint: .leading, endPoint: .trailing)
                                     .frame(width: max(w * (remFrac - previewFrac), 0))
                             }
@@ -1212,7 +1214,7 @@ struct LeaveStatusCard: View {
                 VStack(alignment: .leading) {
                     Text(Strings.statUsed)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .cellLabel(minScale: 0.75)
                     Text("\(Strings.dayCount(displayUsed))")
                         .font(.title2.bold())
@@ -1224,7 +1226,7 @@ struct LeaveStatusCard: View {
                 VStack {
                     Text(Strings.statPlanned)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .cellLabel(minScale: 0.75)
                     Text("\(Strings.dayCount(plannedLeave))")
                         .font(.title2.bold())
@@ -1236,7 +1238,7 @@ struct LeaveStatusCard: View {
                 VStack(alignment: .trailing) {
                     Text(isLeisure ? (hasGoal ? Strings.statRemainingGoal : Strings.statPlanned) : Strings.remaining)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .cellLabel(minScale: 0.75)
                     if isLeisure && !hasGoal {
                         // 무제한 모드: 총 계획/완료일 표시
@@ -1266,7 +1268,7 @@ struct LeaveStatusCard: View {
                 Label(Strings.accrualHomeLine(available: Strings.dayCount(available), earned: Strings.dayCount(earned)),
                       systemImage: "chart.line.uptrend.xyaxis")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -1295,7 +1297,7 @@ struct LeaveStatusCard: View {
                             .voDecorative()
                         Text(Strings.bonus)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         Spacer()
                         // "3일 중 1.5일 사용 +1.5일"은 같은 사실을 두 번 말한다.
                         // 아래 진행률 바가 이미 비율을 보여주므로 분수 하나면 충분하다.
@@ -1327,7 +1329,7 @@ struct LeaveStatusCard: View {
                         .voDecorative()
                     Text(Strings.goalNotSetDesc)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
         }
@@ -1414,7 +1416,7 @@ struct SharePlanPreviewSheet: View {
                               preview: SharePreview(Strings.shareCardTitle, image: Image(uiImage: image))) {
                         Text(Strings.shareNow)
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AppTheme.Colors.onBrand)
                             .frame(maxWidth: .infinity)
                             .frame(minHeight: 50)
                             .background(AppTheme.Colors.brand)
@@ -1428,7 +1430,7 @@ struct SharePlanPreviewSheet: View {
                 // 이미 그렸으면 다시 그리지 않는다(시트 재구성 시 깜빡임 방지)
                 if image == nil { image = render() }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppTheme.Colors.paper)
             .navigationTitle(Strings.sharePreviewTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1664,7 +1666,7 @@ struct UpcomingLeaveRow: View {
                 // 회색 카드 위의 시스템 보조색은 대비가 모자라다(접근성 자동 점검) — 본문색을 조금 덜어 쓴다
                 Text(dateRangeText)
                     .font(.body)
-                    .foregroundStyle(.primary.opacity(0.72))
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
 
             Spacer()
@@ -1680,7 +1682,7 @@ struct UpcomingLeaveRow: View {
 
                 Text(trailingText)
                     .font(.body)
-                    .foregroundStyle(.primary.opacity(0.72))
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
         }
         .padding(.vertical, 12)
@@ -1708,7 +1710,7 @@ struct LeaveHistoryButton: View {
 
                 Image(systemName: "chevron.forward")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .voDecorative()
             }
             .padding()
@@ -1750,7 +1752,7 @@ struct PastLeavePromptBanner: View {
 
             Text(Strings.pastLeavePromptDesc)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
 
             ViewThatFits(in: .horizontal) {
@@ -1783,7 +1785,7 @@ struct PastLeavePromptBanner: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(AppTheme.Colors.brand)
-                .foregroundStyle(.white)
+                .foregroundStyle(AppTheme.Colors.onBrand)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
@@ -1833,7 +1835,7 @@ struct PlannedLeavePromptCard: View {
             if planned.isEmpty {
                 Text(Strings.plannedPromptDesc)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 VStack(alignment: .leading, spacing: 8) {
@@ -1883,7 +1885,7 @@ struct PlannedLeavePromptCard: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(AppTheme.Colors.brand)
-                .foregroundStyle(.white)
+                .foregroundStyle(AppTheme.Colors.onBrand)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
@@ -1904,7 +1906,7 @@ struct EasyEntryRow: View {
             Divider()
             Text(Strings.easyEntryTitle)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 8) { buttons }
                 VStack(alignment: .leading, spacing: 8) { buttons }
@@ -2005,7 +2007,7 @@ struct PastLeaveQuickEntrySheet: View {
                 Section {
                     Text(Strings.pastLeaveSheetDesc)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .listRowBackground(Color.clear)
                 }
 
@@ -2019,7 +2021,7 @@ struct PastLeaveQuickEntrySheet: View {
                     HStack {
                         Text(daysAndHours(enteredMinutes))
                             .font(.title2.bold())
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(AppTheme.Colors.ember)
                             .contentTransition(.numericText())
                         Spacer()
                     }
@@ -2028,7 +2030,7 @@ struct PastLeaveQuickEntrySheet: View {
                         HStack {
                             Text(Strings.allowanceUnitDays)
                             Spacer()
-                            Text("\(days)").monospacedDigit().foregroundStyle(.secondary)
+                            Text("\(days)").monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                     if LeaveLength.usesHourlyLeave {
@@ -2036,7 +2038,7 @@ struct PastLeaveQuickEntrySheet: View {
                         HStack {
                             Text(Strings.leaveHoursLabel)
                             Spacer()
-                            Text(Strings.durationText(minutes: extraMinutes)).monospacedDigit().foregroundStyle(.secondary)
+                            Text(Strings.durationText(minutes: extraMinutes)).monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                     }
@@ -2053,7 +2055,7 @@ struct PastLeaveQuickEntrySheet: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 7)
                                     .background(days == n && extraMinutes == 0 ? Color.accentColor : Color(.systemGray5))
-                                    .foregroundStyle(days == n && extraMinutes == 0 ? .white : .primary)
+                                    .foregroundStyle(days == n && extraMinutes == 0 ? AppTheme.Colors.onBrand : .primary)
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
                             }
                             .buttonStyle(.plain)
@@ -2064,7 +2066,7 @@ struct PastLeaveQuickEntrySheet: View {
                         if let used = usedMinutes {
                             Text(Strings.pastLeaveWillRecordUsed(daysAndHours(used)))
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         } else {
                             Text(Strings.pastLeaveRemainingTooMuch)
                                 .font(.body)
@@ -2081,12 +2083,12 @@ struct PastLeaveQuickEntrySheet: View {
                             .foregroundStyle(.blue)
                         Text("\(yearStartDate.appMonthDay)  \(Strings.flowArrow)  \(yesterday.appMonthDay)")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     if !existingBulk.isEmpty {
                         Text(Strings.pastLeaveReplacesExisting)
                             .font(.body)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(AppTheme.Colors.ember)
                     }
                 }
             }
@@ -2470,7 +2472,7 @@ struct BurnoutPaceCard: View {
             // 칸이 좁으면 줄을 바꿔서라도 다 보여 준다 (말줄임표로 자르지 않는다)
             Text(label)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             if let value {
                 Text(value)
@@ -2508,7 +2510,7 @@ struct BurnoutPaceCard: View {
         if assessment.cycleIsPersonalized {
             Text(Strings.personalCycleLabel(assessment.personalCycleDays))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
     }
 
@@ -2557,7 +2559,7 @@ struct BurnoutPaceCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                 Text(value)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(hasData ? .primary : .secondary)
@@ -2682,7 +2684,7 @@ struct BurnoutPaceCard: View {
             // 줄 수를 묶지 않는다 — 큰 글씨에서 제목이 "Next br…" 로 잘렸다(접근성 자동 점검)
             Text(title)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Text(value)

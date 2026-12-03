@@ -39,7 +39,7 @@ struct ShareScheduleView: View {
             if !service.accountAvailable {
                 Section {
                     Label(Strings.shareICloudRequired, systemImage: "exclamationmark.icloud")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.Colors.ember)
                         .font(.body)
                 }
             }
@@ -49,14 +49,14 @@ struct ShareScheduleView: View {
                 if service.isSharingActive {
                     HStack {
                         Image(systemName: "checkmark.icloud.fill")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.Colors.leaf)
                         Text(Strings.shareStatusActive)
                     }
 
                     if service.participantNames.isEmpty {
                         Text(Strings.shareNoParticipants)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     } else {
                         ForEach(service.participantNames, id: \.self) { name in
                             Label(name, systemImage: "person.fill")
@@ -131,7 +131,7 @@ struct ShareScheduleView: View {
                 if service.sharedSchedules.isEmpty {
                     Text(Strings.shareReceivedEmpty)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .padding(.vertical, 4)
                 } else {
                     ForEach(service.sharedSchedules) { schedule in

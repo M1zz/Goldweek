@@ -100,7 +100,7 @@ struct OnboardingView: View {
             }
         }()
         return LinearGradient(
-            colors: [topColor, Color(.systemGroupedBackground)],
+            colors: [topColor, AppTheme.Colors.paper],
             startPoint: .top,
             endPoint: .center
         )
@@ -141,7 +141,7 @@ struct OnboardingView: View {
             } label: {
                 Text(currentPage == 0 ? Strings.getStarted : Strings.next)
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.Colors.onBrand)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 56)
                     .background(
@@ -264,7 +264,7 @@ struct HeroPage: View {
 
                     Image(systemName: "sun.max.fill")
                         .font(.system(.largeTitle, weight: .medium))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppTheme.Colors.onBrand)
                         .shadow(color: .black.opacity(0.1), radius: 4, y: 2)
                         .voDecorative()
                 }
@@ -279,7 +279,7 @@ struct HeroPage: View {
 
                 Text(Strings.onboardingSubtitle)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .padding(.horizontal, 24)
@@ -343,7 +343,7 @@ struct ValueDemoPage: View {
 
                 Text(Strings.onboardingValueDesc)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
             }
@@ -354,7 +354,7 @@ struct ValueDemoPage: View {
                     VStack(spacing: 6) {
                         Text(day.label)
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
 
                         ZStack {
                             RoundedRectangle(cornerRadius: 10)
@@ -414,7 +414,7 @@ private struct OnboardingLegendItem: View {
                 .frame(width: 12, height: 12)
             Text(label)
                 .font(.body.weight(.medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
     }
 }
@@ -494,7 +494,7 @@ private struct FeatureCard: View {
                     .foregroundStyle(.primary)
                 Text(description)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .lineSpacing(2)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -530,7 +530,7 @@ struct SetupPage: View {
                         .font(.system(.title, weight: .bold))
                     Text(Strings.leaveSetupDesc)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 12)
@@ -559,7 +559,7 @@ struct SetupPage: View {
                     if let code = Country.unsupportedDeviceRegion {
                         Text(Strings.unsupportedCountryRequest(region: CountrySupportRequestButton<EmptyView>.regionName(code)))
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                         CountrySupportRequestButton(regionCode: code) {
                             Label(Strings.requestCountrySupport, systemImage: "paperplane")
@@ -569,7 +569,7 @@ struct SetupPage: View {
                     } else {
                         Text(Strings.onboardingCountryByRegion)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -590,7 +590,7 @@ struct SetupPage: View {
                             .animation(.snappy, value: totalLeave)
                         Text(Strings.dayUnitSuffix)
                             .font(.title2.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         Spacer()
                         Stepper("", value: $totalLeave, in: 1...30, step: 1)
                             .labelsHidden()
@@ -598,7 +598,7 @@ struct SetupPage: View {
 
                     Text(Strings.leaveCountingFooter)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(18)
@@ -616,7 +616,7 @@ struct SetupPage: View {
                                 .font(.body.weight(.semibold))
                             Text(Strings.hourlyLeaveDesc)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -634,7 +634,7 @@ struct SetupPage: View {
 
                     Text(Strings.yearStartMonthDesc)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
 
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 6), spacing: 6) {
                         ForEach(1...12, id: \.self) { month in
@@ -660,7 +660,7 @@ struct SetupPage: View {
                     HStack {
                         Text(Strings.yearStartDay)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         Spacer()
                         Picker(Strings.yearStartDay, selection: $yearStartDay) {
                             ForEach(1...YearStart.selectableDays(inMonth: yearStartMonth), id: \.self) { day in
@@ -708,7 +708,7 @@ struct ProShowcasePage: View {
                 Text(title)
             }
             .font(.headline)
-            .foregroundStyle(.white)
+            .foregroundStyle(AppTheme.Colors.onBrand)
             .frame(maxWidth: .infinity)
             .frame(minHeight: 56)
             .background(
@@ -796,7 +796,7 @@ struct ProShowcasePage: View {
 
                         Image(systemName: "crown.fill")
                             .font(.system(.largeTitle))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AppTheme.Colors.onBrand)
                             .voDecorative()
                     }
 
@@ -805,7 +805,7 @@ struct ProShowcasePage: View {
                             .font(.system(.title, weight: .bold))
                         Text(Strings.proOnboardingPitch)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 24)
                     }
@@ -873,7 +873,7 @@ struct ProShowcasePage: View {
                         Button(action: restore) {
                             Text(Strings.restorePurchase)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                                 .padding(.vertical, 6)
                         }
                         .disabled(isPurchasing)
@@ -881,7 +881,7 @@ struct ProShowcasePage: View {
                         // 자동 갱신 구독 고지 — 구매 버튼과 같은 화면에 있어야 한다 (심사)
                         Text(Strings.subscriptionDisclosure)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -928,7 +928,7 @@ private struct ProFeatureRow: View {
                     .font(.body.weight(.semibold))
                 Text(description)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             Spacer()
         }

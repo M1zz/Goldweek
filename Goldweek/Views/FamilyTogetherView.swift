@@ -170,7 +170,7 @@ struct FamilyTogetherView: View {
             Section {
                 if breaks.isEmpty {
                     Text(Strings.togetherNothingFound)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                     ForEach(breaks.prefix(8)) { item in
                         HStack {
@@ -179,7 +179,7 @@ struct FamilyTogetherView: View {
                             Spacer()
                             Text(Strings.togetherDaysInRow(item.days))
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(.green)
+                                .foregroundStyle(AppTheme.Colors.leaf)
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -191,7 +191,7 @@ struct FamilyTogetherView: View {
             Section {
                 if oneAway.isEmpty {
                     Text(Strings.togetherNothingFound)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                     ForEach(oneAway.prefix(10)) { item in
                         HStack(spacing: 12) {
@@ -200,13 +200,14 @@ struct FamilyTogetherView: View {
                                     .font(.body.weight(.semibold))
                                 Text(Strings.togetherLeaveNeeded(item.member, item.leaveDates.count, item.days))
                                     .font(.body)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                             Spacer()
                             if item.isMe, let first = item.leaveDates.first {
                                 Button(Strings.anniversaryTakeLeave) { leaveTarget = TogetherLeaveDate(date: first) }
                                     .buttonStyle(.borderedProminent)
+                                    .onBrandLabel()
                                     .controlSize(.small)
                             }
                         }
@@ -219,7 +220,7 @@ struct FamilyTogetherView: View {
             Section {
                 if anniversaryDays.isEmpty {
                     Text(Strings.anniversaryEmpty)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                     ForEach(anniversaryDays) { day in
                         HStack(spacing: 12) {
@@ -231,21 +232,22 @@ struct FamilyTogetherView: View {
                                     .font(.body.weight(.semibold))
                                 Text(day.date.appMonthDayWeekday)
                                     .font(.body)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                                 if let by = day.sharedBy {
                                     Text(Strings.togetherSharedBy(by))
                                         .font(.body)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(AppTheme.Colors.inkSoft)
                                 }
                                 Text(day.working.isEmpty ? Strings.togetherEveryoneOff : Strings.togetherWorking(day.working.joined(separator: ", ")))
                                     .font(.body)
-                                    .foregroundStyle(day.working.isEmpty ? .green : .orange)
+                                    .foregroundStyle(day.working.isEmpty ? AppTheme.Colors.leaf : AppTheme.Colors.ember)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                             Spacer()
                             if day.meWorking {
                                 Button(Strings.anniversaryTakeLeave) { leaveTarget = TogetherLeaveDate(date: day.date) }
                                     .buttonStyle(.borderedProminent)
+                                    .onBrandLabel()
                                     .controlSize(.small)
                             }
                         }
@@ -362,13 +364,13 @@ struct FamilyTogetherEntry: View {
                     .fontWeight(.semibold)
                 Text(unlocked ? Strings.togetherSubtitle : Strings.togetherLocked)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
             if !unlocked {
                 Image(systemName: "crown.fill")
-                    .foregroundStyle(.yellow)
+                    .foregroundStyle(AppTheme.Colors.crown)
                     .voDecorative()
             }
         }

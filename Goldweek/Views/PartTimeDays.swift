@@ -156,7 +156,7 @@ private struct PartTimeMoveSheet: View {
                             .fontWeight(.semibold)
                             .frame(minWidth: 44, alignment: .leading)
                         Text(day.appMonthDay)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
             }
@@ -310,7 +310,7 @@ struct ShiftScheduleView: View {
                         Text(Strings.weekdays[calendar.component(.weekday, from: day) - 1])
                             .font(.body.weight(.semibold))
                         Text(day.appMonthDay)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         if calendar.isDateInToday(day) {
                             Circle().fill(AppTheme.Colors.brand).frame(width: 6, height: 6).voDecorative()
                         }
@@ -331,7 +331,7 @@ struct ShiftScheduleView: View {
                     .clipShape(Capsule())
                     .overlay(alignment: .topTrailing) {
                         if changed {
-                            Circle().fill(.orange).frame(width: 8, height: 8).offset(x: 2, y: -2).voDecorative()
+                            Circle().fill(AppTheme.Colors.ember).frame(width: 8, height: 8).offset(x: 2, y: -2).voDecorative()
                         }
                     }
             }

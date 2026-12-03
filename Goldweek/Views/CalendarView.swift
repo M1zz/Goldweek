@@ -425,7 +425,7 @@ struct CalendarView: View {
                 .padding()
             }
             // 카드(`cardSurface`)가 바탕에서 떠 보이도록 한 단계 옅은 바탕
-            .background(Color(.systemGroupedBackground))
+            .background(AppTheme.Colors.paper)
             // 스크린샷 모드: 추천 목록이 화면 위로 오게 내려 둔다
             .task(id: upcomingRecommendations.count) {
                 guard ScreenshotMode.scrollTarget == "recommendations", !upcomingRecommendations.isEmpty else { return }
@@ -493,16 +493,16 @@ struct HolidayDataNoticeBanner: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
+                .foregroundStyle(AppTheme.Colors.ember)
                 .voDecorative()
             Text(Strings.holidayDataMayBeInaccurate(year))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(Color.orange.opacity(0.08))
+        .background(AppTheme.Colors.ember.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .combine)
     }
@@ -525,7 +525,7 @@ struct MonthNavigator: View {
             Button(action: previousMonth) {
                 Image(systemName: "chevron.backward")
                     .font(.title2)
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(AppTheme.Colors.ink)
             }
             .accessibilityLabel(Text(Strings.previousMonth))
             // 음성 제어: "이전 달" 말고 그 달 이름으로도 부를 수 있게
@@ -542,7 +542,7 @@ struct MonthNavigator: View {
             Button(action: nextMonth) {
                 Image(systemName: "chevron.forward")
                     .font(.title2)
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(AppTheme.Colors.ink)
             }
             .accessibilityLabel(Text(Strings.nextMonth))
             .accessibilityInputLabels([Text(Strings.nextMonth), Text(monthLabel(offset: 1))])
@@ -697,6 +697,7 @@ struct CalendarGrid: View {
                                 isChildBreak: DayOffCalendar.shared.childBreakName(on: date) != nil,
                                 isAnniversary: !DayOffCalendar.shared.anniversaryNames(on: date).isEmpty,
                                 isHomeHoliday: DayOffCalendar.shared.homeHolidayName(on: date) != nil,
+                                isGoldLeave: isGoldLeave(date),
                                 barVisible: showsRestBar(date),
                                 barColor: restBarColor(date),
                                 leaveConnectsLeft: restConnectsLeft(date),
@@ -727,6 +728,12 @@ struct CalendarGrid: View {
         leaveRecord(on: date) != nil
     }
 
+    /// 금박을 입힐 날 — 내 휴가이고 색을 따로 고르지 않은 종류일 때 (고른 색이 있으면 그 색 막대만 선다)
+    private func isGoldLeave(_ date: Date) -> Bool {
+        guard let record = leaveRecord(on: date) else { return false }
+        return record.customTypeId == nil && !LeaveStyleStore.shared.hasCustomColor(for: record.category)
+    }
+
     /// 그 날의 대표 휴가 — 막대를 이 휴가 종류의 색으로 칠한다
     private func leaveRecord(on date: Date) -> LeaveRecord? {
         leaveRecordsOn(date).first
@@ -739,7 +746,7 @@ struct CalendarGrid: View {
 
     /// 요일 헤더 색 — 그 나라 주말만 칠한다 (토요일 파랑, 다른 주말 빨강)
     private func weekdayHeaderColor(_ weekday: Int) -> Color {
-        guard HolidayService.weekendDays(for: DayOffCalendar.shared.country).contains(weekday) else { return .primary }
+        guard HolidayService.weekendDays(for: DayOffCalendar.shared.country).contains(weekday) else { return AppTheme.Colors.ink }
         return weekday == 7 ? .blue : .red
     }
 
@@ -837,6 +844,8 @@ struct DayCell: View {
     var isAnniversary: Bool = false
     /// 사는 곳에만 있는 공휴일 — 쉬는 날로 치지 않으면 빈 링으로, 치면 일반 공휴일처럼 보인다
     var isHomeHoliday: Bool = false
+    /// 내 휴가 날 — 칸에 금박을 입힌다. 금색이 보이면 쉬는 날이다.
+    var isGoldLeave: Bool = false
     var barVisible: Bool = false
     var barColor: Color = AppTheme.Colors.leave
     var leaveConnectsLeft: Bool = false
@@ -882,15 +891,17 @@ struct DayCell: View {
     /// 주말 중 토요일은 파랑, 나머지 주말(일요일·중동의 금요일)은 공휴일 색
     var textColor: Color {
         if isSelected {
-            return .white
+            return AppTheme.Colors.paper
+        } else if isGoldLeave {
+            return AppTheme.Colors.onGoldLeaf
         } else if isMakeupWorkday && !isHoliday {
-            return .primary
+            return AppTheme.Colors.ink
         } else if isHoliday || (isWeekend && calendar.component(.weekday, from: date) != 7) {
             return AppTheme.Colors.holiday
         } else if isWeekend || isShiftOff {
             return AppTheme.Colors.weekend
         }
-        return .primary
+        return AppTheme.Colors.ink
     }
 
     var body: some View {
@@ -909,13 +920,20 @@ struct DayCell: View {
                 leaveBar
             }
 
+            // 금박 — 쉬는 날. 고른 날 · 오늘 표시는 먹남색이라 금박과 섞이지 않는다.
+            if isGoldLeave && !isSelected {
+                RoundedRectangle(cornerRadius: AppRadius.inner, style: .continuous)
+                    .fill(AppTheme.Colors.goldFoil)
+                    .frame(width: circleSize, height: circleSize)
+            }
+
             if isSelected {
                 Circle()
-                    .fill(AppTheme.Colors.brand)
+                    .fill(AppTheme.Colors.ink)
                     .frame(width: circleSize, height: circleSize)
             } else if isToday {
                 Circle()
-                    .stroke(AppTheme.Colors.brand, lineWidth: contrast == .increased ? 3 : 2)
+                    .stroke(AppTheme.Colors.ink, lineWidth: contrast == .increased ? 3 : 2)
                     .frame(width: circleSize, height: circleSize)
             }
 
@@ -924,14 +942,14 @@ struct DayCell: View {
                 Circle()
                     .fill(Color.primary)
                     .frame(width: 5, height: 5)
-                    .overlay(Circle().stroke(Color(.systemBackground), lineWidth: 1.5))
+                    .overlay(Circle().stroke(AppTheme.Colors.card, lineWidth: 1.5))
                     .offset(x: markOffset, y: restMarkOffset)
             }
 
             // 추천: 최적 플랜이 제안하는 연차일 — 노란 배경으로 강조
             if isRecommended && !isSelected {
                 Circle()
-                    .fill(Color.yellow.opacity(0.3))
+                    .fill(AppTheme.Colors.crown.opacity(0.3))
                     .frame(width: circleSize, height: circleSize)
             }
 
@@ -958,7 +976,7 @@ struct DayCell: View {
             }
 
             Text("\(dayNumber)")
-                .font(.system(isWide ? .title3 : .body, weight: (isToday || isRecommended) ? .bold : .regular))
+                .font(.system(isWide ? .title3 : .body, weight: (isToday || isRecommended || isGoldLeave) ? .bold : .regular))
                 .foregroundStyle(textColor)
                 .underline(differentiateWithoutColor && (isHoliday || isHomeHoliday) && !isSelected)
                 // 일곱 칸 격자라 칸 너비는 늘릴 수 없다. 아주 큰 글자에서는 '…'로 자르지 않고
@@ -971,7 +989,7 @@ struct DayCell: View {
                 Text(verbatim: secondaryDay)
                     .font(.system(size: markFontSize * (isWide ? 1.2 : 1)))
                     .monospacedDigit()
-                    .foregroundStyle(isSelected ? .white : (contrast == .increased ? .primary : .secondary))
+                    .foregroundStyle(isSelected ? AppTheme.Colors.paper : isGoldLeave ? AppTheme.Colors.onGoldLeaf : (contrast == .increased ? AppTheme.Colors.ink : AppTheme.Colors.inkSoft))
                     .offset(y: isWide ? 11 : 8)
             }
 
@@ -986,7 +1004,7 @@ struct DayCell: View {
             if differentiateWithoutColor && isRecommended && !isSelected {
                 Image(systemName: "star.fill")
                     .font(.system(size: markFontSize * (isWide ? 1.1 : 0.8)))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
                     .offset(x: -markOffset, y: markOffset)
             }
 
@@ -1052,7 +1070,7 @@ struct LegendView: View {
             }
             LegendItem(color: AppTheme.Colors.weekend, text: Strings.weekend)
             if showsRecommendation {
-                LegendItem(color: .yellow, text: Strings.tabRecommendations,
+                LegendItem(color: AppTheme.Colors.crown, text: Strings.tabRecommendations,
                            symbol: differentiateWithoutColor ? "star.fill" : nil)
             }
             if showsWarning {
@@ -1090,7 +1108,7 @@ struct LegendItem: View {
             if let symbol {
                 Image(systemName: symbol)
                     .font(.caption2)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
                     .voDecorative()
             } else if hollow {
                 Circle()
@@ -1106,7 +1124,7 @@ struct LegendItem: View {
                     .frame(width: 8, height: 8)
             }
             Text(text)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .lineLimit(1)   // 항목 안에서는 줄을 바꾸지 않는다 — 줄바꿈은 레이아웃이 항목 단위로 한다
                 .fixedSize()
         }
@@ -1226,7 +1244,7 @@ struct SelectedDateInfo: View {
             if let secondary = SecondaryCalendar(rawValue: secondaryCalendarRaw) {
                 Text(verbatim: secondary.cardText(for: date))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
 
             if let holiday = holidayOnDate {
@@ -1237,10 +1255,10 @@ struct SelectedDateInfo: View {
                     Text(holiday.name)
                     if holiday.isSubstitute {
                         Text("(\(Strings.substituteHoliday))")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     } else if holiday.isBreak {
                         Text("(\(Strings.myBreakLabel))")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -1250,7 +1268,7 @@ struct SelectedDateInfo: View {
             if HolidayService.isMakeupWorkday(date, country: DayOffCalendar.shared.country, includeShift: false) {
                 HStack {
                     Image(systemName: "briefcase.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .voDecorative()
                     Text(Strings.makeupWorkday)
                 }
@@ -1260,7 +1278,7 @@ struct SelectedDateInfo: View {
             if DayOffCalendar.shared.isLeaveBlocked(date) {
                 HStack {
                     Image(systemName: "nosign")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.Colors.ember)
                         .voDecorative()
                     if let period = DayOffCalendar.shared.blackoutPeriodName(on: date) {
                         Text(Strings.blackoutPeriodDayLabel(period))
@@ -1282,7 +1300,7 @@ struct SelectedDateInfo: View {
                     }
                     if let place = HolidayService.homePlaceName(for: DayOffCalendar.shared.country) {
                         Text("(\(place))")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -1300,7 +1318,7 @@ struct SelectedDateInfo: View {
                         .voDecorative()
                     Text(name)
                     Text("(\(Strings.familyAnniversaryTag))")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -1312,7 +1330,7 @@ struct SelectedDateInfo: View {
                         .voDecorative()
                     Text(childBreak)
                     Text("(\(Strings.childBreakTag))")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -1326,11 +1344,11 @@ struct SelectedDateInfo: View {
                     Text(leave.displayTypeName)
                     if leave.length != .full {
                         Text(leave.lengthLabel)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     if !leave.note.isEmpty {
                         Text("- \(leave.note)")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -1361,7 +1379,7 @@ struct SelectedDateInfo: View {
 
             if holidayOnDate == nil && leavesOnDate.isEmpty && recommendationOnDate == nil {
                 Text(Strings.noSchedule)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
 
             // 선택한 날짜로 바로 등록 — 종일 휴가가 있는 날만 숨긴다.
@@ -1596,18 +1614,18 @@ struct LeaveListRow: View {
                     if leave.type == .annual && daysCount > 1 {
                         Text(Strings.dayUnit(daysCount))
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
 
                 Text(dateText)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
 
                 if !leave.note.isEmpty {
                     Text(leave.note)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -1618,7 +1636,7 @@ struct LeaveListRow: View {
                 Text(dDay)
                     .font(.body)
                     .fontWeight(.bold)
-                    .foregroundStyle(dDay == Strings.today ? .white : AppTheme.Colors.brand)
+                    .foregroundStyle(dDay == Strings.today ? AppTheme.Colors.onBrand : AppTheme.Colors.brand)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(dDay == Strings.today ? AppTheme.Colors.brand : AppTheme.Colors.brand.opacity(0.1))
@@ -1626,7 +1644,7 @@ struct LeaveListRow: View {
             } else if !isUpcoming {
                 Text(Strings.leaveStatusName(leave.status))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
         }
         .padding(12)

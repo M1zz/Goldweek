@@ -45,7 +45,7 @@ struct TutorialView: View {
             recommend,
             Page(icon: "gift.fill", tint: AppTheme.Colors.bonus,
                  title: Strings.tutorialBonusTitle, message: Strings.tutorialBonusMessage),
-            Page(icon: "person.2.fill", tint: .green,
+            Page(icon: "person.2.fill", tint: AppTheme.Colors.leaf,
                  title: Strings.tutorialShareTitle, message: Strings.tutorialShareMessage),
             Page(icon: "square.grid.2x2.fill", tint: .purple,
                  title: Strings.tutorialWidgetTitle, message: Strings.tutorialWidgetMessage),
@@ -84,7 +84,7 @@ struct TutorialView: View {
                 } label: {
                     Text(currentPage < pages.count - 1 ? Strings.next : Strings.tutorialDone)
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppTheme.Colors.onBrand)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: 52)
                         .background(AppTheme.Colors.brand)
@@ -126,7 +126,7 @@ struct TutorialView: View {
                     .multilineTextAlignment(.center)
                 Text(page.message)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }

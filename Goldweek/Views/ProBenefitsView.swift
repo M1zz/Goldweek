@@ -76,7 +76,7 @@ struct ProBenefitsView: View {
                          ? Strings.benefitsSummaryExtra(recommendationExtra)
                          : Strings.benefitsAllUnlocked(tier))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -96,7 +96,7 @@ struct ProBenefitsView: View {
                 if recommendationExtra > 0 {
                     Text(verbatim: "+\(recommendationExtra)")
                         .font(.subheadline.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(AppTheme.Colors.onBrand)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
                         .background(Capsule().fill(AppTheme.Colors.brand))
@@ -154,7 +154,7 @@ struct ProBenefitsView: View {
                 adaptiveRow(symbol: row.symbol, title: row.title, detail: nil) {
                     if let value = row.value {
                         Text(value)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .lineLimit(1)
                     }
                 }
@@ -172,7 +172,7 @@ struct ProBenefitsView: View {
             ForEach(PaywallView.features(of: next).filter { !$0.isSummary }, id: \.self) { feature in
                 Label {
                     Text(feature.title)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } icon: {
                     Image(systemName: feature.icon)
                         .foregroundStyle(feature.color)
@@ -202,7 +202,7 @@ struct ProBenefitsView: View {
                             .foregroundStyle(Color.primary)
                     } icon: {
                         Image(systemName: "crown.fill")
-                            .foregroundStyle(.yellow)
+                            .foregroundStyle(AppTheme.Colors.crown)
                     }
                     Spacer()
                     Image(systemName: "chevron.forward")
@@ -231,7 +231,7 @@ struct ProBenefitsView: View {
                 if let detail {
                     Text(detail)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
         }

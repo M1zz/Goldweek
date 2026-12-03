@@ -242,11 +242,11 @@ struct YearPicker: View {
                     HStack(spacing: 4) {
                         Image(systemName: "crown.fill")
                             .font(.body)
-                            .foregroundColor(.yellow)
+                            .foregroundColor(AppTheme.Colors.crown)
                             .voDecorative()
                         Text(Strings.currentYearOnly)
                             .font(.body)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
             }
@@ -287,15 +287,15 @@ struct RemainingLeaveInfo: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(Strings.availableLeave)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
 
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text("\(String(format: "%.1f", available))")
                         .font(.system(.largeTitle, weight: .bold))
-                        .foregroundStyle(hasBonus ? AppTheme.Colors.bonus : .green)
+                        .foregroundStyle(AppTheme.Colors.goldText)
                     Text(Strings.dayUnitSuffix)
                         .font(.title3)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
 
@@ -399,7 +399,7 @@ struct RecommendationList: View {
             if !proManager.isPro && recommendations.count > freeAddLimit {
                 Text(Strings.proUnlockHint)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
             }
@@ -421,7 +421,7 @@ struct FreeLimitNotice: View {
     var body: some View {
         Label(Strings.freeRecommendationNotice(remaining: remaining), systemImage: "info.circle")
             .font(.body)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(AppTheme.Colors.inkSoft)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
     }
@@ -444,13 +444,13 @@ struct UpcomingHolidaysSection: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         Image(systemName: "gift.fill")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(AppTheme.Colors.ember)
                         Text(Strings.upcomingHolidaysSection)
                             .font(.headline)
                     }
                     Text(Strings.upcomingHolidaysSectionSubtitle)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 Spacer()
             }
@@ -515,7 +515,7 @@ struct HolidayInfoCard: View {
 
             Text("\(formatter.string(from: holiday.startDate)) – \(formatter.string(from: holiday.endDate))")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
 
             // 요일 동그라미 미리보기 — 추천 카드와 동일한 시각 언어
             HStack(spacing: 3) {
@@ -527,27 +527,27 @@ struct HolidayInfoCard: View {
             HStack(spacing: 4) {
                 Image(systemName: "sun.max.fill")
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
                 Text(Strings.daysOff(holiday.totalDaysOff))
                     .font(.body.bold())
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
             }
 
             Text(Strings.noLeaveRequired)
                 .font(.body)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
-                .background(Color.orange.opacity(0.12))
-                .foregroundStyle(.orange)
+                .background(AppTheme.Colors.ember.opacity(0.12))
+                .foregroundStyle(AppTheme.Colors.ember)
                 .clipShape(Capsule())
         }
         .padding(12)
         .frame(width: 200)
-        .background(Color.orange.opacity(0.06))
+        .background(AppTheme.Colors.ember.opacity(0.06))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay(
             RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.orange.opacity(0.2), lineWidth: 1)
+                .stroke(AppTheme.Colors.ember.opacity(0.2), lineWidth: 1)
         )
     }
 }
@@ -605,11 +605,11 @@ struct DetailedRecommendationCard: View {
                     .foregroundStyle(.blue)
                 Spacer()
                 Text(Strings.flowArrow)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                 Spacer()
                 Label(Strings.daysOff(recommendation.totalDaysOff), systemImage: "sun.max.fill")
                     .font(.body)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(AppTheme.Colors.leaf)
                 Spacer()
             }
             .padding(.vertical, 8)
@@ -621,7 +621,7 @@ struct DetailedRecommendationCard: View {
                     Spacer()
                     if requiresPro {
                         Image(systemName: "crown.fill")
-                            .foregroundStyle(.yellow)
+                            .foregroundStyle(AppTheme.Colors.crown)
                             .voDecorative()
                         Text(Strings.addWithPro)
                             .fontWeight(.semibold)
@@ -634,8 +634,8 @@ struct DetailedRecommendationCard: View {
                     Spacer()
                 }
                 .padding(.vertical, 12)
-                .background(requiresPro ? Color.purple.opacity(0.85) : (isAdded ? Color.green : Color.accentColor))
-                .foregroundStyle(.white)
+                .background(requiresPro ? Color.purple.opacity(0.85) : (isAdded ? AppTheme.Colors.leaf : Color.accentColor))
+                .foregroundStyle(requiresPro ? Color.white : (isAdded ? AppTheme.Colors.onLeaf : AppTheme.Colors.onBrand))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             }
             .disabled(isAdded && !requiresPro)
@@ -694,12 +694,12 @@ struct RecommendationDatePreview: View {
                     Text(Strings.monthShort(startMonth))
                         .font(.body)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                     Text("\(Strings.monthShort(startMonth)) \(Strings.flowArrow) \(Strings.monthShort(endMonth))")
                         .font(.body)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 Spacer()
             }
@@ -766,7 +766,7 @@ enum DayType {
 
     var color: Color {
         switch self {
-        case .leave: return .green
+        case .leave: return AppTheme.Colors.goldLeaf  // 쉬는 날은 금박
         case .saturday, .sunday: return .blue.opacity(0.7)  // 범례와 일치: 주말 = 파랑
         case .holiday: return .red.opacity(0.7)
         case .workday: return .gray.opacity(0.5)
@@ -802,7 +802,7 @@ struct DatePreviewCell: View {
                 .font(.system(.body, weight: .semibold))
                 .monospacedDigit()
                 .minimumScaleFactor(0.8)
-                .foregroundStyle(.white)
+                .foregroundStyle(dayType == .leave ? AppTheme.Colors.onGoldLeaf : .white)
                 .frame(width: circleSize, height: circleSize)
                 .background(dayType.color)
                 .clipShape(Circle())
@@ -816,7 +816,7 @@ struct RecommendationDateLegend: View {
         // 긴 언어(러시아어 등)에서 "Празд-ник"처럼 단어가 끊기지 않게 자리가 모자라면 다음 줄로
         LeaveFlowLayout(spacing: 12, lineSpacing: 4) {
             MiniLegend(color: .gray.opacity(0.5), text: Strings.workday)
-            MiniLegend(color: .green, text: Strings.annualLeave)
+            MiniLegend(color: AppTheme.Colors.goldLeaf, text: Strings.annualLeave)
             MiniLegend(color: .red.opacity(0.7), text: Strings.holiday)
             MiniLegend(color: .blue.opacity(0.7), text: Strings.weekend)
         }
@@ -835,7 +835,7 @@ struct MiniLegend: View {
                 .fill(color)
                 .frame(width: 6, height: 6)
             Text(text)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
     }
 }
@@ -846,7 +846,7 @@ struct EmptyRecommendationView: View {
         VStack(spacing: 16) {
             Image(systemName: "calendar.badge.exclamationmark")
                 .font(.system(.largeTitle))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .voDecorative()
 
             Text(Strings.noRecommendations)
@@ -854,7 +854,7 @@ struct EmptyRecommendationView: View {
 
             Text(Strings.noRecommendationsHint)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .multilineTextAlignment(.center)
         }
         .padding(.top, 60)
@@ -878,7 +878,7 @@ struct RecommendationCalendarPreview: View {
                 Spacer()
                 Text(Strings.itemCountUnit(recommendations.count))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 6), spacing: 8) {
@@ -893,8 +893,8 @@ struct RecommendationCalendarPreview: View {
             }
 
             HStack(spacing: 16) {
-                LegendDot(color: .orange, text: Strings.goldenWeekLegend)
-                LegendDot(color: .green, text: Strings.bridgeDayLegend)
+                LegendDot(color: AppTheme.Colors.ember, text: Strings.goldenWeekLegend)
+                LegendDot(color: AppTheme.Colors.leaf, text: Strings.bridgeDayLegend)
                 LegendDot(color: .blue, text: Strings.consecutiveLeaveLegend)
             }
             .font(.body)
@@ -954,7 +954,7 @@ struct MonthPreviewCell: View {
                         if recommendations.count > 3 {
                             Text("+")
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -976,9 +976,9 @@ struct MonthPreviewCell: View {
 
     private func colorForRecommendation(_ rec: LeaveRecommendation) -> Color {
         if rec.tags.contains(Strings.goldenWeek) || rec.title.contains(Strings.goldenWeek) || rec.title.contains("Golden") || rec.title.contains("황금") {
-            return .orange
+            return AppTheme.Colors.ember
         } else if rec.tags.contains(Strings.bridgeDay) || rec.title.contains(Strings.bridgeDay) || rec.title.contains("Bridge") || rec.title.contains("징검다리") {
-            return .green
+            return AppTheme.Colors.leaf
         } else {
             return .blue
         }
@@ -996,7 +996,7 @@ struct LegendDot: View {
                 .fill(color)
                 .frame(width: 8, height: 8)
             Text(text)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
     }
 }
@@ -1393,7 +1393,7 @@ struct MyRealTripPromoCard: View {
                             .font(.headline)
                         Text("\(dateRangeText) · \(recommendation.totalDaysOff)\(Strings.dayUnitSuffix)")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     Spacer()
                     Button {
@@ -1509,7 +1509,7 @@ struct MyRealTripPromoCard: View {
                 Spacer()
                 Text(Strings.mrtOptInShow)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppTheme.Colors.onBrand)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)
                     .background(AppTheme.Colors.bonus)
@@ -1540,7 +1540,7 @@ struct MyRealTripPromoCard: View {
                     .font(.body.weight(.bold))
                 Text(reasonText)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -1707,7 +1707,7 @@ struct MRTFlightCard: View {
                         .font(.headline.weight(.bold))
                     Image(systemName: "airplane")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .voDecorative()
                     Text(flight.toCity)
                         .font(.headline.weight(.bold))
@@ -1717,7 +1717,7 @@ struct MRTFlightCard: View {
                 // 날짜
                 Text(dateText)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
 
                 // 항공사 + 직항 여부 + 가장 저렴 (이유 라벨)
@@ -1819,7 +1819,7 @@ struct MRTAccommodationCard: View {
                     } else {
                         Rectangle().fill(Color(.systemGray5))
                             .frame(width: 200, height: 110)
-                            .overlay(Image(systemName: "bed.double").foregroundStyle(.secondary))
+                            .overlay(Image(systemName: "bed.double").foregroundStyle(AppTheme.Colors.inkSoft))
                     }
 
                     if showTopRatedBadge {
@@ -1847,14 +1847,14 @@ struct MRTAccommodationCard: View {
                                 ForEach(0..<min(star, 5), id: \.self) { _ in
                                     Image(systemName: "star.fill")
                                         .font(.body)
-                                        .foregroundStyle(.yellow)
+                                        .foregroundStyle(AppTheme.Colors.crown)
                                 }
                             }
                         }
                         if let score = item.reviewScore, let count = item.reviewCount, count > 0 {
                             Text("\(score) (\(count))")
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
 
@@ -1916,7 +1916,7 @@ struct MRTLiveTnaCard: View {
                                 Rectangle().fill(Color(.systemGray5))
                                     .overlay(
                                         Image(systemName: "photo")
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(AppTheme.Colors.inkSoft)
                                     )
                             case .empty:
                                 Rectangle().fill(Color(.systemGray6))
@@ -1932,7 +1932,7 @@ struct MRTLiveTnaCard: View {
                             .frame(width: 200, height: 120)
                             .overlay(
                                 Image(systemName: "photo")
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                             )
                     }
 
@@ -1968,12 +1968,12 @@ struct MRTLiveTnaCard: View {
                         HStack(spacing: 3) {
                             Image(systemName: "star.fill")
                                 .font(.body)
-                                .foregroundStyle(.yellow)
+                                .foregroundStyle(AppTheme.Colors.crown)
                             Text(String(format: "%.2f", score))
                                 .font(.body.weight(.semibold))
                             Text("(\(count))")
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
 
@@ -2078,7 +2078,7 @@ struct TravelSuggestionCard: View {
 
                     Text(Strings.travelThemeName(suggestion.themeKey))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
 
                     // 추천 이유 배지 (컨텍스트 기반)
                     if !reasonKey.isEmpty {
@@ -2170,7 +2170,7 @@ struct LeaveActivityRecommendations: View {
             if suggestions.isEmpty {
                 Text(Strings.noRecommendations)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -2202,13 +2202,13 @@ struct LeaveActivityRecommendations: View {
                 ProgressView().scaleEffect(0.7)
                 Text(Strings.leaveActivityLoading)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
         } else if (liveFlights?.isEmpty == false) || (liveAccommodations?.isEmpty == false) {
             Divider().padding(.vertical, 4)
             Text(Strings.leaveActivityLiveTitle)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     if let flights = liveFlights, !flights.isEmpty {
@@ -2310,14 +2310,14 @@ struct OptimalLeavePlannerCard: View {
             } else if availableLeaveDays <= 0 {
                 Text(Strings.optimalPlannerEmpty)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else if isComputing {
                 HStack(spacing: 6) {
                     ProgressView().scaleEffect(0.7)
                     Text(Strings.leaveActivityLoading)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             } else if let plan = plan {
                 planResultView(plan: plan)
@@ -2347,14 +2347,14 @@ struct OptimalLeavePlannerCard: View {
                 if !proManager.isPro || plan == nil {
                     Text(Strings.optimalPlannerSubtitle)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
             Spacer()
             if canToggle {
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .voDecorative()
             }
         }
@@ -2383,7 +2383,7 @@ struct OptimalLeavePlannerCard: View {
                 HStack(spacing: 6) {
                     Image(systemName: "crown.fill")
                         .font(.body)
-                        .foregroundStyle(.yellow)
+                        .foregroundStyle(AppTheme.Colors.crown)
                         .voDecorative()
                     Text(Strings.optimalPlannerProLockedTitle)
                         .font(.body.weight(.semibold))
@@ -2391,7 +2391,7 @@ struct OptimalLeavePlannerCard: View {
                 }
                 Text(Strings.optimalPlannerProLockedDesc)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 4) {
@@ -2417,7 +2417,7 @@ struct OptimalLeavePlannerCard: View {
         if plan.breaks.isEmpty {
             Text(Strings.optimalPlannerEmpty)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         } else {
             // 항상 보이는 요약 (접힘 상태에서도 노출)
             summaryPill(plan: plan)
@@ -2444,8 +2444,8 @@ struct OptimalLeavePlannerCard: View {
                     }
                     .font(.body)
                     .padding(.vertical, 9)
-                    .background(didBatchAdd ? Color.green : AppTheme.Colors.bonus)
-                    .foregroundStyle(.white)
+                    .background(didBatchAdd ? AppTheme.Colors.leaf : AppTheme.Colors.bonus)
+                    .foregroundStyle(didBatchAdd ? AppTheme.Colors.onLeaf : AppTheme.Colors.onBrand)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .disabled(didBatchAdd)
@@ -2469,7 +2469,7 @@ struct OptimalLeavePlannerCard: View {
             // 보조: 연차 N · M회 연휴
             Text(Strings.optimalPlannerSummaryAside(leaveUsed: plan.leaveDaysUsed, breaks: plan.breaks.count))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -2565,7 +2565,7 @@ struct OptimalLeavePlannerCard: View {
             if !brk.holidaysIncluded.isEmpty {
                 Text(brk.holidaysIncluded.joined(separator: " · "))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -2585,7 +2585,7 @@ struct OptimalLeavePlannerCard: View {
                 .frame(width: 7, height: 7)
             Text(text)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
     }
 

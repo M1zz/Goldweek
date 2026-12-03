@@ -129,6 +129,7 @@ struct WhatsNewView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .tint(AppTheme.Colors.brand)
+            .onBrandLabel()
             .padding(.horizontal, 24)
             .padding(.vertical, 16)
             .accessibilityInputLabels([Text(Strings.whatsNewContinue), Text(Strings.close)])
@@ -152,7 +153,7 @@ struct WhatsNewView: View {
                     .font(.headline)
                 Text(item.detail)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)

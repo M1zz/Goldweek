@@ -68,7 +68,7 @@ struct PaywallView: View {
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button(Strings.cancel) { dismiss() }
-                                    .foregroundColor(.secondary)
+                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                             }
                         }
                 }
@@ -114,7 +114,7 @@ struct PaywallView: View {
                     if let renewal = renewalTerms(product(term)) {
                         Text(renewal)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -215,16 +215,16 @@ struct PaywallView: View {
             return [
                 TrimFeature(icon: "calendar.badge.checkmark", color: AppTheme.Colors.brand, title: Strings.freeFeatTracking),
                 TrimFeature(icon: "flag.fill", color: .red, title: Strings.freeFeatHolidays),
-                TrimFeature(icon: "lightbulb", color: .orange, title: Strings.freeFeatRecommendations(ProManager.freeRecommendationAddLimit)),
+                TrimFeature(icon: "lightbulb", color: AppTheme.Colors.ember, title: Strings.freeFeatRecommendations(ProManager.freeRecommendationAddLimit)),
                 TrimFeature(icon: "bell.badge", color: .purple, title: Strings.freeFeatRest),
                 TrimFeature(icon: "icloud", color: .blue, title: Strings.freeFeatBackupShare),
             ]
         case .plus:
             return [
                 TrimFeature(icon: "sparkles", color: AppTheme.Colors.bonus, title: Strings.proFeatureAIAnnualPlanner),
-                TrimFeature(icon: "lightbulb.fill", color: .orange, title: Strings.featUnlimitedRecs),
+                TrimFeature(icon: "lightbulb.fill", color: AppTheme.Colors.ember, title: Strings.featUnlimitedRecs),
                 TrimFeature(icon: "calendar", color: .purple, title: Strings.featOtherYears),
-                TrimFeature(icon: "calendar.badge.plus", color: .green, title: Strings.calendarExportToggle),
+                TrimFeature(icon: "calendar.badge.plus", color: AppTheme.Colors.leaf, title: Strings.calendarExportToggle),
             ]
         case .pro:
             return [
@@ -280,7 +280,7 @@ struct PaywallView: View {
                     Label(Strings.lifetimeDealNotice(LeeoLadderSchedule.lifetimePriceChange.formatted(Date.FormatStyle(locale: Locale(identifier: Strings.localeIdentifier), calendar: .app).month(.wide).day())),
                           systemImage: "calendar.badge.clock")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -305,7 +305,7 @@ struct PaywallView: View {
                     if let caption = caption(t) {
                         Text(caption)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -320,7 +320,7 @@ struct PaywallView: View {
                         Text((monthly.price * 12).formatted(monthly.priceFormatStyle))
                             .font(.footnote)
                             .strikethrough()
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .monospacedDigit()
                             .voDecorative()
                     }
@@ -398,7 +398,7 @@ struct PaywallView: View {
     private func savingBadge(_ percent: Int) -> some View {
         Text(Strings.yearlySaving(percent))
             .font(.subheadline.weight(.heavy))
-            .foregroundStyle(.white)
+            .foregroundStyle(AppTheme.Colors.onBrand)
             .padding(.horizontal, 12)
             .padding(.vertical, 5)
             .background(Color.accentColor, in: Capsule())
@@ -412,7 +412,7 @@ struct PaywallView: View {
             if proManager.productLoadFailed || proManager.hasAnyPrice {
                 Label(Strings.priceLoadFailed, systemImage: "wifi.exclamationmark")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
                 Button(Strings.retry) { Task { await proManager.loadProducts() } }
                     .font(.body.weight(.semibold))
@@ -472,7 +472,7 @@ struct PaywallView: View {
         } label: {
             Text(Strings.compareTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .tint(.secondary)
     }
@@ -482,17 +482,17 @@ struct PaywallView: View {
         VStack(spacing: 2) {
             Text(Strings.trimName(tier))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
             switch cell {
             case .yes:
                 Image(systemName: "checkmark")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(AppTheme.Colors.leaf)
                     .accessibilityLabel(Text(Strings.stateOn))
             case .no:
                 Text(verbatim: "–")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .accessibilityLabel(Text(Strings.stateOff))
             case .text(let value):
                 Text(value)
@@ -512,13 +512,13 @@ struct PaywallView: View {
         return Button { purchase() } label: {
             Group {
                 if buying {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(AppTheme.Colors.onBrand)
                 } else {
                     Text(ctaTitle).fontWeight(.bold)
                 }
             }
             .font(.headline)
-            .foregroundStyle(.white)
+            .foregroundStyle(AppTheme.Colors.onBrand)
             .frame(maxWidth: .infinity, minHeight: 54)
             .background(item == nil || proManager.isLoading ? Color.gray : Color.accentColor,
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -565,7 +565,7 @@ struct PaywallView: View {
             VStack(spacing: 6) { store; legal }
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(AppTheme.Colors.inkSoft)
         .buttonStyle(.plain)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
@@ -704,7 +704,7 @@ struct ProPlanPicker: View {
                         .font(.headline)
                     Text(caption)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
@@ -759,14 +759,14 @@ struct ProBannerView: View {
                         .voDecorative()
                 } else {
                     Image(systemName: "crown.fill")
-                        .foregroundColor(.yellow)
+                        .foregroundColor(AppTheme.Colors.crown)
                         .font(.body)
                         .voDecorative()
                 }
 
                 Text(displayMessage)
                     .font(.body)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .lineLimit(2)
             }
             .accessibilityElement(children: .combine)
@@ -783,7 +783,7 @@ struct ProBannerView: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(Color.accentColor)
-                    .foregroundColor(.white)
+                    .foregroundColor(AppTheme.Colors.onBrand)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             }
             .accessibilityLabel(Text(Strings.upgradeToPro))

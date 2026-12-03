@@ -120,7 +120,7 @@ struct HolidayManagementView: View {
                 Spacer(minLength: 40)
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppTheme.Colors.paper)
         .navigationTitle(Strings.holidayMgmtTitle)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingAddSheet) {
@@ -221,7 +221,7 @@ struct HolidayManagementView: View {
         } label: {
             HStack {
                 Text(Strings.datesInOtherYears(count))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                 Spacer()
                 Text(Strings.showAllDates)
                     .fontWeight(.semibold)
@@ -259,7 +259,7 @@ struct HolidayManagementView: View {
             HStack {
                 Text(Strings.breakSectionTitle)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .voHeader()
                 Spacer()
                 Button {
@@ -284,10 +284,10 @@ struct HolidayManagementView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "graduationcap")
                             .font(.title3)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .voDecorative()
                         Text(Strings.breakEmpty)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .font(.body)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -327,8 +327,8 @@ struct HolidayManagementView: View {
                             .font(.body.weight(.semibold))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
-                            .background(Color.yellow)
-                            .foregroundColor(.black)
+                            .background(AppTheme.Colors.crown)
+                            .foregroundColor(AppTheme.Colors.onCrown)
                             .cornerRadius(4)
                     }
                 }
@@ -366,7 +366,7 @@ struct HolidayManagementView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
                 .background(isSelected ? Color.accentColor : Color(.systemGray5))
-                .foregroundStyle(isSelected ? .white : .primary)
+                .foregroundStyle(isSelected ? AppTheme.Colors.onBrand : .primary)
                 .clipShape(Capsule())
         }
         .voButton(label)
@@ -379,12 +379,12 @@ struct HolidayManagementView: View {
             HStack {
                 Text(Strings.holidayDefaultSection)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .voHeader()
                 Spacer()
                 Text(Strings.itemCount(builtInHolidays.count))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             .padding(.horizontal)
             .padding(.top, 20)
@@ -396,10 +396,10 @@ struct HolidayManagementView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "globe")
                             .font(.title3)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .voDecorative()
                         Text(Strings.customCountryBuiltInInfo)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .font(.body)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -422,14 +422,14 @@ struct HolidayManagementView: View {
             if country != .custom {
                 Text(Strings.holidayDefaultFooter)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .padding(.horizontal)
                     .padding(.top, 6)
             }
             if country.hasMoonSightingHolidays {
                 Text(Strings.moonSightingNote)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .padding(.horizontal)
                     .padding(.top, 6)
             }
@@ -442,7 +442,7 @@ struct HolidayManagementView: View {
             HStack {
                 Text(Strings.holidayCustomSection)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .voHeader()
                 Spacer()
                 Button {
@@ -467,10 +467,10 @@ struct HolidayManagementView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "plus.circle.dashed")
                             .font(.title3)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .voDecorative()
                         Text(Strings.holidayCustomEmpty)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .font(.body)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -628,7 +628,7 @@ private struct BuiltInHolidayRow: View {
                 VStack(alignment: .center, spacing: 1) {
                     Text(holiday.date, format: .dateTime.month(.abbreviated))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                     Text(holiday.date, format: .dateTime.day())
                         .font(.headline)
                         .foregroundStyle(isHidden ? Color.secondary : Color.red)
@@ -643,7 +643,7 @@ private struct BuiltInHolidayRow: View {
                     if holiday.isSubstitute {
                         Text(Strings.holidaySubstitute)
                             .font(.body)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(AppTheme.Colors.ember)
                     }
                 }
 
@@ -679,7 +679,7 @@ private struct CustomHolidayRow: View {
                 VStack(alignment: .center, spacing: 1) {
                     Text(date, format: .dateTime.month(.abbreviated))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                     Text(date, format: .dateTime.day())
                         .font(.headline)
                         .foregroundStyle(.purple)
@@ -728,7 +728,7 @@ private struct SchoolBreakRow: View {
         switch item.kind {
         case .mine: return .indigo
         case .child: return .teal
-        case .blackout: return .orange
+        case .blackout: return AppTheme.Colors.ember
         }
     }
 
@@ -766,7 +766,7 @@ private struct SchoolBreakRow: View {
                             .foregroundStyle(.primary)
                         Text("\(item.startDate.appMonthDay) – \(item.endDate.appMonthDay) · \(Strings.breakDays(days))")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         // 휴가 불가 기간은 화면 제목이, 이름을 비워 넣은 방학은 이름이 이미 종류를 말한다
                         if item.kind != .blackout, item.name != kindLabel {
                             Text(kindLabel)
@@ -842,7 +842,7 @@ struct SchoolBreakEditSheet: View {
                     .pickerStyle(.segmented)
                     Text(kind == .child ? Strings.breakKindChildDesc : Strings.breakKindMineDesc)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } header: {
                     Text(Strings.breakKindSection)
                 } }
@@ -923,10 +923,10 @@ struct BlackoutPeriodsView: View {
                 if periods.isEmpty {
                     HStack(spacing: 10) {
                         Image(systemName: "nosign")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .voDecorative()
                         Text(Strings.blackoutPeriodsEmpty)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 } else {
                     ForEach(periods) { item in
@@ -1099,7 +1099,7 @@ struct SchoolCalendarImportSheet: View {
                 case .reading:
                     VStack(spacing: 12) {
                         ProgressView()
-                        Text(Strings.scanningPhoto).font(.body).foregroundStyle(.secondary)
+                        Text(Strings.scanningPhoto).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .results: resultsView
@@ -1157,9 +1157,9 @@ struct SchoolCalendarImportSheet: View {
             Section {
                 Text(Strings.schoolImportGuide)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                 if let errorMessage {
-                    Text(errorMessage).font(.body).foregroundStyle(.orange)
+                    Text(errorMessage).font(.body).foregroundStyle(AppTheme.Colors.ember)
                 }
             }
             Section {
@@ -1219,7 +1219,7 @@ struct SchoolCalendarImportSheet: View {
                 Section {
                     Text(Strings.schoolImportNothingFound)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             } else {
                 Section {
@@ -1255,11 +1255,11 @@ struct SchoolCalendarImportSheet: View {
                         Text(item.start == item.end ? item.start.appMonthDay
                              : "\(item.start.appMonthDay) – \(item.end.appMonthDay) · \(Strings.breakDays(days))")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         if alreadyOff {
                             Text(Strings.schoolImportAlreadyOff)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                     Spacer()

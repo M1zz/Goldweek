@@ -32,17 +32,17 @@ struct CrashReportsView: View {
                 HStack(spacing: 10) {
                     ProgressView()
                     Text(verbatim: "불러오는 중…")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             } else if let errorMessage {
                 Section {
                     Text(verbatim: errorMessage)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             } else if reports.isEmpty {
                 Section {
                     Text(verbatim: "아직 올라온 진단이 없어요. 크래시 정보는 iOS가 하루 한 번꼴로 묶어서 보내기 때문에 방금 난 크래시는 바로 보이지 않습니다.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             } else {
                 versionSection
@@ -95,7 +95,7 @@ struct CrashReportsView: View {
                     Spacer()
                     Text(verbatim: "\(row.count)건")
                         .font(.body.monospacedDigit())
-                        .foregroundStyle(row.count > 0 ? .orange : .secondary)
+                        .foregroundStyle(row.count > 0 ? AppTheme.Colors.ember : .secondary)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -116,7 +116,7 @@ struct CrashReportsView: View {
                         Spacer()
                         Text(verbatim: report.appVersion)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         // 이 진단 하나만 복사 — 콜스택을 펼쳐 손으로 긁지 않아도 된다.
                         Button {
                             copy(copyText(report), label: "복사")
@@ -129,17 +129,17 @@ struct CrashReportsView: View {
                     }
                     Text(verbatim: "\(report.deviceType) · iOS \(report.osVersion)")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                     if !report.detail.isEmpty, report.detail != "-" {
                         Text(verbatim: report.detail)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     // 콜스택은 길어서 접어둔다 — 필요할 때만 펼쳐 본다.
                     DisclosureGroup {
                         Text(verbatim: report.stack)
                             .font(.system(.caption2, design: .monospaced))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .textSelection(.enabled)
                     } label: {
                         Text(verbatim: "콜스택")

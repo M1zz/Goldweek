@@ -78,7 +78,7 @@ private struct ArtMonth: View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: 3), count: 7)
         VStack(alignment: .leading, spacing: 6) {
             if let title {
-                Text(title).font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                Text(title).font(.caption.weight(.bold)).foregroundStyle(AppTheme.Colors.inkSoft)
             }
             // ⚠️ 요일 · 빈칸 · 날짜를 ForEach 하나로, 겹치지 않는 id 로 — 따로 두면 격자가 같은 숫자 id 칸을 빼먹는다
             LazyVGrid(columns: columns, spacing: 3) {
@@ -149,7 +149,7 @@ private struct LeaveToRestChip: View {
         HStack(spacing: 6) {
             Label { Text(verbatim: "\(leave)") } icon: { Image(systemName: "briefcase.fill") }
                 .foregroundStyle(AppTheme.Colors.bonus)
-            Image(systemName: "arrow.forward").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+            Image(systemName: "arrow.forward").font(.caption.weight(.bold)).foregroundStyle(AppTheme.Colors.inkSoft)
             Text(Strings.quickAddRestDays(rest)).foregroundStyle(AppTheme.Colors.brand)
         }
         .font(.subheadline.weight(.bold))
@@ -216,7 +216,7 @@ private struct RecommendationsArt: View {
                         Text(Strings.quickAddRestDays(item.rest))
                             .font(.caption.weight(.bold))
                             .foregroundStyle(AppTheme.Colors.brand)
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                        Image(systemName: "checkmark.circle.fill").foregroundStyle(AppTheme.Colors.leaf)
                     }
                 }
             }
@@ -263,7 +263,7 @@ private struct CalendarExportArt: View {
                     Capsule().fill(AppTheme.Colors.bonus.opacity(0.5)).frame(width: 50, height: 8)
                 }
             }
-            Image(systemName: "arrow.forward").font(.title3.weight(.bold)).foregroundStyle(.secondary)
+            Image(systemName: "arrow.forward").font(.title3.weight(.bold)).foregroundStyle(AppTheme.Colors.inkSoft)
             // 캘린더 앱 아이콘처럼: 위에 요일, 가운데 큰 날짜, 아래 일정 막대
             VStack(spacing: 0) {
                 Text(Calendar.app.shortWeekdaySymbols[5].uppercased())
@@ -292,7 +292,7 @@ private struct CalendarExportArt: View {
 /// 보너스 연차: 대체휴무 · 포상휴가, 남은 날과 만료일
 private struct BonusLeaveArt: View {
     private let items: [(symbol: String, color: Color, left: Double, total: Double, month: Int, day: Int)] = [
-        ("arrow.triangle.2.circlepath", .orange, 1, 2, 3, 31),
+        ("arrow.triangle.2.circlepath", AppTheme.Colors.ember, 1, 2, 3, 31),
         ("star.fill", .pink, 2, 3, 6, 30),
         ("cross.case.fill", .teal, 0.5, 1, 12, 31),
     ]
@@ -306,7 +306,7 @@ private struct BonusLeaveArt: View {
                         VStack(alignment: .leading, spacing: 4) {
                             ProgressView(value: item.left, total: item.total).tint(item.color)
                             Label(dateRange(month: item.month, from: item.day, to: item.day), systemImage: "clock")
-                                .font(.caption2).foregroundStyle(.secondary)
+                                .font(.caption2).foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                         Text(verbatim: "+\(item.left.formatted(.number.locale(Locale(identifier: Strings.localeIdentifier))))")
                             .font(.subheadline.weight(.bold)).foregroundStyle(item.color)
@@ -321,7 +321,7 @@ private struct BonusLeaveArt: View {
 /// 종류별 연간 한도: 종류마다 쓴 만큼 차는 고리
 private struct AllowanceArt: View {
     private let items: [(symbol: String, color: Color, used: Int, limit: Int)] = [
-        ("cross.case.fill", .teal, 2, 5), ("figure.2.and.child.holdinghands", .pink, 3, 3), ("star.fill", .orange, 1, 4),
+        ("cross.case.fill", .teal, 2, 5), ("figure.2.and.child.holdinghands", .pink, 3, 3), ("star.fill", AppTheme.Colors.ember, 1, 4),
     ]
     var body: some View {
         HStack(spacing: 12) {
@@ -366,7 +366,7 @@ private struct SchoolImportArt: View {
             .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 8))
             .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.indigo, style: StrokeStyle(lineWidth: 2, dash: [5, 4])))
             .rotationEffect(.degrees(-4))
-            Image(systemName: "arrow.forward").font(.title3.weight(.bold)).foregroundStyle(.secondary)
+            Image(systemName: "arrow.forward").font(.title3.weight(.bold)).foregroundStyle(AppTheme.Colors.inkSoft)
             ArtCard {
                 ArtMonth(title: monthName(7), startColumn: 4,
                          marked: Set(20...31), markColor: .indigo)
@@ -388,14 +388,14 @@ private struct AutoDetectArt: View {
                     Spacer()
                 }
             }
-            Image(systemName: "arrow.down").font(.title3.weight(.bold)).foregroundStyle(.secondary)
+            Image(systemName: "arrow.down").font(.title3.weight(.bold)).foregroundStyle(AppTheme.Colors.inkSoft)
             ArtCard {
                 HStack(spacing: 10) {
                     Capsule().fill(AppTheme.Colors.bonus).frame(width: 4, height: 28)
                     Image(systemName: "briefcase.fill").foregroundStyle(AppTheme.Colors.bonus)
                     Text(dateRange(month: 8, from: 10, to: 14)).font(.subheadline.weight(.semibold))
                     Spacer()
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(AppTheme.Colors.leaf)
                 }
             }
         }
@@ -407,7 +407,7 @@ private struct AutoDetectArt: View {
 private struct TogetherArt: View {
     /// 사람마다 쉬는 날(일주일 중)
     private let people: [(color: Color, off: Set<Int>)] = [
-        (.blue, [0, 3, 4, 5, 6]), (.pink, [0, 1, 4, 5, 6]), (.green, [2, 4, 5, 6]),
+        (.blue, [0, 3, 4, 5, 6]), (.pink, [0, 1, 4, 5, 6]), (AppTheme.Colors.leaf, [2, 4, 5, 6]),
     ]
     var body: some View {
         ArtCard {
@@ -447,7 +447,7 @@ private struct AnniversaryArt: View {
             HStack(spacing: 8) {
                 Image(systemName: "birthday.cake.fill").foregroundStyle(.pink)
                 Text(dateRange(month: 4, from: 16, to: 16)).font(.subheadline.weight(.bold))
-                Image(systemName: "bell.badge.fill").foregroundStyle(.orange)
+                Image(systemName: "bell.badge.fill").foregroundStyle(AppTheme.Colors.ember)
             }
             .padding(.horizontal, 12).padding(.vertical, 6)
             .background(Color(.systemBackground), in: Capsule())

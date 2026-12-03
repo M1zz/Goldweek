@@ -114,13 +114,13 @@ struct PhotoImportSheet: View {
 
             Label(Strings.photoPrivacy, systemImage: "lock.fill")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .padding(.horizontal, 32)
 
             if let errorMessage = scanErrorMessage {
                 Text(errorMessage)
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
             }
@@ -132,6 +132,7 @@ struct PhotoImportSheet: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                .onBrandLabel()
 
                 if CameraSupport.isAvailable {
                     Button {
@@ -154,7 +155,7 @@ struct PhotoImportSheet: View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(number)")
                 .font(.body.weight(.bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(AppTheme.Colors.onBrand)
                 .frame(minWidth: 28, minHeight: 28)
                 .background(Circle().fill(AppTheme.Colors.brand))
                 .voDecorative()
@@ -177,7 +178,7 @@ struct PhotoImportSheet: View {
             ProgressView()
             Text(Strings.scanningPhoto)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -186,13 +187,13 @@ struct PhotoImportSheet: View {
         VStack(spacing: 12) {
             Image(systemName: duplicateCount > 0 ? "checkmark.circle" : "text.magnifyingglass")
                 .font(.largeTitle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .voDecorative()
             Text(duplicateCount > 0
                  ? Strings.photoImportAllDuplicates(duplicateCount)
                  : Strings.noLeaveFoundInPhoto)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
             Button(Strings.chooseAnotherPhoto) {
@@ -236,11 +237,11 @@ struct PhotoImportSheet: View {
                                             .clipShape(Capsule())
                                         Text(deductionText(candidate))
                                             .font(.body)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(AppTheme.Colors.inkSoft)
                                     }
                                     Text(dateRangeText(candidate))
                                         .font(.body)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(AppTheme.Colors.inkSoft)
                                 }
                                 Spacer()
                             }

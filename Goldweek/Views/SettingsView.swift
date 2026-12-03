@@ -209,7 +209,7 @@ struct SettingsView: View {
                                 if case .yearly(let expires) = ProManager.shared.activePlan, let expires {
                                     Text(Strings.yearlyPlanUntil(expires.appFormatted()))
                                         .font(.body)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(AppTheme.Colors.inkSoft)
                                 }
                             }
                             Spacer()
@@ -217,8 +217,8 @@ struct SettingsView: View {
                                 .font(.body.weight(.semibold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
-                                .background(Color.green.opacity(0.15))
-                                .foregroundStyle(.green)
+                                .background(AppTheme.Colors.leaf.opacity(0.15))
+                                .foregroundStyle(AppTheme.Colors.leaf)
                                 .clipShape(Capsule())
                         }
                         .accessibilityElement(children: .combine)
@@ -232,7 +232,7 @@ struct SettingsView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: "star.circle.fill")
                                     .font(.title2)
-                                    .foregroundStyle(LinearGradient(colors: [.yellow, .orange],
+                                    .foregroundStyle(LinearGradient(colors: [AppTheme.Colors.crown, AppTheme.Colors.ember],
                                                                     startPoint: .topLeading, endPoint: .bottomTrailing))
                                     .frame(width: 28)
                                     .voDecorative()
@@ -241,7 +241,7 @@ struct SettingsView: View {
                                         .fontWeight(.semibold)
                                     Text(Strings.freeFeatRecommendations(ProManager.freeRecommendationAddLimit))
                                         .font(.body)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(AppTheme.Colors.inkSoft)
                                 }
                             }
                             .accessibilityElement(children: .combine)
@@ -272,16 +272,16 @@ struct SettingsView: View {
                     settingsLink(Strings.countryAndLanguage, icon: "globe", color: .blue,
                                  value: "\(selectedCountry.flag) \(selectedCountry.displayName)") { regionPage }
                     settingsLink(isLeisure ? Strings.leisureVacationSettings : Strings.annualLeaveSettings,
-                                 icon: "calendar", color: .green) { leavePage }
+                                 icon: "calendar", color: AppTheme.Colors.leaf) { leavePage }
                     if AppSurface.shared.shows(.everything) {
-                        settingsLink(Strings.vacationStyle, icon: "slider.horizontal.3", color: .orange) { stylePage }
+                        settingsLink(Strings.vacationStyle, icon: "slider.horizontal.3", color: AppTheme.Colors.ember) { stylePage }
                     }
                     settingsLink(Strings.dataManagement, icon: "externaldrive", color: .gray) { dataPage }
                 }
 
                 if AppSurface.shared.shows(.everything) {
                     Section {
-                        settingsLink(Strings.holidayMgmtTitle, icon: "calendar.badge.plus", color: .orange) {
+                        settingsLink(Strings.holidayMgmtTitle, icon: "calendar.badge.plus", color: AppTheme.Colors.ember) {
                             HolidayManagementView(country: profile.country)
                         }
                         // 가족 기념일 — 쉬는 날은 아니지만 가족에게는 공휴일 같은 날
@@ -497,7 +497,7 @@ struct SettingsView: View {
                 Spacer()
                 if let value {
                     Text(value)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .lineLimit(1)
                 }
             }
@@ -523,7 +523,7 @@ struct SettingsView: View {
                         Text(Strings.country)
                         Spacer()
                         Text("\(selectedCountry.flag) \(selectedCountry.displayName)")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
                 .onChange(of: selectedCountry) { _, newValue in
@@ -618,7 +618,7 @@ struct SettingsView: View {
                     WorkPatternChooser { recommendationEngine.invalidateCache() }
                     Text(Strings.workPatternFooter)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 .padding(.vertical, 4)
 
@@ -631,7 +631,7 @@ struct SettingsView: View {
                         .onChange(of: partTimeDaysOffRaw) { _, _ in recommendationEngine.invalidateCache() }
                     Text(Strings.partTimeDaysFooter)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 case .shift:
                     // 교대 근무 — 한 주씩 날짜마다 근무·휴무
                     NavigationLink {
@@ -690,7 +690,7 @@ struct SettingsView: View {
                             Text(Strings.culturalFestivalName(festival))
                             Text(Strings.culturalFestivalExamples(festival))
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -732,7 +732,7 @@ struct SettingsView: View {
                 if profile.userType == .leisure {
                     Text(Strings.userTypeLeisureDesc)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
             }
@@ -775,7 +775,7 @@ struct SettingsView: View {
                     LabeledContent(Strings.accrualYearTotal, value: Strings.dayCount(profile.totalAnnualLeave))
                     Text(Strings.accrualFooter)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                 HStack {
                     Text(isLeisure ? Strings.leisureAnnualGoal : Strings.totalLeave)
@@ -804,7 +804,7 @@ struct SettingsView: View {
                     Text(isLeisure ? Strings.leisurePlannedLeave : Strings.usedLeave)
                     Spacer()
                     Text("\(Strings.dayCount(committedLeave))")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
 
                 // 연도 중간에 앱을 시작했으면 그동안 쓴(또는 지금 남은) 연차를 일·시간으로 한 번에 — 홈 배너를 닫아도 여기서 다시
@@ -845,7 +845,7 @@ struct SettingsView: View {
                 .onChange(of: holidayBlackoutDays) { _, _ in recommendationEngine.invalidateCache() }
                 Text(Strings.blackoutFooter)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
 
                 // 남은 연차 이월 — 회사가 허락하는 만큼 (네덜란드 피드백). 기한이 있으면 그 전에 쓴 만큼만 남는다.
                 if !isLeisure {
@@ -881,7 +881,7 @@ struct SettingsView: View {
                     }
                     Text(Strings.carryOverFooter)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
 
                 // 시간 단위 휴가 — 이탈리아 permessi·대만 특휴처럼 시간으로 쓰는 사람만 근무 시간 설정을 본다
@@ -890,7 +890,7 @@ struct SettingsView: View {
                         Text(Strings.hourlyLeaveToggle)
                         Text(Strings.hourlyLeaveDesc)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
                 .onChange(of: usesHourlyLeave) { _, v in LeaveLength.usesHourlyLeave = v }
@@ -903,7 +903,7 @@ struct SettingsView: View {
                             Spacer()
                             Text(Strings.durationText(minutes: workdayMinutes))
                                 .monospacedDigit()
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                     .onChange(of: workdayMinutes) { _, _ in recommendationEngine.invalidateCache() }
@@ -932,7 +932,7 @@ struct SettingsView: View {
                         Spacer()
                         if blackoutPeriodCount > 0 {
                             Text("\(blackoutPeriodCount)")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -940,7 +940,7 @@ struct SettingsView: View {
                 // 연차를 달력 일수로 세는지 근무일로 세는지 — 묻는 사람이 많다
                 Text(Strings.leaveCountingFooter)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
 
@@ -964,14 +964,14 @@ struct SettingsView: View {
                 } label: {
                     HStack {
                         Image(systemName: ProManager.shared.hasProTier ? "plus.circle.fill" : "crown.fill")
-                            .foregroundStyle(ProManager.shared.hasProTier ? AppTheme.Colors.bonus : .yellow)
+                            .foregroundStyle(ProManager.shared.hasProTier ? AppTheme.Colors.bonus : AppTheme.Colors.crown)
                             .voDecorative()
                         Text(Strings.addBonusLeave)
                             .foregroundStyle(ProManager.shared.hasProTier ? .primary : .secondary)
                         Spacer()
                         if ProManager.shared.hasProTier {
                             Image(systemName: "chevron.forward")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                                 .font(.body)
                                 .voDecorative()
                         } else {
@@ -980,8 +980,8 @@ struct SettingsView: View {
                                 .fontWeight(.semibold)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(Color.yellow)
-                                .foregroundColor(.black)
+                                .background(AppTheme.Colors.crown)
+                                .foregroundColor(AppTheme.Colors.onCrown)
                                 .cornerRadius(4)
                         }
                     }
@@ -1013,7 +1013,7 @@ struct SettingsView: View {
                             if !bonus.reason.isEmpty {
                                 Text(bonus.reason)
                                     .font(.body)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                             }
                         }
 
@@ -1026,7 +1026,7 @@ struct SettingsView: View {
                         }
 
                         Image(systemName: "pencil.circle")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .font(.body)
                             .voDecorative()
                     }
@@ -1068,18 +1068,18 @@ struct SettingsView: View {
             // 현황에 보일 것 — 현황에서 '볼게요'로 고른 것을 여기서 켜고 끈다(`HomeLayout`)
             Section(Strings.tabHome) {
             Toggle(Strings.upcomingLeaves, isOn: homeChoice($upcomingChoice))
-                .tint(.orange)
+                .tint(AppTheme.Colors.brand)
             Toggle(Strings.showHolidaysInUpcomingTitle, isOn: homeChoice($holidaysChoice))
-                .tint(.orange)
+                .tint(AppTheme.Colors.brand)
             Toggle(isOn: $paceAlways) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Strings.homePaceAlways)
                     Text(Strings.homePaceAlwaysDescription)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
             }
-            .tint(.orange)
+            .tint(AppTheme.Colors.brand)
             }
         }
     }
@@ -1101,11 +1101,11 @@ struct SettingsView: View {
                                 .foregroundStyle(.primary)
                             Text(Strings.importFromPhotoDescription)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                         Spacer()
                         Image(systemName: "chevron.forward")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .font(.body)
                     }
                     .accessibilityElement(children: .combine)
@@ -1115,7 +1115,7 @@ struct SettingsView: View {
                 Toggle(isOn: Binding(get: { calendarAutoSync }, set: setCalendarAutoSync)) {
                     HStack {
                         Image(systemName: "calendar.badge.checkmark")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.Colors.leaf)
                             .voDecorative()
                         VStack(alignment: .leading, spacing: 2) {
                             Text(Strings.calendarExportToggle)
@@ -1132,12 +1132,12 @@ struct SettingsView: View {
                 } label: {
                     HStack {
                         Image(systemName: "calendar.badge.plus")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.Colors.leaf)
                         Text(Strings.importFromCalendar)
                             .foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "chevron.forward")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .font(.body)
                     }
                     .accessibilityElement(children: .combine)
@@ -1150,10 +1150,10 @@ struct SettingsView: View {
                             Text(Strings.autoDetectSettingTitle)
                             Text(Strings.autoDetectSettingDescription)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
-                    .tint(.green)
+                    .tint(AppTheme.Colors.leaf)
                 } else {
                     Button {
                         paywallProductID = ProManager.yearlyProductID
@@ -1165,7 +1165,7 @@ struct SettingsView: View {
                                     .foregroundStyle(.primary)
                                 Text(Strings.autoDetectSettingDescription)
                                     .font(.body)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                             }
                             Spacer()
                             Text("Pro")
@@ -1173,8 +1173,8 @@ struct SettingsView: View {
                                 .fontWeight(.semibold)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(Color.yellow)
-                                .foregroundColor(.black)
+                                .background(AppTheme.Colors.crown)
+                                .foregroundColor(AppTheme.Colors.onCrown)
                                 .cornerRadius(4)
                         }
                         .accessibilityElement(children: .combine)
@@ -1322,7 +1322,7 @@ struct SettingsView: View {
                         .foregroundStyle(.primary)
                     Spacer()
                     Image(systemName: "chevron.forward")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .font(.body)
                 }
             }
@@ -1355,7 +1355,7 @@ struct SettingsView: View {
                 Label(Strings.version, systemImage: "info.circle")
                 Spacer()
                 Text(appVersionText)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             .contentShape(Rectangle())
             .onTapGesture(count: 7) {
@@ -1585,7 +1585,7 @@ struct TipRow: View {
                         Text(Strings.tipEntry)
                         Text(Strings.tipEntrySubtitle)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                         LeeoSupporterBadge(tipJar: tipJar)
                             .padding(.top, 4)
                     }
@@ -1677,18 +1677,18 @@ struct CalendarImportSheet: View {
                         ProgressView()
                         Text(Strings.scanningCalendar)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if let errorMessage = scanErrorMessage {
                     VStack(spacing: 12) {
                         Image(systemName: "calendar.badge.exclamationmark")
                             .font(.largeTitle)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(AppTheme.Colors.ember)
                             .voDecorative()
                         Text(errorMessage)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 32)
                         HStack(spacing: 12) {
@@ -1704,6 +1704,7 @@ struct CalendarImportSheet: View {
                                 }
                             }
                             .buttonStyle(.borderedProminent)
+                            .onBrandLabel()
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1711,11 +1712,11 @@ struct CalendarImportSheet: View {
                     VStack(spacing: 12) {
                         Image(systemName: "checkmark.circle")
                             .font(.largeTitle)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .voDecorative()
                         Text(Strings.noLeaveCandidatesFound)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1750,7 +1751,7 @@ struct CalendarImportSheet: View {
                                                     .clipShape(Capsule())
                                                 Text("\(dateRangeText(candidate)) · \(Strings.dayCount(candidate.effectiveDays))")
                                                     .font(.body)
-                                                    .foregroundStyle(.secondary)
+                                                    .foregroundStyle(AppTheme.Colors.inkSoft)
                                             }
                                         }
                                         Spacer()

@@ -128,7 +128,7 @@ struct LeaveKindsView: View {
                 if kind.deductsFromAnnual {
                     Text(Strings.leaveTypeName(.annual))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 Image(systemName: "chevron.forward")
                     .font(.body)
@@ -287,7 +287,7 @@ struct LeaveKindEditor: View {
                     Text(Strings.allowanceSection)
                     if !ProManager.shared.has(.leaveKindAllowance) {
                         Image(systemName: "crown.fill")
-                            .foregroundStyle(.yellow)
+                            .foregroundStyle(AppTheme.Colors.crown)
                             .voDecorative()
                     }
                 }
@@ -318,7 +318,7 @@ struct LeaveKindEditor: View {
                         HStack {
                             Text(Strings.leaveMinutesLabel)
                             Spacer()
-                            Text("\(allowanceMinutes % 60)").monospacedDigit().foregroundStyle(.secondary)
+                            Text("\(allowanceMinutes % 60)").monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 } else {
@@ -326,7 +326,7 @@ struct LeaveKindEditor: View {
                         HStack {
                             Text(Strings.allowanceUnitDays)
                             Spacer()
-                            Text(Strings.dayCount(allowanceDays)).monospacedDigit().foregroundStyle(.secondary)
+                            Text(Strings.dayCount(allowanceDays)).monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -360,14 +360,14 @@ struct LeaveKindEditor: View {
                             .multilineTextAlignment(.trailing)
                             .monospacedDigit()
                             .frame(maxWidth: 100)
-                        Text(Strings.leaveHoursLabel).foregroundStyle(.secondary)
+                        Text(Strings.leaveHoursLabel).foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 } else {
                     Stepper(value: $startBalanceDays, in: 0...999, step: 0.5) {
                         HStack {
                             Text(Strings.allowanceStartBalance(Strings.yearLabel(carryStartYear)))
                             Spacer()
-                            Text(Strings.dayCount(startBalanceDays)).monospacedDigit().foregroundStyle(.secondary)
+                            Text(Strings.dayCount(startBalanceDays)).monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -475,7 +475,7 @@ struct LeaveKindStatsView: View {
             if rows.isEmpty {
                 Text(Strings.noLeaveRecords)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             } else {
                 Section {
                     ForEach(rows, id: \.ref) { row in
@@ -548,17 +548,17 @@ private struct LeaveKindStatsRow: View {
                 Text("\(usage.totalCount)×")
                     .font(.body)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
 
             HStack(spacing: 0) {
-                figure(Strings.statUsed, amount(days: usage.usedDays, minutes: usage.usedMinutes), .green)
+                figure(Strings.statUsed, amount(days: usage.usedDays, minutes: usage.usedMinutes), AppTheme.Colors.leaf)
                 figure(Strings.statPlanned, amount(days: usage.plannedDays, minutes: usage.plannedMinutes), .blue)
                 if let counter {
                     figure(Strings.remaining, counter.text(counter.remaining), counter.isOver ? .red : .primary)
                 } else if canSetAllowance {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(Strings.remaining).font(.body).foregroundStyle(.secondary)
+                        Text(Strings.remaining).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
                         // borderless: 목록 줄 전체가 눌리지 않고 이 글자만 눌린다
                         Button(Strings.allowanceToggle, action: onSetAllowance)
                             .buttonStyle(.borderless)
@@ -576,7 +576,7 @@ private struct LeaveKindStatsRow: View {
                 if counter.carriedIn > 0.0001 {
                     Text(Strings.allowanceCarriedIn(counter.text(counter.carriedIn)))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
                 if counter.isOver {
                     Text(Strings.allowanceOver(counter.text(-counter.remaining)))
@@ -590,7 +590,7 @@ private struct LeaveKindStatsRow: View {
                 Text(daysFirst ? Strings.durationText(minutes: usage.usedMinutes + usage.plannedMinutes)
                                : Strings.dayCount(usage.usedDays + usage.plannedDays))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
         }
         .padding(.vertical, 4)
@@ -604,7 +604,7 @@ private struct LeaveKindStatsRow: View {
 
     private func figure(_ title: String, _ value: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.body).foregroundStyle(.secondary)
+            Text(title).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
             Text(value).font(.body.weight(.semibold)).monospacedDigit().foregroundStyle(color)
                 .lineLimit(1).minimumScaleFactor(0.7)
         }

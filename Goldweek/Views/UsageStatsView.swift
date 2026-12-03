@@ -38,7 +38,7 @@ struct UsageStatsView: View {
                     HStack(spacing: 10) {
                         ProgressView()
                         Text(verbatim: "불러오는 중…")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 }
             } else {
@@ -115,7 +115,7 @@ struct UsageStatsView: View {
                         }
                         Text(verbatim: signal.hint)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     .padding(.vertical, 1)
                     .accessibilityElement(children: .combine)
@@ -165,7 +165,7 @@ struct UsageStatsView: View {
                     .fontWeight(.medium)
                 Spacer()
                 Text(verbatim: "설치 \(stage.installs)곳")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
@@ -177,7 +177,7 @@ struct UsageStatsView: View {
             .frame(height: 6)
             Text(verbatim: "전체 대비 \(percent(stage.rateFromTop)) · 직전 단계 대비 \(percent(stage.rateFromPrevious))")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
@@ -198,7 +198,7 @@ struct UsageStatsView: View {
                             Spacer()
                             Text(verbatim: "설치 \(row.size)곳")
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                         HStack(spacing: 14) {
                             retentionCell("D1", row.rate(row.day1))
@@ -221,7 +221,7 @@ struct UsageStatsView: View {
         VStack(spacing: 2) {
             Text(verbatim: label)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
             Text(verbatim: percent(rate))
                 .font(.body.monospacedDigit().weight(.medium))
         }
@@ -233,7 +233,7 @@ struct UsageStatsView: View {
         Section {
             if events.isEmpty {
                 Text(verbatim: "아직 기록된 사용 내용이 없어요.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             } else {
                 ForEach(events) { event in
                     VStack(alignment: .leading, spacing: 3) {
@@ -241,7 +241,7 @@ struct UsageStatsView: View {
                             .fontWeight(.medium)
                         Text(verbatim: "\(event.count)건 · 설치 \(event.installs)곳")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -336,7 +336,7 @@ struct UsageStatsView: View {
             Spacer()
             Text(verbatim: value)
                 .font(.body.monospacedDigit().weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .accessibilityElement(children: .combine)
     }
@@ -512,7 +512,7 @@ struct UsageTrendChart: View {
 
             if points.isEmpty {
                 Text(verbatim: "아직 그릴 데이터가 없어요.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
                     .frame(maxWidth: .infinity, minHeight: 180)
             } else {
                 chart
@@ -575,7 +575,7 @@ struct UsageTrendChart: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(verbatim: Self.fullLabel(point.date, unit: unit))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
             Text(verbatim: "\(metric.localizedName) \(metric.value(point))")
                 .font(.body.weight(.semibold))
         }
@@ -583,7 +583,7 @@ struct UsageTrendChart: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(AppTheme.Colors.card)
                 .shadow(color: .black.opacity(0.12), radius: 4, y: 1)
         )
         .accessibilityElement(children: .combine)
@@ -603,7 +603,7 @@ struct UsageTrendChart: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: visibleRangeText)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
             Text(verbatim: "이 구간 합계 \(metric.localizedName) \(visiblePoints.reduce(0) { $0 + metric.value($1) })")
                 .font(.body.weight(.semibold))
         }

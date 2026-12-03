@@ -162,7 +162,7 @@ struct FamilyAnniversariesView: View {
                             .foregroundStyle(.pink)
                             .voDecorative()
                         Text(Strings.anniversaryEmpty)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 } else {
                     ForEach(sorted, id: \.item.id) { entry in
@@ -277,7 +277,7 @@ private struct AnniversaryRow: View {
                     .foregroundStyle(.primary)
                 Text(detail)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             Spacer()
             if let d = daysUntil {
@@ -358,7 +358,7 @@ struct AnniversaryEditSheet: View {
                         .tint(.pink)
                     if values.isLunar {
                         Text(LunarDate.label(from: values.date))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
                 } footer: {
                     Text(values.isLunar ? Strings.anniversaryLunarFooter : Strings.anniversaryDateFooter)
@@ -485,7 +485,7 @@ struct UpcomingAnniversariesCard: View {
                     .font(.body.bold())
                 Text(dateText)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
@@ -495,11 +495,11 @@ struct UpcomingAnniversariesCard: View {
                 if hasLeave(on: day) {
                     Label(Strings.anniversaryLeaveReady, systemImage: "checkmark.circle.fill")
                         .font(.body)
-                        .foregroundStyle(.green)
+                        .foregroundStyle(AppTheme.Colors.leaf)
                 } else if DayOffCalendar.shared.isDayOff(day) {
                     Text(Strings.anniversaryAlreadyOff)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                     Button(Strings.anniversaryTakeLeave) { leaveDate = day }
                         .font(.body.weight(.semibold))

@@ -84,7 +84,7 @@ struct DurationButton: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground))
-            .foregroundStyle(isSelected ? .white : .primary)
+            .foregroundStyle(isSelected ? AppTheme.Colors.onBrand : .primary)
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
@@ -110,7 +110,7 @@ struct SeasonButton: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
             .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground))
-            .foregroundStyle(isSelected ? .white : .primary)
+            .foregroundStyle(isSelected ? AppTheme.Colors.onBrand : .primary)
             .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)

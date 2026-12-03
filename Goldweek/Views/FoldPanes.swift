@@ -70,7 +70,7 @@ private struct FoldPreviewSelectable: ViewModifier {
                 .overlay {
                     if isOn {
                         RoundedRectangle(cornerRadius: 16)
-                            .strokeBorder(Color.yellow, lineWidth: 2.5)
+                            .strokeBorder(AppTheme.Colors.crown, lineWidth: 2.5)
                             .allowsHitTesting(false)
                     }
                 }

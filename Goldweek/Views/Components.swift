@@ -74,7 +74,7 @@ struct CountrySelectionView: View {
                                 // 지금 고른 나라가 이 대륙이면 옆에 보여 준다
                                 if selection.continent == continent {
                                     Text("\(selection.flag) \(selection.displayName)")
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(AppTheme.Colors.inkSoft)
                                 }
                             }
                         }

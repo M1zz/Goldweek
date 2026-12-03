@@ -174,7 +174,7 @@ struct LeaveHistoryView: View {
                                     .padding(.horizontal, 16)
                                     .padding(.vertical, 8)
                                     .background(selectedYear == year ? Color.accentColor : Color(.systemGray6))
-                                    .foregroundStyle(selectedYear == year ? .white : .primary)
+                                    .foregroundStyle(selectedYear == year ? AppTheme.Colors.onBrand : .primary)
                                     .clipShape(Capsule())
                             }
                             .voButton(Strings.yearLabel(year))
@@ -313,7 +313,7 @@ struct LeaveHistoryView: View {
                 title: Strings.statUsed,
                 value: Strings.dayCount(yearStats.used(includingBonus: includeBonusInStatus)),
                 count: yearStats.annualUsedCount,
-                color: .green
+                color: AppTheme.Colors.leaf
             )
 
             StatCard(
@@ -393,7 +393,7 @@ struct LeaveHistoryView: View {
 
             Image(systemName: "calendar.badge.exclamationmark")
                 .font(.system(.largeTitle))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
                 .voDecorative()
 
             Text(Strings.noLeaveForYear(selectedYear))
@@ -444,7 +444,7 @@ struct LeaveHistoryView: View {
     private func statusColor(_ status: LeaveStatus) -> Color {
         switch status {
         case .planned: return .blue
-        case .used: return .green
+        case .used: return AppTheme.Colors.leaf
         case .cancelled: return .gray
         }
     }
@@ -454,10 +454,10 @@ struct LeaveHistoryView: View {
         case .annual: return .blue
         case .half: return .cyan
         case .quarter: return .teal
-        case .compensatory: return .orange
+        case .compensatory: return AppTheme.Colors.ember
         case .official: return .purple
         case .sick: return .red
-        case .special: return .yellow
+        case .special: return AppTheme.Colors.crown
         case .businessTrip: return .brown
         }
     }
@@ -501,7 +501,7 @@ struct StatCard: View {
         VStack(spacing: 4) {
             Text(title)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
 
             Text(value)
                 .font(.title3.bold())
@@ -509,7 +509,7 @@ struct StatCard: View {
 
             Text(Strings.casesCount(count))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
@@ -574,18 +574,18 @@ struct HistoryRecordRow: View {
                 HStack {
                     Text(dateString)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
 
                     Text("\(Strings.dayCount(record.effectiveLeaveDays))")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 }
 
                 if !record.note.isEmpty {
                     // 메모는 길게 쓸 수 있다 — 목록에서는 세 줄까지, 전체는 편집 화면에서
                     Text(record.note)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                         .lineLimit(3)
                         .truncationMode(.tail)
                 }
@@ -595,7 +595,7 @@ struct HistoryRecordRow: View {
             if record.isRecommended {
                 Image(systemName: "sparkles")
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.ember)
                     .voDecorative()
             }
         }
@@ -628,7 +628,7 @@ struct HistoryRecordRow: View {
     private var statusColor: Color {
         switch record.status {
         case .planned: return .blue
-        case .used: return .green
+        case .used: return AppTheme.Colors.leaf
         case .cancelled: return .gray
         }
     }
@@ -651,7 +651,7 @@ struct StatusBadge: View {
     private var color: Color {
         switch status {
         case .planned: return .blue
-        case .used: return .green
+        case .used: return AppTheme.Colors.leaf
         case .cancelled: return .gray
         }
     }
@@ -799,7 +799,7 @@ struct EditLeaveSheet: View {
                             HStack {
                                 Text(Strings.leaveHoursLabel)
                                 Spacer()
-                                Text("\(durationMinutes / 60)").monospacedDigit().foregroundStyle(.secondary)
+                                Text("\(durationMinutes / 60)").monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                             }
                         }
                         Stepper(value: Binding(get: { durationMinutes % 60 },
@@ -808,7 +808,7 @@ struct EditLeaveSheet: View {
                             HStack {
                                 Text(Strings.leaveMinutesLabel)
                                 Spacer()
-                                Text("\(durationMinutes % 60)").monospacedDigit().foregroundStyle(.secondary)
+                                Text("\(durationMinutes % 60)").monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
                             }
                         }
                     }
@@ -824,12 +824,12 @@ struct EditLeaveSheet: View {
                     if leaveDaysDifference != 0 {
                         HStack {
                             Image(systemName: leaveDaysDifference > 0 ? "arrow.up.circle.fill" : "arrow.down.circle.fill")
-                                .foregroundStyle(leaveDaysDifference > 0 ? .red : .green)
+                                .foregroundStyle(leaveDaysDifference > 0 ? .red : AppTheme.Colors.leaf)
                             Text(leaveDaysDifference > 0
                                  ? Strings.additionalLeaveUsed(String(format: "%.1f", leaveDaysDifference))
                                  : Strings.leaveRestored(String(format: "%.1f", abs(leaveDaysDifference))))
                                 .font(.body)
-                                .foregroundStyle(leaveDaysDifference > 0 ? .red : .green)
+                                .foregroundStyle(leaveDaysDifference > 0 ? .red : AppTheme.Colors.leaf)
                         }
                     }
                 }

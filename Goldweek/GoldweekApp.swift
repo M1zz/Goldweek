@@ -281,6 +281,8 @@ struct GoldweekApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                // 글자는 먹남색 잉크 — 따로 색을 정하지 않은 글자와 그 옅은 단계가 모두 이 색을 따른다
+                .foregroundStyle(AppTheme.Colors.ink)
                 .modifier(OpenLeaveSheet())
                 // App Store 이벤트 링크(<번들 ID>://paywall)로 열리면 요금제를 띄운다 (LeeoKit).
                 .leeoPaywallLink { PaywallView() }

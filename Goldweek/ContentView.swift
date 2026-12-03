@@ -520,7 +520,8 @@ struct MainTabView: View {
                 }
                 .tag(3)
         }
-        .tint(Color(red: 0.0, green: 0.4, blue: 0.9))
+        // 앱 색(먹남색, 어두운 모드에서는 금빛)은 AccentColor 에셋 하나
+        .tint(AppTheme.Colors.brand)
         // 펴면 시스템 탭바 대신 고르는 쪽 판 바닥에 막대가 선다. 현황은 늘 오른쪽 판에 있다.
         .foldTabBar(items: FoldTabs.items(showsFamily: hasSharedSchedules),
                     selected: selectedTab == 0 ? 1 : selectedTab) { selectedTab = $0 }
@@ -571,7 +572,7 @@ struct WideMainView: View {
                 onOpenFamily: hasSharedSchedules ? { showingFamily = true } : nil
             )
             .frame(width: dashboardWidth)
-            .background(Color(.systemGroupedBackground))
+            .background(AppTheme.Colors.paper)
         }
         .sheet(isPresented: $showingSettings) {
             SettingsView(profile: profile, showsCloseButton: true)

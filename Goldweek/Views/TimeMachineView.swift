@@ -39,7 +39,7 @@ struct TimeMachineView: View {
             Section {
                 if snapshots.isEmpty {
                     Text(Strings.noSnapshots)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Colors.inkSoft)
                 } else {
                     ForEach(snapshots) { info in
                         Button {
@@ -85,7 +85,7 @@ struct TimeMachineView: View {
                     .foregroundStyle(.primary)
                 Text(Strings.snapshotSummary(leaves: info.leaveCount, bonuses: info.bonusCount))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
             Spacer()
             Text(info.reason.displayName)

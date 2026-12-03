@@ -12,9 +12,51 @@ import GoldweekCore
 struct AppTheme {
     // MARK: - Semantic Colors (다크모드 자동 대응)
     struct Colors {
-        // 브랜드 컬러
-        // 브랜드 컬러 — 아이콘의 금빛. 값은 AccentColor 한 곳에 있다.
-        static var brand: Color { Color.accentColor }
+        // 금박과 먹남색 — 일하는 날 · 기록은 먹남색 잉크, 금박은 쉬는 날과 남은 연차에만.
+        // 금색이 보이면 언제나 "쉼"이다. 경고 · Pro 배지 · 단추 · 링크에는 금색을 쓰지 않는다.
+        // 값은 모두 에셋(밝은 · 어두운 · 고대비 4 모양)에 있다 — 에셋 값만 바꾸면 그 자리 색이 바뀐다.
+
+        /// 바탕(한지)과 그 위의 카드
+        static let paper = Color("Paper")
+        static let card = Color("Card")
+        /// 글자(먹남색)와 곁들이는 옅은 글자
+        static let ink = Color("Ink")
+        static let inkSoft = Color("InkSoft")
+
+        /// 앱 색 — 링크 · 토글 · 탭 선택 · 꽉 찬 단추. 값은 AccentColor 한 곳에 있다.
+        static var brand: Color { Color("AccentColor") }
+        /// 앱 색 바탕 위 글자
+        static let onBrand = Color("OnPrimaryButton")
+        /// 주요 단추(휴가 등록) 바탕과 그 위 글자
+        static let primaryButton = Color("PrimaryButton")
+        static let onPrimaryButton = Color("OnPrimaryButton")
+
+        /// 금박(칠) — 쉬는 날 · 남은 연차를 칠한다. 그 위 글자는 `onGoldLeaf`.
+        static let goldLeaf = Color("GoldLeaf")
+        static let goldLeafShine = Color("GoldLeafShine")
+        static let onGoldLeaf = Color("OnGoldLeaf")
+        /// 은은하게 빛이 지나가는 금박
+        static var goldFoil: LinearGradient {
+            LinearGradient(colors: [goldLeaf, goldLeafShine, goldLeaf],
+                           startPoint: UnitPoint(x: 0, y: 0.2), endPoint: UnitPoint(x: 1, y: 0.8))
+        }
+        /// 금박 글자 — 보너스 연차처럼 "쉼"을 말하는 글자
+        static let goldText = Color("GoldText")
+        /// 남은 연차 큰 숫자
+        static let heroNumber = Color("HeroNumber")
+        /// 막대 세 칸 — 쓴 · 잡아 둔 · 남은
+        static let barUsed = Color("BarUsed")
+        static let barPlanned = Color("BarPlanned")
+        static let barRemaining = Color("BarRemaining")
+
+        /// 경고 · 번아웃
+        static let ember = Color("Ember")
+        /// 성공 표시
+        static let leaf = Color("Leaf")
+        static let onLeaf = Color("OnLeaf")
+        /// Pro 배지 · 추천 별
+        static let crown = Color("Crown")
+        static let onCrown = Color("OnCrown")
 
         // 연차 유형별 컬러
         static var annual: Color {
@@ -55,13 +97,11 @@ struct AppTheme {
 
         // 상태 컬러
         static var success: Color {
-            Color(light: Color(red: 0.15, green: 0.68, blue: 0.38),
-                  dark: Color(red: 0.3, green: 0.8, blue: 0.5))
+            leaf
         }
 
         static var warning: Color {
-            Color(light: Color(red: 0.95, green: 0.5, blue: 0.0),
-                  dark: Color(red: 1.0, green: 0.6, blue: 0.2))
+            ember
         }
 
         static var error: Color {
@@ -75,9 +115,9 @@ struct AppTheme {
                   dark: Color(red: 1.0, green: 0.4, blue: 0.4))
         }
 
+        /// 휴가 날 — 쉼은 금박
         static var leave: Color {
-            Color(light: Color(red: 0.15, green: 0.68, blue: 0.38),
-                  dark: Color(red: 0.3, green: 0.8, blue: 0.5))
+            goldLeaf
         }
 
         static var weekend: Color {
@@ -85,12 +125,31 @@ struct AppTheme {
                   dark: Color(red: 0.4, green: 0.65, blue: 1.0))
         }
 
-        // 보너스 연차 전용 시맨틱 컬러 (모든 탭 통일)
+        // 보너스 연차 — 더 쉴 수 있는 날이라 금박 글자
         static var bonus: Color {
-            Color(light: Color(red: 1.0, green: 0.45, blue: 0.0),
-                  dark: Color(red: 1.0, green: 0.62, blue: 0.22))
+            goldText
         }
     }
+}
+
+// MARK: - 앱 색으로 꽉 찬 단추의 글자
+
+/// 앱 색으로 꽉 찬 단추(`.borderedProminent`) 위 글자 — 어두운 모드에서는 단추가 밝은 금빛이라 흰 글자 대신 짙은 글자를 쓴다.
+/// 누를 수 없을 때는 시스템이 주는 흐린 글자를 그대로 둔다. `.disabled` 보다 먼저(안쪽에) 붙인다.
+private struct OnBrandLabel: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        if isEnabled {
+            content.foregroundStyle(AppTheme.Colors.onBrand)
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func onBrandLabel() -> some View { modifier(OnBrandLabel()) }
 }
 
 // MARK: - 카드 표면
@@ -117,7 +176,7 @@ struct CardSurface: ViewModifier {
         content
             .background {
                 shape
-                    .fill(Color(.secondarySystemGroupedBackground))
+                    .fill(AppTheme.Colors.card)
                     .overlay {
                         // 윗부분의 은은한 빛 — 어두운 모드에서만 (밝은 모드 흰 카드는 이미 밝다)
                         if dark {
@@ -154,7 +213,7 @@ extension View {
 
     /// 카드 안의 칸 · 숫자 알약 — 카드보다 한 단계 짙은 바탕
     func innerSurface() -> some View {
-        background(Color(.tertiarySystemGroupedBackground),
+        background(AppTheme.Colors.paper,
                    in: RoundedRectangle(cornerRadius: AppRadius.inner, style: .continuous))
     }
 }
