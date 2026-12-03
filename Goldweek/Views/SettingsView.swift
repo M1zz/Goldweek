@@ -78,7 +78,6 @@ struct SettingsView: View {
     /// 홈 "다가오는 휴가" 카드에 공휴일도 함께 보여줄지 (HomeView와 같은 키를 공유)
     @AppStorage(HomeLayout.upcomingKey) private var upcomingChoice = HomeLayout.undecided
     @AppStorage(HomeLayout.holidaysKey) private var holidaysChoice = HomeLayout.undecided
-    @AppStorage(HomeLayout.paceAlwaysKey) private var paceAlways = false
 
     // 홈 "연차 현황"에 보너스 연차를 합산할지 여부 (홈 화면에서 이 설정을 따른다)
     @AppStorage("includeBonusInStatus") private var includeBonusInStatus: Bool = true
@@ -1071,15 +1070,6 @@ struct SettingsView: View {
                 .tint(AppTheme.Colors.brand)
             Toggle(Strings.showHolidaysInUpcomingTitle, isOn: homeChoice($holidaysChoice))
                 .tint(AppTheme.Colors.brand)
-            Toggle(isOn: $paceAlways) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Strings.homePaceAlways)
-                    Text(Strings.homePaceAlwaysDescription)
-                        .font(.body)
-                        .foregroundStyle(AppTheme.Colors.inkSoft)
-                }
-            }
-            .tint(AppTheme.Colors.brand)
             }
         }
     }

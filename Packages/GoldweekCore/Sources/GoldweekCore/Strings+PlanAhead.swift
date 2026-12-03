@@ -1054,3 +1054,75 @@ extension Strings {
               .thai: "เพิ่มวันลา \(days) วันแล้ว", .vietnamese: "Đã thêm \(days) ngày nghỉ", .arabic: "تمت إضافة \(arDays(days, true))"])
     }
 }
+
+// MARK: - 현황: 남은 연차 · 다음 휴가
+
+extension String {
+    /// 중간에서 줄이 바뀌지 않게 묶는다 — "12월 23일", "74일마다", "8 days" 가 두 줄로 갈리지 않는다.
+    /// 띄어쓰기는 줄바꿈 없는 공백으로 바꾸고, 한글 · 한자 · 가나 옆에는 보이지 않는 이음표를 넣는다
+    /// (이 글자들은 띄어쓰기가 없어도 글자 사이에서 줄이 바뀐다).
+    public var unbroken: String {
+        func breaksAnywhere(_ c: Character) -> Bool {
+            guard let v = c.unicodeScalars.first?.value else { return false }
+            return (0x1100...0x11FF).contains(v) || (0x2E80...0xA4CF).contains(v)
+                || (0xAC00...0xD7AF).contains(v) || (0xF900...0xFAFF).contains(v) || (0xFF00...0xFFEF).contains(v)
+        }
+        var out = ""
+        var previous: Character?
+        for c in self {
+            if let previous, breaksAnywhere(previous) || breaksAnywhere(c) { out.append("\u{2060}") }
+            out.append(c == " " ? "\u{00A0}" : c)
+            previous = c
+        }
+        return out
+    }
+}
+
+extension Strings {
+    public static var homeRemainingLeave: String {
+        pick([.korean: "남은 연차", .english: "Leave left", .japanese: "残りの年休", .chinese: "剩余年假", .german: "Resturlaub",
+              .french: "Congés restants", .spanish: "Vacaciones restantes", .italian: "Ferie rimaste", .portuguese: "Férias restantes",
+              .chineseTraditional: "剩餘年假", .dutch: "Resterend verlof", .swedish: "Semester kvar", .norwegian: "Ferie igjen",
+              .danish: "Ferie tilbage", .finnish: "Lomaa jäljellä", .polish: "Pozostały urlop", .czech: "Zbývající dovolená",
+              .greek: "Υπόλοιπο άδειας", .turkish: "Kalan izin", .russian: "Осталось отпуска", .indonesian: "Sisa cuti",
+              .thai: "วันลาคงเหลือ", .vietnamese: "Phép còn lại", .arabic: "الإجازة المتبقية"])
+    }
+
+    public static var homeNextLeave: String {
+        pick([.korean: "다음 휴가", .english: "Next time off", .japanese: "次の休暇", .chinese: "下次休假", .german: "Nächster Urlaub",
+              .french: "Prochain congé", .spanish: "Próximas vacaciones", .italian: "Prossime ferie", .portuguese: "Próxima folga",
+              .chineseTraditional: "下次休假", .dutch: "Volgend verlof", .swedish: "Nästa ledighet", .norwegian: "Neste ferie",
+              .danish: "Næste ferie", .finnish: "Seuraava loma", .polish: "Następny urlop", .czech: "Další volno",
+              .greek: "Επόμενη άδεια", .turkish: "Sıradaki izin", .russian: "Следующий отпуск", .indonesian: "Cuti berikutnya",
+              .thai: "วันลาครั้งถัดไป", .vietnamese: "Kỳ nghỉ tới", .arabic: "الإجازة القادمة"])
+    }
+
+    /// "평소엔 74일마다 쉬었어요" — 숫자와 단위는 한 덩어리로 묶여 줄 중간에서 갈리지 않는다
+    public static func homeUsualRestEvery(_ days: Int) -> String {
+        let n = "\(days)"
+        return pick([.korean: "평소엔 \("\(n)일마다".unbroken) 쉬었어요",
+              .english: "You usually rest \("every \(n) days".unbroken)",
+              .japanese: "ふだんは\("\(n)日ごとに".unbroken)休んでいます",
+              .chinese: "你通常\("每\(n)天".unbroken)休息一次",
+              .german: "Sonst machst du \("alle \(n) Tage".unbroken) Pause",
+              .french: "D’habitude, une pause \("tous les \(n) jours".unbroken)",
+              .spanish: "Sueles descansar \("cada \(n) días".unbroken)",
+              .italian: "Di solito riposi \("ogni \(n) giorni".unbroken)",
+              .portuguese: "Você costuma descansar \("a cada \(n) dias".unbroken)",
+              .chineseTraditional: "你通常\("每 \(n) 天".unbroken)休息一次",
+              .dutch: "Je neemt meestal \("elke \(n) dagen".unbroken) vrij",
+              .swedish: "Du brukar vila \("var \(n):e dag".unbroken)",
+              .norwegian: "Du pleier å ta fri \("hver \(n). dag".unbroken)",
+              .danish: "Du plejer at holde fri \("hver \(n). dag".unbroken)",
+              .finnish: "Lepäät yleensä \("\(n) päivän välein".unbroken)",
+              .polish: "Zwykle odpoczywasz \("co \(n) dni".unbroken)",
+              .czech: "Obvykle odpočíváš \("jednou za \(n) d".unbroken)",
+              .greek: "Συνήθως ξεκουράζεσαι \("κάθε \(n) ημέρες".unbroken)",
+              .turkish: "Genelde \("\(n) günde bir".unbroken) dinleniyorsun",
+              .russian: "Обычно вы отдыхаете \("раз в \(n) \(ruPlural(days, "день", "дня", "дней"))".unbroken)",
+              .indonesian: "Biasanya kamu rehat \("tiap \(n) hari".unbroken)",
+              .thai: "ปกติคุณพัก\("ทุก \(n) วัน".unbroken)",
+              .vietnamese: "Bạn thường nghỉ \("mỗi \(n) ngày".unbroken)",
+              .arabic: "تستريح عادةً \("كل \(arDays(days))".unbroken)"])
+    }
+}
