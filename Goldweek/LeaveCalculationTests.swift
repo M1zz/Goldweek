@@ -2740,6 +2740,19 @@ final class FamilyTogetherTests: XCTestCase {
 final class HolidayOverrideTests: XCTestCase {
     private let cal = Calendar.app
 
+    /// 기기에 이미 받아 둔 고침이 있으면 "앱 안 표" 가 그만큼 달라져 시험이 깨진다
+    /// (실기기에 2027-04-07 임시공휴일이 내려와 있었다) — 시험 동안 비우고 끝나면 되돌린다.
+    private var saved: [HolidayOverride] = []
+    override func setUp() {
+        super.setUp()
+        saved = HolidayOverrideStore.overrides
+        HolidayOverrideStore.replace(with: [])
+    }
+    override func tearDown() {
+        HolidayOverrideStore.replace(with: saved)
+        super.tearDown()
+    }
+
     private func change(_ action: HolidayOverride.Action, _ date: String, country: String = "korea",
                         region: String? = nil, names: [String: String] = ["ko": "임시공휴일", "en": "Temporary Holiday"],
                         at seconds: TimeInterval = 0) -> HolidayOverride {

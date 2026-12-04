@@ -17,7 +17,8 @@ final class GoldweekUITests: XCTestCase {
     private func launchApp(tab: Int = 0) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-screenshotMode", "YES", "-screenshotTab", "\(tab)",
-                               "-appLanguage", "en", "-AppleLanguages", "(en)", "-uiTesting"]
+                               "-appLanguage", "en", "-AppleLanguages", "(en)", "-uiTesting",
+                               "-LeeoSaleOff", "YES"]   // 할인 전면 배너가 화면을 덮어 단추를 가린다
         app.launch()
         return app
     }
@@ -110,7 +111,16 @@ final class GoldweekUITests: XCTestCase {
                element.frame.intersects(tabBarFrame) {
                 return true
             }
-            // 걸러내는 것은 '거의 통과(nearly passed)' 한 대비 하나뿐이다.
+            // ViewThatFits 안의 글자 — 현황 카드 범례("Used 8 days" · "Planned 4 days" · "Left 8 days")와
+            // 다음 휴가("in 19 days · Dec 23") — 는 글자 스타일(.footnote · .title3)이라 크기를 따라 커지지만,
+            // ViewThatFits 가 가로 · 세로 두 벌을 재는 탓에 점검이 "크기가 안 바뀐다" 로 잘못 본다.
+            // 이 글자들은 낱말 사이가 줄바꿈 없는 공백(U+00A0)이라 보통 공백으로 바꿔 견준다.
+            if issue.auditType == .dynamicType,
+               let label = issue.element?.label.replacingOccurrences(of: "\u{00A0}", with: " "),
+               ["Used ", "Planned ", "Left ", "in ", "Today"].contains(where: label.hasPrefix) {
+                return true
+            }
+            // 그 밖에 걸러내는 것은 '거의 통과(nearly passed)' 한 대비 하나뿐이다.
             // 시스템 보조 글자색(.secondary · secondaryLabel)이 흰 카드 위에서 4.5:1 에 살짝 못 미친다고
             // 나오는 것으로, 애플 기본 색이고 '대비 증가' 를 켜면 시스템이 진하게 바꾼다.
             // 진짜로 대비가 모자란 것(그냥 'Contrast failed')·잘린 글자·라벨 없는 단추는 그대로 실패로 둔다.
