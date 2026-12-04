@@ -21,6 +21,8 @@ struct HomeView: View {
 
     @Query private var customHolidays: [CustomHoliday]
     @AppStorage("hiddenHolidayDates") private var hiddenHolidayDatesRaw: String = ""
+    /// 미리 써 보기(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인). 꺼져 있으면 지금 화면 짜임 그대로.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     @State private var showingHistory = false
     @State private var showingPastLeaveEntry = false
     @State private var showingFatigueCheckIn = false
@@ -363,6 +365,7 @@ struct HomeView: View {
                     // 다음 휴가 — 누르면 휴가 페이스 화면. 쉬지 못했거나 연차가 남을 것 같으면 그 아래 경고가 선다.
                     if showsPace {
                         BurnoutPaceCard(profile: profile, allLeaveRecords: leaveRecords,
+                                        mode: newDesign ? .home : .legacy,
                                         onOpen: { showingPace = true })
                     }
 
@@ -394,14 +397,14 @@ struct HomeView: View {
             // 카드(`cardSurface`)가 바탕에서 떠 보이도록 한 단계 옅은 바탕
             .background(AppTheme.Colors.paper)
             // 주요 단추는 이것 하나 — 엄지가 닿는 아래쪽에, 탭 막대 바로 위
-            .safeAreaInset(edge: .bottom) { addLeaveButton }
+            .safeAreaInset(edge: .bottom) { if newDesign { addLeaveButton } }
             .task(id: "\(offersFirstPlan)-\(firstPlanLeave)-\(profile.country.rawValue)") {
                 findFirstPlan()
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 // 자주 안 쓰는 일은 '더 보기' 안에. 처음에는 닫혀 있다가 필요해지면 하나씩 열린다(AppSurface).
-                if AppSurface.shared.shows(.sharePlan) || AppSurface.shared.shows(.photoImport) {
+                if newDesign, AppSurface.shared.shows(.sharePlan) || AppSurface.shared.shows(.photoImport) {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
                             if AppSurface.shared.shows(.sharePlan) {
@@ -637,6 +640,8 @@ enum HomeLayout {
 
     static let upcomingKey = "homeUpcomingChoice"
     static let holidaysKey = "homeHolidaysChoice"
+    /// 휴가 페이스를 경고가 없어도 늘 보일지 — 지금 화면(새 디자인을 켜지 않았을 때)에서만 쓴다
+    static let paceAlwaysKey = "homePaceAlways"
     private static let migratedKey = "homeLayoutMigrated"
 
     /// 이 구성이 생기기 전부터 쓰던 사람은 보던 것을 그대로 본다. 새로 깐 사람은 하나씩 묻는다.
@@ -1033,10 +1038,12 @@ struct EmptyHomeCard: View {
 struct FatigueCheckInView: View {
     @Environment(\.dismiss) private var dismiss
     /// 큰 숫자·그림 — 글자 크기 설정을 따라 커진다
-    @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = 40
+    @ScaledMetric(relativeTo: .largeTitle) var heroSize: CGFloat = 40
     /// 얼굴 다섯 — 저장 값은 예전 0~10 눈금 그대로(가운데 5, 7 이상이면 '많이 지침'으로 읽힌다)
     private static let faces: [(emoji: String, value: Int)] = [("😀", 0), ("🙂", 3), ("😐", 5), ("😣", 8), ("😫", 10)]
-    @State private var value = 5
+    /// 미리 써 보기(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인). 꺼져 있으면 지금 화면 짜임 그대로.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+    @State var value = 5
     /// 콘텐츠 실제 높이 — 시트를 콘텐츠에 딱 맞춰 여백을 균형 있게 (버튼이 아래로 뜨지 않게)
     @State private var contentHeight: CGFloat = 0
 
@@ -1059,6 +1066,7 @@ struct FatigueCheckInView: View {
                         .multilineTextAlignment(.center)
                 }
 
+                if newDesign {
                 VStack(spacing: 8) {
                     HStack(spacing: 6) {
                         ForEach(Array(Self.faces.enumerated()), id: \.offset) { index, face in
@@ -1094,6 +1102,9 @@ struct FatigueCheckInView: View {
                     .voDecorative()
                 }
                 .padding(.top, 4)
+                } else {
+                    legacyScale
+                }
 
                 VStack(spacing: 4) {
                     Button {
@@ -1131,6 +1142,32 @@ struct FatigueCheckInView: View {
     }
 }
 
+// 지금 화면 (새 디자인을 켜지 않았을 때) — 새 디자인을 모두에게 내는 배포에서 지운다
+extension FatigueCheckInView {
+    /// 0~10 눈금
+    var legacyScale: some View {
+        let scale = Binding<Double>(get: { Double(value) }, set: { value = Int($0) })
+        return VStack(spacing: 8) {
+            Text("\(value)")
+                .font(.system(size: heroSize, weight: .bold, design: .rounded))
+                .contentTransition(.numericText(value: Double(value)))
+                .foregroundStyle(AppTheme.Colors.brand)
+                .monospacedDigit()
+            Slider(value: scale, in: 0...10, step: 1)
+                .tint(AppTheme.Colors.brand)
+                .accessibilityLabel(Strings.fatigueCheckInTitle)
+                .accessibilityValue("\(value)")
+            HStack {
+                Text(Strings.fatigueLow).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
+                Spacer()
+                Text(Strings.fatigueHigh).font(.body).foregroundStyle(AppTheme.Colors.inkSoft)
+            }
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 4)
+    }
+}
+
 // MARK: - 연차 현황 카드
 struct LeaveStatusCard: View {
     @Bindable var profile: UserProfile
@@ -1139,6 +1176,26 @@ struct LeaveStatusCard: View {
     /// 화면은 여기서 띄우고, 여는 단추는 현황 오른쪽 위 '더 보기'에 있다(HomeView)
     @Binding var showingShareSheet: Bool
     @Binding var showingPhotoImport: Bool
+    /// 미리 써 보기(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인). 꺼져 있으면 지금 화면 짜임 그대로.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+    // 지금 화면 (새 디자인을 켜지 않았을 때) — 새 디자인을 모두에게 내는 배포에서 아래 묶음과 legacyHeader · legacyStats 를 지운다
+    /// 숫자 색 — 밝은 바탕에서 시안·초록은 글자로 쓰기엔 옅다(대비 4.5:1 미만, 접근성 자동 점검).
+    /// 밝은 모드에서는 같은 색 계열의 짙은 쪽을, 어두운 모드에서는 원래 밝은 색을 쓴다.
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// 통계 3열 배치 — 아주 큰 글씨에서는 세 칸이 좁아 글자가 잘리므로 세로로 쌓는다
+    private var statsLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout())
+    }
+    private var plannedNumberColor: Color {
+        colorScheme == .dark ? .cyan : Color(red: 0.0, green: 0.45, blue: 0.58)
+    }
+    private var remainingNumberColor: Color {
+        AppTheme.Colors.leaf
+    }
+    @State private var showingAddLeave = false
     @Query private var allBonusLeaves: [BonusLeave]
     @Query private var allLeaveRecords: [LeaveRecord]
     @Environment(\.modelContext) private var modelContext
@@ -1210,6 +1267,12 @@ struct LeaveStatusCard: View {
         return [AppTheme.Colors.barRemaining, AppTheme.Colors.goldLeafShine, AppTheme.Colors.barRemaining]
     }
 
+    private var legacyRemainingBarColors: [Color] {
+        isLeisure
+            ? [.purple, .pink]
+            : (includeBonusInStatus && remainingBonusLeave > 0 ? [AppTheme.Colors.bonus, AppTheme.Colors.crown] : [AppTheme.Colors.leaf, AppTheme.Colors.leaf.opacity(0.7)])
+    }
+
     private var heroNumber: some View {
         Text(formatLeave(showsPlannedTotal ? actualUsed + plannedLeave : effectiveRemaining))
             .font(.system(size: heroSize, weight: .heavy, design: .rounded))
@@ -1247,8 +1310,116 @@ struct LeaveStatusCard: View {
         }
     }
 
+    // MARK: 지금 화면 (새 디자인을 켜지 않았을 때)
+
+    @ViewBuilder
+    private var legacyHeader: some View {
+        // 헤더 — 보너스 포함 여부는 설정 화면에서 제어한다.
+        HStack {
+            Text(isLeisure ? Strings.leisureVacationPlanTitle : Strings.annualLeaveStatusTitle)
+                .font(.headline)
+            Spacer()
+            // 자주 안 쓰는 일은 '더 보기' 안에 — 머리에는 휴가 추가만 늘 보인다.
+            // 처음에는 둘 다 닫혀 있다가 필요해지면 하나씩 열린다(AppSurface).
+            if AppSurface.shared.shows(.sharePlan) || AppSurface.shared.shows(.photoImport) {
+            Menu {
+                if AppSurface.shared.shows(.sharePlan) {
+                Button {
+                    // 렌더는 시트 안에서 한다 — 여기서 실패하면 버튼이 죽은 것처럼 보인다.
+                    showingShareSheet = true
+                } label: {
+                    Label(Strings.sharePlan, systemImage: "square.and.arrow.up")
+                }
+                }
+                if AppSurface.shared.shows(.photoImport) {
+                Button {
+                    AppTips.photoImport.invalidate(reason: .actionPerformed)
+                    showingPhotoImport = true
+                } label: {
+                    Label(Strings.importFromPhoto, systemImage: "doc.text.viewfinder")
+                }
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 32, height: 32)
+                    .background(Color.accentColor.opacity(0.1))
+                    .clipShape(Circle())
+            }
+            .popoverTip(AppTips.photoImport)
+            .accessibilityLabel(Text(Strings.homeMoreActions))
+            }
+
+            Button {
+                showingAddLeave = true
+            } label: {
+                Image(systemName: "plus")
+                    .font(.headline.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 32, height: 32)
+                    .background(Color.accentColor.opacity(0.1))
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel(Text(Strings.registerLeave))
+            .accessibilityInputLabels([Text(Strings.registerLeave), Text(Strings.addLeave)])
+        }
+    }
+
+    @ViewBuilder
+    private var legacyStats: some View {
+        // 통계 3열 — 아주 큰 글씨에서는 세로로 쌓는다
+        statsLayout {
+            VStack(alignment: .leading) {
+                Text(Strings.statUsed)
+                    .font(.body)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
+                    .cellLabel(minScale: 0.75)
+                Text("\(Strings.dayCount(displayUsed))")
+                    .font(.title2.bold())
+                    .foregroundStyle(.blue)
+            }
+
+            Spacer()
+
+            VStack {
+                Text(Strings.statPlanned)
+                    .font(.body)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
+                    .cellLabel(minScale: 0.75)
+                Text("\(Strings.dayCount(plannedLeave))")
+                    .font(.title2.bold())
+                    .foregroundStyle(plannedNumberColor)
+            }
+
+            Spacer()
+
+            VStack(alignment: .trailing) {
+                Text(isLeisure ? (hasGoal ? Strings.statRemainingGoal : Strings.statPlanned) : Strings.remaining)
+                    .font(.body)
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
+                    .cellLabel(minScale: 0.75)
+                if isLeisure && !hasGoal {
+                    // 무제한 모드: 총 계획/완료일 표시
+                    Text("\(Strings.dayCount(actualUsed + plannedLeave))")
+                        .font(.title2.bold())
+                        .foregroundStyle(.purple)
+                } else {
+                    Text("\(Strings.dayCount(effectiveRemaining))")
+                        .font(.title2.bold())
+                        .foregroundStyle(
+                            isLeisure ? .purple
+                            : includeBonusInStatus && remainingBonusLeave > 0 ? AppTheme.Colors.bonus : remainingNumberColor
+                        )
+                }
+            }
+        }
+        .voCard(VoiceOverLabel.leaveBalance(total: totalLeave, used: displayUsed, remaining: effectiveRemaining))
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: newDesign ? .leading : .center, spacing: newDesign ? 14 : 16) {
+            if newDesign {
             // 주인공 — 남은 연차 숫자 하나. 보너스 포함 여부는 설정 화면에서 제어한다.
             VStack(alignment: .leading, spacing: 2) {
                 Text(heroLabel)
@@ -1263,6 +1434,9 @@ struct LeaveStatusCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .voCard(VoiceOverLabel.leaveBalance(total: totalLeave, used: displayUsed, remaining: effectiveRemaining))
+            } else {
+                legacyHeader
+            }
 
             // 프로그레스 바 — 완료(파랑) / 예정(시안) / 남은(초록) 3분할
             if !isLeisure || hasGoal {
@@ -1281,11 +1455,11 @@ struct LeaveStatusCard: View {
                         // 세그먼트 (Capsule clip으로 양 끝 둥글게)
                         HStack(spacing: 2) {
                             if usedFrac > 0 {
-                                AppTheme.Colors.barUsed
+                                (newDesign ? AppTheme.Colors.barUsed : Color.blue)
                                     .frame(width: max(w * usedFrac - 1, 0))
                             }
                             if plannedFrac > 0 {
-                                AppTheme.Colors.barPlanned
+                                (newDesign ? AppTheme.Colors.barPlanned : Color.cyan.opacity(0.85))
                                     .frame(width: max(w * plannedFrac - 1, 0))
                             }
                             // 아이폰 듀오: 왼쪽에서 고른 추천을 넣으면 줄어들 자리 (→ FoldPanes.swift)
@@ -1294,23 +1468,27 @@ struct LeaveStatusCard: View {
                                     .frame(width: max(w * previewFrac - 1, 0))
                             }
                             if remFrac - previewFrac > 0 {
-                                LinearGradient(colors: remainingBarColors, startPoint: .leading, endPoint: .trailing)
+                                LinearGradient(colors: newDesign ? remainingBarColors : legacyRemainingBarColors, startPoint: .leading, endPoint: .trailing)
                                     .frame(width: max(w * (remFrac - previewFrac), 0))
                             }
                         }
                         .clipShape(Capsule())
                     }
                 }
-                .frame(height: 14)
+                .frame(height: newDesign ? 14 : 20)
                 .voDecorative()
             }
 
             // 쓴 · 잡아 둔 · 남은 날은 작은 글씨 한 줄로. 한 줄에 못 들어가면 한 칸씩 아래로 쌓는다.
+            if newDesign {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 14) { legendItems }
                 VStack(alignment: .leading, spacing: 4) { legendItems }
             }
             .accessibilityElement(children: .combine)
+            } else {
+                legacyStats
+            }
 
             // 쌓이는 연차: 위 숫자는 연말 기준이라, 오늘 실제로 쓸 수 있는 양을 따로 보여 준다
             if !isLeisure, !accrualPeriodRaw.isEmpty, let accrual = LeaveUsageCalculator.accrual {
@@ -1397,6 +1575,11 @@ struct LeaveStatusCard: View {
             // 2) 휴가 사용 내역 기준으로 보너스 사용량 재산정 (미연결 특별휴가 자동 연결)
             if BonusLeaveReconciler.reconcile(records: allLeaveRecords, bonuses: allBonusLeaves) { changed = true }
             if changed { try? modelContext.save() }
+        }
+        .sheet(isPresented: $showingAddLeave) {
+            // 지금 화면의 머리 + 단추가 연다. 다른 '휴가 추가'와 같은 화면 — 반차 · 메모는 '더 많은 옵션'
+            QuickAddLeaveSheet(profile: profile,
+                               initialDate: Calendar.app.date(byAdding: .day, value: 1, to: Calendar.app.startOfDay(for: Date())) ?? Date())
         }
         .sheet(isPresented: $showingPhotoImport) {
             PhotoImportSheet()
@@ -2224,7 +2407,8 @@ struct BurnoutPaceCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let allLeaveRecords: [LeaveRecord]
     /// 현황에는 '다음 휴가' 한 장(+ 경고)만 서고, 그래프는 그 카드를 누르면 열리는 화면에 있다
-    enum Mode { case home, full }
+    /// `.legacy` 는 지금 화면(새 디자인을 켜지 않았을 때) — 경고일 때만, 또는 설정에서 늘 보기로 켰을 때 그래프째 선다
+    enum Mode { case home, full, legacy }
     let mode: Mode
     let onOpen: () -> Void
 
@@ -2356,6 +2540,8 @@ struct BurnoutPaceCard: View {
     }
 
     // MARK: 경고는 필요할 때만 선다
+    /// 설정 > 현황에 보일 것 > 휴가 페이스 늘 보기 (지금 화면에서만)
+    @AppStorage(HomeLayout.paceAlwaysKey) private var alwaysShow = false
     /// '알겠어요'로 접은 경고와 다시 보일 때. 더 나빠지면(종류 · 단계가 바뀌면) 바로 다시 선다.
     @AppStorage("homeWarningSnoozeKey") private var snoozeKey = ""
     @AppStorage("homeWarningSnoozeUntil") private var snoozeUntil: Double = 0
@@ -2398,6 +2584,12 @@ struct BurnoutPaceCard: View {
                 burnoutSection
                     .padding()
                     .cardSurface()
+            }
+        case .legacy:
+            if alwaysShow {
+                fullCard
+            } else if let warning, !isSnoozed {
+                warningCard(warning)
             }
         }
     }
@@ -2491,6 +2683,16 @@ struct BurnoutPaceCard: View {
             .font(.body)
             .fixedSize(horizontal: false, vertical: true)
 
+            // 지금 화면에서는 경고 안에 그래프가 함께 선다
+            if mode == .legacy {
+                if warning == .burnout {
+                    timelineRow
+                } else {
+                    // 두 숫자는 위 문장이 이미 말한다 — 범례는 이름표만
+                    paceSection(showsValues: false)
+                }
+            }
+
             Button(Strings.homeGotIt) {
                 withAnimation {
                     snoozeKey = warningKey
@@ -2503,6 +2705,28 @@ struct BurnoutPaceCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardSurface(accent: color)
         .transition(.opacity)
+    }
+
+    /// 지금 화면(새 디자인을 켜지 않았을 때)의 휴가 페이스 카드 — 새 디자인을 모두에게 내는 배포에서 지운다
+    private var fullCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // 헤더
+            HStack(spacing: 8) {
+                Text(Strings.paceCardTitle)
+                    .font(.headline)
+                Spacer()
+            }
+
+            // Section 1: 진행률 vs 사용률 비교
+            paceSection()
+
+            Divider()
+
+            // Section 2: 번아웃 신호 (휴가 텀 타임라인)
+            burnoutSection
+        }
+        .padding()
+        .cardSurface()
     }
 
     // MARK: - 페이스 섹션 (하나의 축 + 두 개의 핀)

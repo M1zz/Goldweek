@@ -19,6 +19,8 @@ import GoldweekCore
 
 extension GoldweekSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새로 짠 현황 — 원하는 사람만 먼저 켜 본다(기본 꺼짐)
+        .newDesign(),
         // MARK: 다음에 만들어요
         .init(id: "festivals.cultural", status: .building,
               title: RoadmapL10n(
