@@ -28,7 +28,7 @@ locale_of() {
 t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 
 launch() { # 언어 탭 스크롤
-  t 60 xcrun simctl launch "$DEV" "$BUNDLE" -screenshotMode YES -screenshotTab "$2" -screenshotScroll "$3" -isPro YES \
+  t 60 xcrun simctl launch "$DEV" "$BUNDLE" -screenshotMode YES -screenshotTab "$2" -screenshotScroll "$3" -isPro YES -LeeoSaleOff YES \
       -appLanguage "$(app_lang "$1")" -AppleLanguages "($1)" -AppleLocale "$(locale_of "$1")" >/dev/null
 }
 shot() { # 언어 출력파일 탭 스크롤

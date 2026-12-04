@@ -60,7 +60,7 @@ for lang in "${LANGS[@]}"; do
     IFS=: read -r tab name scroll <<< "$shot"
     pkill -f "Debug-maccatalyst/Goldweek.app" 2>/dev/null || true
     sleep 1
-    "$APP/Contents/MacOS/Goldweek" -screenshotMode YES -screenshotTab "$tab" -screenshotScroll "$scroll" -isPro YES \
+    "$APP/Contents/MacOS/Goldweek" -screenshotMode YES -screenshotTab "$tab" -screenshotScroll "$scroll" -isPro YES -LeeoSaleOff YES \
       -appLanguage "$(app_lang "$lang")" -AppleLanguages "($sys)" -AppleLocale "$loc" >/dev/null 2>&1 &
     pid=$!
     sleep "${WAIT:-7}"

@@ -25,7 +25,7 @@ BUNDLE_ID="com.Ysoup.LeaveWise"
 DERIVED="${DERIVED:-$ROOT/build/screenshots-dd${DUO:+-duo}}"
 OUT="${OUT:-$ROOT/docs/screenshots/raw${IPAD:+/ipad}${DUO:+/duo}}"
 DISPLAY_ARG=""; [ -n "${DUO:-}" ] && DISPLAY_ARG="--display=1"   # 듀오: 1번 바깥 화면, 3번 안쪽(접혀 있으면 검다)
-LANGS=("$@"); [ ${#LANGS[@]} -eq 0 ] && LANGS=(en ko ja zh de fr es it pt zh-Hant ru id nl sv nb da fi pl cs el tr th vi ar)
+LANGS=("$@"); [ ${#LANGS[@]} -eq 0 ] && LANGS=(en en-GB ko ja zh de fr es it pt zh-Hant ru id nl sv nb da fi pl cs el tr th vi ar)
 
 # 탭 번호:이름[:스크롤 위치] (MainTabView 의 tag, ScreenshotMode.scrollTarget)
 SHOTS=("0:home" "1:recommend:recommendations" "1:calendar:nextYear" "3:settings")
@@ -74,18 +74,18 @@ set_system_language() {
   xcrun simctl bootstatus "$DEVICE" -b >/dev/null
   xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 \
     --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
-  xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -screenshotMode YES >/dev/null
+  xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -screenshotMode YES -LeeoSaleOff YES >/dev/null
   sleep 8
 }
 
-echo "▶ 빌드 (Debug)"
-xcodebuild -project "$ROOT/Goldweek.xcodeproj" -scheme Goldweek -configuration Debug \
+echo "▶ 빌드 (Debug)"   # SKIP_BUILD=1 이면 이미 빌드해 둔 $DERIVED 를 쓴다
+[ -n "${SKIP_BUILD:-}" ] || xcodebuild -project "$ROOT/Goldweek.xcodeproj" -scheme Goldweek -configuration Debug \
   -destination "$DEST" -derivedDataPath "$DERIVED" build -quiet
 APP="$DERIVED/Build/Products/Debug-iphonesimulator/Goldweek.app"
 xcrun simctl install "$DEVICE" "$APP"
 
 # 첫 실행은 초기화가 길어 빈 화면이 찍힌다 — 한 번 띄워 두고 시작
-xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -screenshotMode YES >/dev/null
+xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -screenshotMode YES -LeeoSaleOff YES >/dev/null
 sleep 8
 
 for lang in "${LANGS[@]}"; do
@@ -99,7 +99,7 @@ for lang in "${LANGS[@]}"; do
     IFS=: read -r tab name scroll <<< "$shot"
     xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
     xcrun simctl launch "$DEVICE" "$BUNDLE_ID" \
-      -screenshotMode YES -screenshotTab "$tab" -screenshotScroll "${scroll:-none}" -isPro YES \
+      -screenshotMode YES -screenshotTab "$tab" -screenshotScroll "${scroll:-none}" -isPro YES -LeeoSaleOff YES \
       -appLanguage "$(app_lang "$lang")" -AppleLanguages "($sys)" -AppleLocale "$loc" >/dev/null
     sleep "${WAIT:-6}"
     file="$dir/0$i-$name.png"

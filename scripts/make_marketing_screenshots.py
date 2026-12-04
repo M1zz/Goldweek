@@ -243,18 +243,19 @@ RTL_LAYOUTS = {
     "flat-rotate": ".wrap { left:auto; right:120px; } .phone { transform:rotate(6deg); }",
 }
 
-BRAND = "#0066FF"
+# 앱의 새 색(금박과 먹남색): 바탕 한지 #F6F1E6 · 글자 먹남색 #1B2A49 · 옅은 글자 #5B6478 · 금박 #C99A2E → #EBCB6E
+BRAND = "#C99A2E"
 BASE_CSS = f"""
 * {{ margin:0; padding:0; box-sizing:border-box; }}
 html,body {{ width:{W}px; height:{H}px; overflow:hidden; }}
-body {{ background:linear-gradient(180deg,#EEF4FF 0%,#F7FAFF 55%,#EFFAF4 100%);
+body {{ background:linear-gradient(180deg,#F6F1E6 0%,#FBF8F1 55%,#F3EAD6 100%);
   font-family:-apple-system,"Apple SD Gothic Neo","Hiragino Sans","PingFang SC","PingFang TC",sans-serif;
   position:relative; }}
-.headline {{ font-size:104px; font-weight:800; color:#121A2B; letter-spacing:-2px; line-height:1.18; }}
-.sub {{ font-size:46px; font-weight:500; color:#5E6B80; letter-spacing:-0.5px; line-height:1.35; }}
-.bar {{ width:120px; height:14px; border-radius:7px; background:linear-gradient(90deg,{BRAND},#00C471); }}
+.headline {{ font-size:104px; font-weight:800; color:#1B2A49; letter-spacing:-2px; line-height:1.18; }}
+.sub {{ font-size:46px; font-weight:500; color:#5B6478; letter-spacing:-0.5px; line-height:1.35; }}
+.bar {{ width:120px; height:14px; border-radius:7px; background:linear-gradient(90deg,{BRAND},#EBCB6E); }}
 .phone {{ background:#14161B; border-radius:112px; border:3px solid #3A3D45; padding:24px;
-  box-shadow:50px 80px 110px rgba(10,40,100,.22),16px 26px 46px rgba(10,40,100,.14); }}
+  box-shadow:50px 80px 110px rgba(27,42,73,.22),16px 26px 46px rgba(27,42,73,.14); }}
 .phone img {{ width:100%; display:block; border-radius:90px; }}
 """
 
@@ -284,9 +285,9 @@ LAYOUTS = {
 .phone { width:980px; transform:rotate(-6deg); }
 """,
     "flags": """
-body { background:linear-gradient(160deg,#0B57E3 0%,#0A7BD8 50%,#05A86A 100%); }
+body { background:linear-gradient(160deg,#141F38 0%,#1B2A49 55%,#2C4170 100%); }
 .headline { color:#fff; } .sub { color:rgba(255,255,255,.82); }
-.bar { background:#fff; opacity:.9; }
+.bar { background:linear-gradient(90deg,#C99A2E,#EBCB6E); }
 .text { text-align:center; padding:250px 80px 0; } .bar { margin:0 auto 56px; }
 .sub { margin-top:44px; }
 .grid { display:grid; grid-template-columns:repeat(4,200px); gap:56px 64px; justify-content:center; margin-top:170px; }
@@ -297,9 +298,9 @@ body { background:linear-gradient(160deg,#0B57E3 0%,#0A7BD8 50%,#05A86A 100%); }
 """,
     # 42개 국기 — 6열로 촘촘히
     "flags-many": """
-body { background:linear-gradient(160deg,#0B57E3 0%,#0A7BD8 50%,#05A86A 100%); }
+body { background:linear-gradient(160deg,#141F38 0%,#1B2A49 55%,#2C4170 100%); }
 .headline { color:#fff; } .sub { color:rgba(255,255,255,.82); }
-.bar { background:#fff; opacity:.9; }
+.bar { background:linear-gradient(90deg,#C99A2E,#EBCB6E); }
 .text { text-align:center; padding:250px 80px 0; } .bar { margin:0 auto 56px; }
 .sub { margin-top:44px; }
 .grid { display:grid; grid-template-columns:repeat(6,136px); gap:34px 34px; justify-content:center; margin-top:130px; }
@@ -337,20 +338,20 @@ IPAD_SLIDES = [   # (원본, 레이아웃, COPY 의 몇 번째 문구)
 IPAD_CSS = f"""
 * {{ margin:0; padding:0; box-sizing:border-box; }}
 html,body {{ width:{IW}px; height:{IH}px; overflow:hidden; }}
-body {{ background:linear-gradient(180deg,#EEF4FF 0%,#F7FAFF 55%,#EFFAF4 100%);
+body {{ background:linear-gradient(180deg,#F6F1E6 0%,#FBF8F1 55%,#F3EAD6 100%);
   font-family:-apple-system,"Apple SD Gothic Neo","Hiragino Sans","PingFang SC","PingFang TC",sans-serif; }}
-.headline {{ font-size:124px; font-weight:800; color:#121A2B; letter-spacing:-2px; line-height:1.15; text-wrap:balance; }}
-.sub {{ font-size:58px; font-weight:500; color:#5E6B80; line-height:1.35; margin-top:36px; }}
-.bar {{ width:140px; height:16px; border-radius:8px; background:linear-gradient(90deg,{BRAND},#00C471); margin:0 auto 48px; }}
+.headline {{ font-size:124px; font-weight:800; color:#1B2A49; letter-spacing:-2px; line-height:1.15; text-wrap:balance; }}
+.sub {{ font-size:58px; font-weight:500; color:#5B6478; line-height:1.35; margin-top:36px; }}
+.bar {{ width:140px; height:16px; border-radius:8px; background:linear-gradient(90deg,{BRAND},#EBCB6E); margin:0 auto 48px; }}
 .text {{ text-align:center; padding:150px 120px 0; }}
 .wrap {{ display:flex; justify-content:center; margin-top:90px; }}
 .tablet {{ width:1480px; background:#14161B; border-radius:72px; border:3px solid #3A3D45; padding:30px;
-  box-shadow:50px 80px 110px rgba(10,40,100,.22),16px 26px 46px rgba(10,40,100,.14); }}
+  box-shadow:50px 80px 110px rgba(27,42,73,.22),16px 26px 46px rgba(27,42,73,.14); }}
 .tablet img {{ width:100%; display:block; border-radius:44px; }}
 """
 IPAD_FLAGS_CSS = """
-body { background:linear-gradient(160deg,#0B57E3 0%,#0A7BD8 50%,#05A86A 100%); }
-.headline { color:#fff; } .sub { color:rgba(255,255,255,.82); } .bar { background:#fff; opacity:.9; }
+body { background:linear-gradient(160deg,#141F38 0%,#1B2A49 55%,#2C4170 100%); }
+.headline { color:#fff; } .sub { color:rgba(255,255,255,.82); } .bar { background:linear-gradient(90deg,#C99A2E,#EBCB6E); }
 .grid { display:grid; grid-template-columns:repeat(7,190px); gap:48px 48px; justify-content:center; margin-top:170px; }
 .grid div { width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,.16);
   display:flex; align-items:center; justify-content:center; font-size:120px;

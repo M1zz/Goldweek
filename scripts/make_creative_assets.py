@@ -100,34 +100,34 @@ body { font-family:"SF Arabic","Geeza Pro",-apple-system,sans-serif; }
 .headline { line-height:1.3; }
 """
 
-BRAND = "#0066FF"
+BRAND = "#C99A2E"   # 금박. 글자 · 눈썹글은 먹남색 #1B2A49 / 금박 글자 #7D5A00
 # ⚠️ 바탕 · 글자색 · 막대는 마케팅 스크린샷(make_marketing_screenshots.py)과 같다.
 BASE_CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
 html,body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; }
-body { background:linear-gradient(180deg,#EEF4FF 0%%,#F7FAFF 55%%,#EFFAF4 100%%); position:relative;
+body { background:linear-gradient(180deg,#F6F1E6 0%%,#FBF8F1 55%%,#F3EAD6 100%%); position:relative;
   font-family:-apple-system,"Apple SD Gothic Neo","Hiragino Sans","PingFang SC","PingFang TC",sans-serif; }
 .glow { position:absolute; border-radius:50%%; filter:blur(160px); pointer-events:none; }
 .text { position:absolute; display:flex; flex-direction:column; justify-content:center; }
-.bar { width:180px; height:20px; border-radius:10px; background:linear-gradient(90deg,#0066FF,#00C471); }
-.eyebrow { font-weight:700; color:#0066FF; letter-spacing:-0.01em; line-height:1.15; }
-.headline { font-weight:800; color:#121A2B; letter-spacing:-0.03em; line-height:1.14; text-wrap:balance; }
-.sub { font-weight:500; color:#5E6B80; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
+.bar { width:180px; height:20px; border-radius:10px; background:linear-gradient(90deg,#C99A2E,#EBCB6E); }
+.eyebrow { font-weight:700; color:#7D5A00; letter-spacing:-0.01em; line-height:1.15; }
+.headline { font-weight:800; color:#1B2A49; letter-spacing:-0.03em; line-height:1.14; text-wrap:balance; }
+.sub { font-weight:500; color:#5B6478; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
 :lang(ja) .headline, :lang(zh) .headline { letter-spacing:0; }
 :lang(ko) .headline, :lang(ko) .sub, :lang(ko) .eyebrow { word-break:keep-all; }
 .phone { position:absolute; background:#14161B; border:5px solid #3A3D45; padding:40px; border-radius:190px;
-  box-shadow:60px 90px 140px rgba(10,40,100,.22), 18px 30px 60px rgba(10,40,100,.14); }
+  box-shadow:60px 90px 140px rgba(27,42,73,.22), 18px 30px 60px rgba(27,42,73,.14); }
 .phone img { width:100%%; display:block; border-radius:152px; }
-/* 앱의 날짜 동그라미(주말 파랑 · 공휴일 빨강 · 연차 초록)를 장식으로 흩는다 */
+/* 앱의 날짜 동그라미(쉬는 날 금박 · 고른 날 먹남색)를 장식으로 흩는다 */
 .day { position:absolute; border-radius:50%%; display:flex; align-items:center; justify-content:center;
   color:#fff; font-weight:700; font-family:-apple-system,"Helvetica Neue",sans-serif;
-  box-shadow:0 20px 50px rgba(10,40,100,.16); }
+  box-shadow:0 20px 50px rgba(27,42,73,.16); }
 """
 # 헤드리스 Chrome 은 -apple-system 을 못 찾아 다음 글꼴(한글)로 그린다 — 그 글꼴엔 그리스 문자·체코 악센트가 없다.
 CJK = {"ko", "ja", "zh-Hans", "zh-Hant"}
 LATIN_FONT = 'body { font-family:"Helvetica Neue",-apple-system,sans-serif; }'
 
-DAY_COLORS = {"b": "#3B82F6", "r": "#F0525A", "g": "#22B35E", "y": "#F5B300"}
+DAY_COLORS = {"b": "#1B2A49", "r": "#C99A2E", "g": "#C99A2E", "y": "#EBCB6E"}
 
 # 글이 상자를 넘지 않을 때까지 줄인다. 잘리는 글은 없다 - 끝까지 안 맞으면 표시하고 멈춘다.
 FIT_JS = """
@@ -191,8 +191,8 @@ def search_html(lang):
     deco = days([(3300, 380, 220, "r", 3, .9), (3420, 700, 170, "g", 4, .85), (3330, 1960, 200, "b", 7, .85),
                  (420, 2180, 180, "g", 5, .7), (300, 280, 150, "b", 6, .6)])
     return f"""
-<div class="glow" style="left:{ph_left - 300}px;top:500px;width:1700px;height:1700px;background:rgba(0,102,255,.14)"></div>
-<div class="glow" style="left:{l - 700}px;top:{t + 300}px;width:1600px;height:1200px;background:rgba(0,196,113,.10)"></div>
+<div class="glow" style="left:{ph_left - 300}px;top:500px;width:1700px;height:1700px;background:rgba(201,154,46,.16)"></div>
+<div class="glow" style="left:{l - 700}px;top:{t + 300}px;width:1600px;height:1200px;background:rgba(27,42,73,.07)"></div>
 {deco}
 {phone(raw(lang, "01-home.png"), ph_left, t - 360, ph_w, 0)}
 <div class="text" style="left:{text_left}px;top:{t}px;width:{col}px;height:{sh}px">
@@ -211,7 +211,7 @@ def header_html(lang):
     deco = days([(80, 120, 190, "b", 6, .75), (1000, 70, 150, "r", 8, .7), (1200, 1330, 150, "g", 9, .7),
                  (2700, 80, 160, "g", 10, .7), (2520, 1340, 170, "b", 12, .7), (3640, 1180, 200, "r", 1, .75)])
     return f"""
-<div class="glow" style="left:{l - 200}px;top:{t - 400}px;width:{sw + 400}px;height:{sh + 800}px;background:rgba(0,102,255,.10)"></div>
+<div class="glow" style="left:{l - 200}px;top:{t - 400}px;width:{sw + 400}px;height:{sh + 800}px;background:rgba(201,154,46,.14)"></div>
 {deco}
 {phone(raw(lang, "02-recommend.png"), 300, 360, 640, -9)}
 {phone(raw(lang, "03-calendar.png"), 2900, 360, 640, 9)}
