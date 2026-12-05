@@ -28,6 +28,15 @@ enum ScreenshotMode {
         isActive ? UserDefaults.standard.integer(forKey: "screenshotTab") : 0
     }
 
+    /// 스크린샷의 '오늘' — 2026년 6월 17일(수) 오전 10시로 고정한다.
+    /// 찍는 날을 따라가면 연말엔 "올해가 다 가는데 연차가 남았다" 경고가 첫 장에 찍힌다.
+    /// 6월 중순은 한 해의 절반이 안 돼 '덜 썼다' 경고가 없고, 일주일 전에 쉬어(아래 6월 휴가) 번아웃 경고도 없다.
+    /// ⚠️ 여기서 `Date()` 를 부르면 아래 확장으로 되돌아와 멈춘다.
+    static let fixedNow: Date? = {
+        guard isActive else { return nil }
+        return Calendar.app.date(from: DateComponents(year: 2026, month: 6, day: 17, hour: 10))
+    }()
+
     /// 처음 화면에서 내려 둘 위치 (`-screenshotScroll recommendations`)
     static var scrollTarget: String? {
         isActive ? UserDefaults.standard.string(forKey: "screenshotScroll") : nil
@@ -101,8 +110,8 @@ enum ScreenshotMode {
         let customHolidays = demoCustomHolidays(for: lang, year: year, calendar: cal)
         customHolidays.forEach { context.insert($0) }
 
-        // 지난 휴가 — 올해 봄·여름에 몇 번 쉰 것처럼
-        for (month, weekOfMonth, days) in [(3, 2, 1), (5, 3, 2), (8, 2, 5)] {
+        // 지난 휴가 — 3월 하루, 6월 초 이틀 (8월 여름휴가는 '오늘' 뒤라 넣지 않는다)
+        for (month, weekOfMonth, days) in [(3, 2, 1), (6, 2, 2), (8, 2, 5)] {
             var c = DateComponents(year: year, month: month, weekday: 2, weekOfMonth: weekOfMonth)
             c.calendar = cal
             guard let monday = cal.date(from: c), monday < today,
@@ -174,3 +183,13 @@ enum ScreenshotMode {
         return (start, end)
     }
 }
+
+#if DEBUG
+/// 앱 안의 `Date()` 는 이것을 부른다(같은 모양이면 이 모듈 것이 Foundation 것을 가린다).
+/// 스크린샷 모드면 고정한 '오늘', 아니면 지금. 릴리즈 빌드엔 없다.
+extension Date {
+    init() {
+        self = ScreenshotMode.fixedNow ?? Date(timeIntervalSinceNow: 0)
+    }
+}
+#endif
