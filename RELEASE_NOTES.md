@@ -1,5 +1,182 @@
 # Goldweek 릴리즈 노트
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+금빛과 먹남색의 새 색을 입었어요
+설정에서 새 디자인을 미리 써 볼 수 있어요
+큰 글자에서도 글이 잘리지 않아요
+앱을 열 때 멈추던 문제를 고쳤어요
+
+### 앱스토어 (English)
+
+A new look in gold and ink blue
+Try the new design early from Settings
+Large text no longer gets cut off
+Fixed a freeze when opening the app
+
+### 앱스토어 (Deutsch)
+
+Neuer Look in Gold und Tintenblau
+Neues Design vorab in den Einstellungen
+Großer Text wird nicht mehr gekürzt
+Hänger beim Öffnen der App behoben
+
+### 앱스토어 (Español)
+
+Nuevo aspecto en dorado y azul tinta
+Prueba el nuevo diseño desde Ajustes
+El texto grande ya no se corta
+Corregido un bloqueo al abrir la app
+
+### 앱스토어 (Français)
+
+Un nouveau look or et bleu encre
+Essayez le nouveau design dans Réglages
+Le texte agrandi n’est plus coupé
+Blocage à l’ouverture de l’app corrigé
+
+### 앱스토어 (Italiano)
+
+Nuovo look in oro e blu inchiostro
+Prova il nuovo design dalle Impostazioni
+Il testo grande non viene più tagliato
+Risolto un blocco all’apertura dell’app
+
+### 앱스토어 (日本語)
+
+金色と墨藍の新しい配色になりました
+設定から新しいデザインを先に試せます
+文字を大きくしても途中で切れなくなりました
+起動時に固まる問題を修正しました
+
+### 앱스토어 (pt-BR)
+
+Novo visual em dourado e azul-tinta
+Teste o novo design nos Ajustes
+O texto grande não fica mais cortado
+Corrigido um travamento ao abrir o app
+
+### 앱스토어 (简体中文)
+
+换上金色与墨蓝的新配色
+可在设置中抢先体验新设计
+使用大字体时文字不再被截断
+修复了打开应用时卡住的问题
+
+### 앱스토어 (繁體中文)
+
+換上金色與墨藍的新配色
+可在設定中搶先體驗新設計
+使用大字體時文字不再被截斷
+修正了開啟 App 時卡住的問題
+
+### 앱스토어 (Русский)
+
+Новый облик в золоте и чернильно-синем
+Новый дизайн можно включить в Настройках
+Крупный текст больше не обрезается
+Исправлено зависание при запуске
+
+### 앱스토어 (Indonesia)
+
+Tampilan baru emas dan biru tinta
+Coba desain baru di Pengaturan
+Teks besar tidak lagi terpotong
+Memperbaiki macet saat membuka app
+
+### 앱스토어 (Nederlands)
+
+Nieuwe look in goud en inktblauw
+Test het nieuwe ontwerp via Instellingen
+Grote tekst wordt niet meer afgekapt
+Vastlopen bij het openen verholpen
+
+### 앱스토어 (Svenska)
+
+Nytt utseende i guld och bläckblått
+Prova den nya designen i Inställningar
+Stor text kapas inte längre
+Åtgärdade en frysning när appen öppnas
+
+### 앱스토어 (Norsk bokmål)
+
+Nytt utseende i gull og blekkblått
+Prøv det nye designet i Innstillinger
+Stor tekst blir ikke lenger kuttet
+Rettet en frysing når appen åpnes
+
+### 앱스토어 (Dansk)
+
+Nyt udseende i guld og blækblå
+Prøv det nye design i Indstillinger
+Stor tekst bliver ikke længere skåret af
+Rettede en frysning, når appen åbnes
+
+### 앱스토어 (Suomi)
+
+Uusi ilme: kulta ja musteensininen
+Kokeile uutta ulkoasua Asetuksista
+Suuri teksti ei enää katkea
+Korjattu jumiutuminen avattaessa
+
+### 앱스토어 (Polski)
+
+Nowy wygląd: złoto i atramentowy błękit
+Wypróbuj nowy wygląd w Ustawieniach
+Duży tekst nie jest już ucinany
+Naprawiono zawieszanie przy otwieraniu
+
+### 앱스토어 (Čeština)
+
+Nový vzhled ve zlaté a inkoustově modré
+Nový design si vyzkoušejte v Nastavení
+Velký text už se neořezává
+Opraveno zamrznutí při otevření aplikace
+
+### 앱스토어 (Ελληνικά)
+
+Νέα όψη σε χρυσό και μπλε του μελανιού
+Δοκιμάστε τη νέα σχεδίαση στις Ρυθμίσεις
+Το μεγάλο κείμενο δεν κόβεται πια
+Διορθώθηκε κόλλημα στο άνοιγμα
+
+### 앱스토어 (Türkçe)
+
+Altın ve mürekkep mavisiyle yeni görünüm
+Yeni tasarımı Ayarlar’dan şimdi deneyin
+Büyük yazılar artık kesilmiyor
+Açılışta donma sorunu giderildi
+
+### 앱스토어 (ไทย)
+
+โฉมใหม่ในสีทองและสีน้ำเงินหมึก
+ลองดีไซน์ใหม่ก่อนใครได้ในการตั้งค่า
+ตัวอักษรขนาดใหญ่ไม่ถูกตัดแล้ว
+แก้ปัญหาแอปค้างตอนเปิด
+
+### 앱스토어 (Tiếng Việt)
+
+Diện mạo mới với sắc vàng và xanh mực
+Dùng thử thiết kế mới trong Cài đặt
+Chữ cỡ lớn không còn bị cắt
+Sửa lỗi treo khi mở ứng dụng
+
+### 앱스토어 (en-GB)
+
+A new look in gold and ink blue
+Try the new design early from Settings
+Large text no longer gets cut off
+Fixed a freeze when opening the app
+
+### 앱스토어 (아랍어)
+
+مظهر جديد بالذهبي والأزرق الحبري
+جرّب التصميم الجديد مبكرًا من الإعدادات
+النص الكبير لم يعد يُقطع
+إصلاح تجمّد عند فتح التطبيق
+
 ## 2.4.10
 
 ### 앱스토어 (한국어, ko)
