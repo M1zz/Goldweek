@@ -20,7 +20,7 @@ final class LeaveCalculationTests: XCTestCase {
     /// 연차는 주말·공휴일을 차감하지 않으므로, 달력 일수로 잡으면 테스트를 도는 요일에 따라 결과가 바뀐다.
     private func makeDate(daysFromNow offset: Int) -> Date {
         let cal = Calendar.current
-        var d = cal.startOfDay(for: Date())
+        var d = cal.startOfDay(for: Date.now)
         if offset == 0 { return d }
         let step = offset > 0 ? 1 : -1
         var remaining = abs(offset)
@@ -614,7 +614,7 @@ final class LeaveCalculationTests: XCTestCase {
 
     // 비차감 레코드(병가·공가·보너스 등) 완료 일수 합산
     private func calcNonDeductingUsed(records: [LeaveRecord]) -> Double {
-        let today = Calendar.current.startOfDay(for: Date())
+        let today = Calendar.current.startOfDay(for: Date.now)
         return records.filter { record in
             guard !record.deductsFromAnnualLeave else { return false }
             return record.status == .used ||
@@ -665,7 +665,7 @@ final class LeaveCalculationTests: XCTestCase {
         }.reduce(0.0) { $0 + $1.effectiveLeaveDays }
         let annualRemaining = max(0, totalAnnual - committed)
         if includeBonusInStatus {
-            let now = Date()
+            let now = Date.now
             let remainingBonus = bonuses
                 .filter { !$0.isUsed && ($0.expirationDate == nil || $0.expirationDate! > now) }
                 .reduce(0.0) { $0 + $1.remainingDays }
@@ -684,7 +684,7 @@ final class LeaveCalculationTests: XCTestCase {
             guard record.deductsFromAnnualLeave else { return false }
             return record.status == .used || record.status == .planned
         }.reduce(0.0) { $0 + $1.effectiveLeaveDays }
-        let now = Date()
+        let now = Date.now
         let activeBonusLeave = bonuses
             .filter { !$0.isUsed && ($0.expirationDate == nil || $0.expirationDate! > now) }
             .reduce(0.0) { $0 + $1.remainingDays }
@@ -735,7 +735,7 @@ final class LeaveCalculationTests: XCTestCase {
     // DatePicker가 time component를 포함해도 (00:00:00이 아닌 경우) 올바른 날짜에 하이라이트돼야 함
     func testCalendarSync_RecordWithTimeComponent_CorrectDateHighlighted() {
         let cal = Calendar.current
-        // 오후 3시에 저장된 레코드 시뮬레이션 (DatePicker가 Date()로 초기화되는 경우)
+        // 오후 3시에 저장된 레코드 시뮬레이션 (DatePicker가 Date.now로 초기화되는 경우)
         let targetDate = makeDate(daysFromNow: 5)
         var components = cal.dateComponents([.year, .month, .day], from: targetDate)
         components.hour = 15
@@ -981,7 +981,7 @@ final class LeaveCalculationTests: XCTestCase {
     /// 지난 해 내역을 볼 때 올해 받은 보너스가 끼어들면 안 된다.
     func testBonusIsScopedToItsFiscalYear() {
         let calendar = Calendar.current
-        let thisYear = calendar.component(.year, from: Date())
+        let thisYear = calendar.component(.year, from: Date.now)
         let grantedNow = BonusLeave(days: 3, type: .compensatory)
         let summaryThisYear = LeaveUsageCalculator.summary(records: [], bonuses: [grantedNow],
                                                            year: thisYear, startMonth: 1)
@@ -2094,7 +2094,7 @@ final class BonusAndPhotoImportTests: XCTestCase {
     // 대체휴무 카테고리로 등록하고 보너스를 고르지 않아도, 메모가 비어 있어도 같은 유형 보너스에서 차감된다
     func testReconcile_LinksByCategoryWithoutNote() {
         let bonus = BonusLeave(days: 2, type: .compensatory)
-        let day = Calendar.current.startOfDay(for: Date())
+        let day = Calendar.current.startOfDay(for: Date.now)
         let rec = LeaveRecord(startDate: day, endDate: day, type: .compensatory, status: .planned, note: "", length: .half)
         BonusLeaveReconciler.reconcile(records: [rec], bonuses: [bonus])
         XCTAssertEqual(rec.bonusLeaveId, bonus.id)
@@ -2104,7 +2104,7 @@ final class BonusAndPhotoImportTests: XCTestCase {
     // 취소된 기록은 보너스를 쓰지 않은 것
     func testReconcile_IgnoresCancelled() {
         let bonus = BonusLeave(days: 1, type: .reward)
-        let day = Calendar.current.startOfDay(for: Date())
+        let day = Calendar.current.startOfDay(for: Date.now)
         let rec = LeaveRecord(startDate: day, endDate: day, type: .annual, status: .cancelled, bonusLeaveId: bonus.id)
         bonus.usedDays = 1; bonus.isUsed = true
         BonusLeaveReconciler.reconcile(records: [rec], bonuses: [bonus])
@@ -2827,7 +2827,7 @@ final class HolidayOverrideTests: XCTestCase {
         XCTAssertFalse(plain.contains("+"))
         HolidayOverrideStore.replace(with: [change(.add, "2027-04-07", at: 1_800_000_000)])
         XCTAssertEqual(HolidayOverrideStore.dataVersion, "\(plain)+1800000000")
-        XCTAssertEqual(LeaveRecord(startDate: Date(), endDate: Date()).holidayDataVersion, "\(plain)+1800000000")
+        XCTAssertEqual(LeaveRecord(startDate: Date.now, endDate: Date.now).holidayDataVersion, "\(plain)+1800000000")
     }
 }
 
@@ -2846,7 +2846,7 @@ final class OfficialScheduleFreshnessTests: XCTestCase {
     ]
 
     func testNextYearTablesAreFilledAfterAnnouncementSeason() {
-        let now = Calendar.app.dateComponents([.year, .month], from: Date())
+        let now = Calendar.app.dateComponents([.year, .month], from: Date.now)
         guard let year = now.year, let month = now.month else { return }
         for d in deadlines where month >= d.month {
             XCTAssertTrue(d.hasNextYear(year + 1), "\(d.name): \(year + 1)년 공식 날짜표가 없다 — 발표를 찾아 표에 더할 것")

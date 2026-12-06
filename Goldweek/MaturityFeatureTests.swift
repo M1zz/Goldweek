@@ -70,7 +70,7 @@ final class MaturityFeatureTests: XCTestCase {
     func testFirstPlanIsUpcomingAndAddable() throws {
         let profile = UserProfile(name: "", yearStartMonth: 1, totalAnnualLeave: 15)
         profile.country = .korea
-        let today = Calendar.app.startOfDay(for: Date())
+        let today = Calendar.app.startOfDay(for: Date.now)
         let plan = try XCTUnwrap(RecommendationEngine().nextHolidayPlan(for: profile, remainingLeave: 15, from: today))
         XCTAssertGreaterThanOrEqual(plan.startDate, today)
         XCTAssertGreaterThan(plan.requiredLeaveDays, 0)

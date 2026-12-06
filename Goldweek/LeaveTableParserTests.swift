@@ -76,7 +76,7 @@ final class LeaveTableParserTests: XCTestCase {
 
     func testBackfillLength_ignoresMultiDay() {
         // 다일 기간은 분수 표기가 있어도 건드리지 않는다
-        let start = calendar.startOfDay(for: Date())
+        let start = calendar.startOfDay(for: Date.now)
         let end = calendar.date(byAdding: .day, value: 2, to: start)!
         let record = LeaveRecord(startDate: start, endDate: end, type: .special, note: "특별휴가(1/2)")
         let changed = LeaveRecordMaintenance.backfillLengths(records: [record])
@@ -86,7 +86,7 @@ final class LeaveTableParserTests: XCTestCase {
 
     func testBackfillLength_ignoresPlainNote() {
         // 분수 표기 없는 기록은 그대로
-        let day = calendar.startOfDay(for: Date())
+        let day = calendar.startOfDay(for: Date.now)
         let record = LeaveRecord(startDate: day, endDate: day, type: .special, note: "자녀돌봄")
         let changed = LeaveRecordMaintenance.backfillLengths(records: [record])
         XCTAssertFalse(changed)

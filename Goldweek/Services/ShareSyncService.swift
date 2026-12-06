@@ -105,7 +105,9 @@ final class ShareSyncService {
     private(set) var lastSyncDate: Date?
     private(set) var isWorking = false
 
-    private let container: CKContainer
+    /// 처음 CloudKit 을 쓸 때 만든다. `shared` 는 ContentView.body 가 처음 그릴 때 불리는데,
+    /// 거기서 `CKContainer(identifier:)` 를 만들면 CloudKit 내부 잠금을 기다리다 scene-create 워치독에 죽었다 (2.3.0 · 2.4.0, 13건).
+    @ObservationIgnored private lazy var container = CKContainer(identifier: Self.containerIdentifier)
     private var privateDB: CKDatabase { container.privateCloudDatabase }
     private var sharedDB: CKDatabase { container.sharedCloudDatabase }
     private var zoneID: CKRecordZone.ID {
@@ -119,7 +121,6 @@ final class ShareSyncService {
     private var mirrorTask: Task<Void, Never>?
 
     private init() {
-        container = CKContainer(identifier: Self.containerIdentifier)
         isSharingActive = UserDefaults.standard.bool(forKey: Self.sharingEnabledKey)
     }
 

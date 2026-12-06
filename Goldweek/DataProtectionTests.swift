@@ -32,15 +32,15 @@ final class DataProtectionTests: XCTestCase {
         
         testLeaveRecords = [
             LeaveRecord(
-                startDate: Date(),
-                endDate: Calendar.current.date(byAdding: .day, value: 2, to: Date()) ?? Date(),
+                startDate: Date.now,
+                endDate: Calendar.current.date(byAdding: .day, value: 2, to: Date.now) ?? Date.now,
                 type: .annual,
                 status: .planned,
                 note: "테스트 연차"
             ),
             LeaveRecord(
-                startDate: Calendar.current.date(byAdding: .day, value: 30, to: Date()) ?? Date(),
-                endDate: Calendar.current.date(byAdding: .day, value: 30, to: Date()) ?? Date(),
+                startDate: Calendar.current.date(byAdding: .day, value: 30, to: Date.now) ?? Date.now,
+                endDate: Calendar.current.date(byAdding: .day, value: 30, to: Date.now) ?? Date.now,
                 type: .half,
                 status: .planned,
                 note: "테스트 반차"
@@ -52,7 +52,7 @@ final class DataProtectionTests: XCTestCase {
                 days: 1.0,
                 type: .compensatory,
                 reason: "대체휴무 테스트",
-                grantedDate: Date()
+                grantedDate: Date.now
             )
         ]
     }
@@ -282,8 +282,8 @@ extension DataProtectionTests {
         // Test with larger dataset
         let largeLeaveRecords = Array(0..<100).map { index in
             LeaveRecord(
-                startDate: Calendar.current.date(byAdding: .day, value: index, to: Date()) ?? Date(),
-                endDate: Calendar.current.date(byAdding: .day, value: index + 1, to: Date()) ?? Date(),
+                startDate: Calendar.current.date(byAdding: .day, value: index, to: Date.now) ?? Date.now,
+                endDate: Calendar.current.date(byAdding: .day, value: index + 1, to: Date.now) ?? Date.now,
                 type: .annual,
                 status: .planned,
                 note: "연차 \(index)"
@@ -314,8 +314,8 @@ extension DataProtectionTests {
     func testRestorePerformance() {
         let largeLeaveRecords = Array(0..<100).map { index in
             LeaveRecord(
-                startDate: Calendar.current.date(byAdding: .day, value: index, to: Date()) ?? Date(),
-                endDate: Calendar.current.date(byAdding: .day, value: index + 1, to: Date()) ?? Date(),
+                startDate: Calendar.current.date(byAdding: .day, value: index, to: Date.now) ?? Date.now,
+                endDate: Calendar.current.date(byAdding: .day, value: index + 1, to: Date.now) ?? Date.now,
                 type: .annual,
                 status: .planned,
                 note: "연차 \(index)"

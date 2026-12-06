@@ -17,7 +17,7 @@ final class UsageInsightsTests: XCTestCase {
         UsageReportingService.EventSample(
             name: name,
             installID: install,
-            date: Calendar.current.date(byAdding: .day, value: -daysAgo, to: Date())!
+            date: Calendar.current.date(byAdding: .day, value: -daysAgo, to: Date.now)!
         )
     }
 
