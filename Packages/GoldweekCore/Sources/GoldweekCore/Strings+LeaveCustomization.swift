@@ -487,6 +487,36 @@ extension Strings {
 // MARK: - 종류별 합계 · 연간 한도 · 요일별 근무 시간 · 종류 순서 (이탈리아 피드백 2차)
 
 extension Strings {
+    /// 탭 막대에 서는 종류별 합계의 짧은 이름 — 탭 한 칸에 들어가야 한다
+    public static var tabTotals: String {
+        switch LanguageManager.shared.currentLanguage {
+        case .korean: return "합계"
+        case .english: return "Totals"
+        case .swedish: return "Totalt"
+        case .norwegian: return "Totalt"
+        case .danish: return "I alt"
+        case .finnish: return "Yhteensä"
+        case .polish: return "Razem"
+        case .czech: return "Celkem"
+        case .greek: return "Σύνολα"
+        case .turkish: return "Toplam"
+        case .russian: return "Итого"
+        case .indonesian: return "Total"
+        case .thai: return "ยอดรวม"
+        case .vietnamese: return "Tổng"
+        case .arabic: return "الإجمالي"
+        case .dutch: return "Totalen"
+        case .japanese: return "合計"
+        case .chinese: return "合计"
+        case .german: return "Summen"
+        case .french: return "Totaux"
+        case .spanish: return "Totales"
+        case .italian: return "Totali"
+        case .portuguese: return "Totais"
+        case .chineseTraditional: return "合計"
+        }
+    }
+
     /// 종류별 합계 — 휴가 종류마다 쓴 날·시간 (이탈리아 피드백)
     public static var statsByKindTitle: String {
         switch LanguageManager.shared.currentLanguage {

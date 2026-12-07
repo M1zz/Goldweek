@@ -145,8 +145,12 @@ struct FoldFamilyResult: View {
 
 enum FoldTabs {
     /// 펼쳤을 때 고르는 쪽 판 바닥에 서는 칸. 현황(0)은 늘 오른쪽 판에 있으므로 빠진다.
-    static func items(showsFamily: Bool) -> [FoldTabBar<Int>.Item] {
-        var items: [FoldTabBar<Int>.Item] = [.init(value: 1, title: Strings.tabCalendar, symbol: "calendar")]
+    static func items(showsFamily: Bool, showsTotals: Bool) -> [FoldTabBar<Int>.Item] {
+        var items: [FoldTabBar<Int>.Item] = []
+        if showsTotals {
+            items.append(.init(value: 4, title: Strings.tabTotals, symbol: LeaveKindTotalsTab.symbol))
+        }
+        items.append(.init(value: 1, title: Strings.tabCalendar, symbol: "calendar"))
         if showsFamily {
             items.append(.init(value: 2, title: Strings.tabFamily, symbol: "person.2.fill"))
         }

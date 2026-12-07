@@ -476,11 +476,15 @@ struct MainTabView: View {
         !ShareSyncService.shared.sharedSchedules.isEmpty
     }
 
+    // 휴가 종류를 직접 만들어 쓰는 사람에게만 합계 탭 표시 (이탈리아 피드백: 탭 막대에서 바로)
+    @Query private var customLeaveTypes: [CustomLeaveType]
+    private var hasLeaveKinds: Bool { !customLeaveTypes.isEmpty }
+
     var body: some View {
         // Mac 처럼 넓으면 탭 대신 "캘린더 + 현황 대시보드" 두 칸 화면
         // (아이폰 Pro Max 가로도 regular 라서 기기 종류까지 본다)
         if LayoutMode.isLargeScreen(horizontalSizeClass) {
-            WideMainView(profile: profile, hasSharedSchedules: hasSharedSchedules)
+            WideMainView(profile: profile, hasSharedSchedules: hasSharedSchedules, hasLeaveKinds: hasLeaveKinds)
         } else {
             compactTabs
         }
@@ -494,6 +498,15 @@ struct MainTabView: View {
                     Text(Strings.tabHome)
                 }
                 .tag(0)
+
+            if hasLeaveKinds {
+                FoldTab(profile: profile) { LeaveKindTotalsTab(profile: profile) }
+                    .tabItem {
+                        Image(systemName: LeaveKindTotalsTab.symbol)
+                        Text(Strings.tabTotals)
+                    }
+                    .tag(4)
+            }
 
             // 아이폰 듀오를 펴면 왼쪽(세로면 아래)에 이 탭, 오른쪽(위)에 현황이 선다 (→ Views/FoldPanes.swift).
             // 접혀 있거나 보통 아이폰이면 `FoldTab` 은 이 탭만 그린다 — 지금 화면 그대로.
@@ -523,12 +536,15 @@ struct MainTabView: View {
         // 앱 색(먹남색, 어두운 모드에서는 금빛)은 AccentColor 에셋 하나
         .tint(AppTheme.Colors.brand)
         // 펴면 시스템 탭바 대신 고르는 쪽 판 바닥에 막대가 선다. 현황은 늘 오른쪽 판에 있다.
-        .foldTabBar(items: FoldTabs.items(showsFamily: hasSharedSchedules),
+        .foldTabBar(items: FoldTabs.items(showsFamily: hasSharedSchedules, showsTotals: hasLeaveKinds),
                     selected: selectedTab == 0 ? 1 : selectedTab) { selectedTab = $0 }
         .foldHomeTabRedirect(selectedTab: $selectedTab)
         // 가족 탭을 보던 중 공유가 모두 사라지면 탭이 없어져 화면이 하얗게 빈다
         .onChange(of: hasSharedSchedules, initial: true) { _, hasShared in
             if !hasShared && selectedTab == 2 { selectedTab = 0 }
+        }
+        .onChange(of: hasLeaveKinds, initial: true) { _, hasKinds in
+            if !hasKinds && selectedTab == 4 { selectedTab = 0 }
         }
         // 창 크기로 접힘을 재서 아래로 흘린다. 시트 · 알림창도 접힌 선을 비킨다 (LeeoKit Fold).
         .foldAware()
@@ -550,10 +566,12 @@ enum LayoutMode {
 struct WideMainView: View {
     @Bindable var profile: UserProfile
     let hasSharedSchedules: Bool
+    let hasLeaveKinds: Bool
 
     /// 두 칸 화면엔 설정 탭이 없다 — 스크린샷 모드에서 설정(탭 3)을 찍을 땐 시트로 열어 둔다
     @State private var showingSettings = ScreenshotMode.initialTab == 3
     @State private var showingFamily = false
+    @State private var showingTotals = false
 
     /// 오른쪽 대시보드 폭 — 현황 카드가 아이폰 폭과 비슷할 때 가장 읽기 좋다
     private let dashboardWidth: CGFloat = 400
@@ -569,7 +587,8 @@ struct WideMainView: View {
             HomeView(
                 profile: profile,
                 onOpenSettings: { showingSettings = true },
-                onOpenFamily: hasSharedSchedules ? { showingFamily = true } : nil
+                onOpenFamily: hasSharedSchedules ? { showingFamily = true } : nil,
+                onOpenTotals: hasLeaveKinds ? { showingTotals = true } : nil
             )
             .frame(width: dashboardWidth)
             .background(AppTheme.Colors.paper)
@@ -580,6 +599,10 @@ struct WideMainView: View {
         }
         .sheet(isPresented: $showingFamily) {
             FamilyView(profile: profile, showsCloseButton: true)
+                .frame(minWidth: 540, minHeight: 640)
+        }
+        .sheet(isPresented: $showingTotals) {
+            LeaveKindTotalsTab(profile: profile, showsCloseButton: true)
                 .frame(minWidth: 540, minHeight: 640)
         }
         .onAppear(perform: applyMacWindowMinimumSize)

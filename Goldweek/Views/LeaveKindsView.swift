@@ -427,6 +427,32 @@ struct LeaveKindEditor: View {
 
 // MARK: - 종류별 합계 (이탈리아 피드백: 휴가 종류마다 쓴 날·시간과 남은 한도)
 
+/// 탭 막대에서 바로 여는 종류별 합계 — 올해 것. 지난 해는 휴가 내역에서 연도를 골라 본다.
+/// 휴가 종류를 직접 만든 사람에게만 선다(`MainTabView`). 연차만 쓰는 사람의 탭 막대는 그대로다.
+struct LeaveKindTotalsTab: View {
+    @Bindable var profile: UserProfile
+    /// 넓은 화면에서는 시트로 열리므로 닫기 단추가 선다
+    var showsCloseButton = false
+    @Environment(\.dismiss) private var dismiss
+
+    static let symbol = "chart.bar.doc.horizontal.fill"
+
+    var body: some View {
+        NavigationStack {
+            LeaveKindStatsView(year: LeaveUsageCalculator.fiscalYear(for: Date(), startMonth: profile.yearStart),
+                               startMonth: profile.yearStart)
+                .toolbar {
+                    if showsCloseButton {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(Strings.close) { dismiss() }
+                                .keyboardShortcut(.cancelAction)
+                        }
+                    }
+                }
+        }
+    }
+}
+
 /// 한 해 동안 휴가 종류마다 쓴 양 — 사용 · 예정 · (한도가 있으면) 남음
 struct LeaveKindStatsView: View {
     let year: Int

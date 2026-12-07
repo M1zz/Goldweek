@@ -16,6 +16,7 @@ struct HomeView: View {
     /// 넓은 화면(iPad·Mac)에서는 탭바가 없어 설정·가족 일정을 여기 상단 버튼으로 연다
     var onOpenSettings: (() -> Void)? = nil
     var onOpenFamily: (() -> Void)? = nil
+    var onOpenTotals: (() -> Void)? = nil
     @Query(sort: \LeaveRecord.startDate) private var leaveRecords: [LeaveRecord]
     @Environment(\.modelContext) private var modelContext
 
@@ -427,6 +428,14 @@ struct HomeView: View {
                         }
                         .popoverTip(AppTips.photoImport)
                         .accessibilityLabel(Text(Strings.homeMoreActions))
+                    }
+                }
+                if let onOpenTotals {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(action: onOpenTotals) {
+                            Image(systemName: LeaveKindTotalsTab.symbol)
+                        }
+                        .accessibilityLabel(Text(Strings.statsByKindTitle))
                     }
                 }
                 if let onOpenFamily {
