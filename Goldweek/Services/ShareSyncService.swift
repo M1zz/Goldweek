@@ -107,7 +107,19 @@ final class ShareSyncService {
 
     /// 처음 CloudKit 을 쓸 때 만든다. `shared` 는 ContentView.body 가 처음 그릴 때 불리는데,
     /// 거기서 `CKContainer(identifier:)` 를 만들면 CloudKit 내부 잠금을 기다리다 scene-create 워치독에 죽었다 (2.3.0 · 2.4.0, 13건).
-    @ObservationIgnored private lazy var container = CKContainer(identifier: Self.containerIdentifier)
+    /// 시작 직후 첫 확인(`updateAccountStatus`)은 메인 밖에서 만든다 — 메인에서 만들면 그 잠금을 기다리는 동안 화면이 멈춘다.
+    @ObservationIgnored private var madeContainer: CKContainer?
+    private var container: CKContainer {
+        if let madeContainer { return madeContainer }
+        let made = CKContainer(identifier: Self.containerIdentifier)
+        madeContainer = made
+        return made
+    }
+    private func prepareContainer() async {
+        guard madeContainer == nil else { return }
+        let made = await Task.detached(priority: .utility) { CKContainer(identifier: Self.containerIdentifier) }.value
+        if madeContainer == nil { madeContainer = made }
+    }
     private var privateDB: CKDatabase { container.privateCloudDatabase }
     private var sharedDB: CKDatabase { container.sharedCloudDatabase }
     private var zoneID: CKRecordZone.ID {
@@ -152,6 +164,7 @@ final class ShareSyncService {
 
     // MARK: - 계정
     func updateAccountStatus() async {
+        await prepareContainer()
         do {
             let status = try await container.accountStatus()
             accountAvailable = (status == .available)
