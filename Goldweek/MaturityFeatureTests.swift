@@ -524,4 +524,20 @@ final class CulturalFestivalTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - Siri
+
+    /// Siri 로 고르는 길이가 앱의 휴가 길이와 같은 뜻이고, 하루 비율도 같다.
+    func testSiriLeaveLengthMapsToAppLength() {
+        XCTAssertEqual(LeaveLengthAppEnum.full.length, .full)
+        XCTAssertEqual(LeaveLengthAppEnum.half.length.fraction, 0.5)
+        XCTAssertEqual(LeaveLengthAppEnum.quarter.length.fraction, 0.25)
+    }
+
+    /// Siri 가 읽는 일수 — 정수는 소수점 없이, 반차는 한 자리까지.
+    func testSiriDayCountFormatting() {
+        XCTAssertFalse(GoldweekLeaves.days(3).contains { !$0.isNumber })
+        XCTAssertEqual(GoldweekLeaves.days(3), 3.formatted())
+        XCTAssertEqual(GoldweekLeaves.days(2.5), 2.5.formatted(.number.precision(.fractionLength(1))))
+    }
 }

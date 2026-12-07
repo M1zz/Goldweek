@@ -147,26 +147,67 @@ struct OpenLeaveSheet: ViewModifier {
     }
 }
 
+// MARK: - Siri 가 묻고 답하는 일
+
+/// Siri 가 읽어 주는 실패 이유
+enum GoldweekIntentError: Error, CustomLocalizedStringResourceConvertible {
+    case noProfile
+    case noPlan
+    case noHoliday
+    case nextYearLocked
+    case notEnoughLeave(String)
+    case dayOff
+
+    var localizedStringResource: LocalizedStringResource {
+        switch self {
+        case .noProfile:
+            LocalizedStringResource("먼저 앱에서 연차를 설정해 주세요.", comment: "Siri: no profile yet")
+        case .noPlan:
+            LocalizedStringResource("남은 연차로 잡을 수 있는 연휴를 찾지 못했어요.", comment: "Siri: no holiday plan found")
+        case .noHoliday:
+            LocalizedStringResource("다가오는 공휴일을 찾지 못했어요.", comment: "Siri: no upcoming holiday")
+        case .nextYearLocked:
+            LocalizedStringResource("내년 연휴 추천은 유료 버전에서 볼 수 있어요.", comment: "Siri: next-year recommendations need the paid version")
+        case .notEnoughLeave(let days):
+            LocalizedStringResource("연차가 \(days)일밖에 남지 않아 기록하지 못했어요.", comment: "Siri: not enough leave to log. Argument is the remaining days")
+        case .dayOff:
+            LocalizedStringResource("그날은 쉬는 날이라 연차를 쓰지 않아도 돼요.", comment: "Siri: the chosen date is already a day off")
+        }
+    }
+}
+
+extension GoldweekLeaves {
+    /// 홈 화면 현황 카드와 같은 계산 (HomeView)
+    static func remaining(_ records: [LeaveRecord], _ profile: UserProfile) -> Double {
+        LeaveUsageCalculator
+            .currentSummary(records: records, startMonth: profile.yearStart, annualGrant: profile.totalAnnualLeave)
+            .remaining(annualGrant: profile.totalAnnualLeave, includingBonus: false)
+    }
+
+    static func days(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...1)))
+    }
+}
+
 struct RemainingLeaveIntent: AppIntent {
     static let title = LocalizedStringResource("남은 연차", comment: "Siri: how many annual leave days are left")
     static let description = IntentDescription(
         LocalizedStringResource("올해 남은 연차를 알려 줍니다.", comment: "Siri: remaining leave description")
     )
+    static let authenticationPolicy = IntentAuthenticationPolicy.requiresAuthentication
 
     @Dependency private var container: ModelContainer
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        let context = ModelContext(container)
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<Double> & ProvidesDialog {
+        let context = container.mainContext
         guard let profile = try? context.fetch(FetchDescriptor<UserProfile>()).first else {
-            return .result(dialog: IntentDialog(LocalizedStringResource("먼저 앱에서 연차를 설정해 주세요.", comment: "Siri: no profile yet")))
+            throw GoldweekIntentError.noProfile
         }
-        let records = (try? context.fetch(FetchDescriptor<LeaveRecord>())) ?? []
-        // 홈 화면과 같은 계산 (HomeView)
-        let remaining = LeaveUsageCalculator
-            .currentSummary(records: records, startMonth: profile.yearStart, annualGrant: profile.totalAnnualLeave)
-            .remaining(annualGrant: profile.totalAnnualLeave, includingBonus: false)
-        let days = remaining.formatted(.number.precision(.fractionLength(0...1)))
-        return .result(dialog: IntentDialog(LocalizedStringResource("올해 연차가 \(days)일 남았어요.", comment: "Siri: remaining leave. Argument is the number of days")))
+        let remaining = GoldweekLeaves.remaining((try? context.fetch(FetchDescriptor<LeaveRecord>())) ?? [], profile)
+        let days = GoldweekLeaves.days(remaining)
+        return .result(value: remaining,
+                       dialog: IntentDialog(LocalizedStringResource("올해 연차가 \(days)일 남았어요.", comment: "Siri: remaining leave. Argument is the number of days")))
     }
 }
 
@@ -178,9 +219,9 @@ struct NextHolidayIntent: AppIntent {
 
     @Dependency private var container: ModelContainer
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        let context = ModelContext(container)
-        let country = (try? context.fetch(FetchDescriptor<UserProfile>()).first)?.country ?? .korea
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<Date> & ProvidesDialog {
+        let country = (try? container.mainContext.fetch(FetchDescriptor<UserProfile>()).first)?.country ?? .korea
         let calendar = Calendar.app
         let today = calendar.startOfDay(for: .now)
         let year = calendar.component(.year, from: today)
@@ -189,19 +230,175 @@ struct NextHolidayIntent: AppIntent {
             .filter { $0.date >= today }
             .sorted { $0.date < $1.date }
         guard let next = upcoming.first else {
-            return .result(dialog: IntentDialog(LocalizedStringResource("다가오는 공휴일을 찾지 못했어요.", comment: "Siri: no upcoming holiday")))
+            throw GoldweekIntentError.noHoliday
         }
         let days = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: next.date)).day ?? 0
         let date = next.date.formatted(.dateTime.month().day().weekday())
         if days == 0 {
-            return .result(dialog: IntentDialog(LocalizedStringResource("오늘이 \(next.name)이에요.", comment: "Siri: today is the holiday. Argument is the holiday name")))
+            return .result(value: next.date,
+                           dialog: IntentDialog(LocalizedStringResource("오늘이 \(next.name)이에요.", comment: "Siri: today is the holiday. Argument is the holiday name")))
         }
-        return .result(dialog: IntentDialog(LocalizedStringResource("다음 공휴일은 \(date) \(next.name), \(days)일 남았어요.", comment: "Siri: next holiday. Arguments: date, name, days left")))
+        return .result(value: next.date,
+                       dialog: IntentDialog(LocalizedStringResource("다음 공휴일은 \(date) \(next.name), \(days)일 남았어요.", comment: "Siri: next holiday. Arguments: date, name, days left")))
+    }
+}
+
+/// "다음 연휴에 연차 며칠 쓰면 며칠 쉬어?" — 홈 화면 첫 추천과 같은 계산(`nextHolidayPlan`).
+/// 돌려주는 값은 연휴 첫날이라, 단축어에서 캘린더 일정 만들기로 바로 넘길 수 있다.
+struct NextBreakPlanIntent: AppIntent {
+    static let title = LocalizedStringResource("다음 연휴 계획", comment: "Siri: how much leave to take for the next long break")
+    static let description = IntentDescription(
+        LocalizedStringResource("남은 연차로 잡을 수 있는 가장 가까운 연휴와, 연차 며칠로 며칠 쉬는지 알려 줍니다.", comment: "Siri: next break plan description")
+    )
+    static let authenticationPolicy = IntentAuthenticationPolicy.requiresAuthentication
+
+    @Parameter(title: LocalizedStringResource("기준 날짜", comment: "Siri: look for breaks starting from this date"),
+               description: LocalizedStringResource("이 날짜 뒤의 연휴를 찾습니다. 비우면 오늘부터 찾습니다.", comment: "Siri: from-date parameter description"))
+    var from: Date?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$from) 뒤의 다음 연휴")
+    }
+
+    @Dependency private var container: ModelContainer
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<Date> & ProvidesDialog {
+        let context = container.mainContext
+        guard let profile = try? context.fetch(FetchDescriptor<UserProfile>()).first else {
+            throw GoldweekIntentError.noProfile
+        }
+        let records = (try? context.fetch(FetchDescriptor<LeaveRecord>())) ?? []
+        let start = max(from ?? .now, .now)
+        guard let plan = RecommendationEngine().nextHolidayPlan(
+            for: profile, remainingLeave: GoldweekLeaves.remaining(records, profile), from: start) else {
+            throw GoldweekIntentError.noPlan
+        }
+        // 추천 화면에서 내년 추천은 유료다 — Siri 도 같은 선을 지킨다
+        let calendar = Calendar.app
+        if !ProManager.shared.isPro,
+           calendar.component(.year, from: plan.startDate) > calendar.component(.year, from: .now) {
+            throw GoldweekIntentError.nextYearLocked
+        }
+        let leave = GoldweekLeaves.days(plan.requiredLeaveDays)
+        let range = "\(plan.startDate.formatted(.dateTime.month().day())) ~ \(plan.endDate.formatted(.dateTime.month().day()))"
+        let total = plan.totalDaysOff
+        return .result(value: plan.startDate,
+                       dialog: IntentDialog(LocalizedStringResource("\(range)에 연차 \(leave)일을 쓰면 \(total)일 쉴 수 있어요.", comment: "Siri: next break plan. Arguments: date range, leave days to use, total days off")))
+    }
+}
+
+/// 연차를 쓰는 길이 — 앱의 `LeaveLength` 중 Siri 로 말하기 쉬운 셋
+enum LeaveLengthAppEnum: String, AppEnum {
+    case full, half, quarter
+
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("휴가 길이", comment: "Siri: how long the leave is (full day, half day, quarter day)")
+    )
+    static let caseDisplayRepresentations: [LeaveLengthAppEnum: DisplayRepresentation] = [
+        .full: DisplayRepresentation(title: LocalizedStringResource("연차", comment: "Siri: a full day of annual leave")),
+        .half: DisplayRepresentation(title: LocalizedStringResource("반차", comment: "Siri: a half day of leave")),
+        .quarter: DisplayRepresentation(title: LocalizedStringResource("반반차", comment: "Siri: a quarter day of leave")),
+    ]
+
+    var length: LeaveLength {
+        switch self {
+        case .full: .full
+        case .half: .half
+        case .quarter: .quarter
+        }
+    }
+}
+
+/// 연차 하루(또는 반차 · 반반차)를 기록한다. 앱의 등록 화면과 같은 규칙으로 남은 연차를 넘지 않게 막는다.
+struct LogLeaveIntent: AppIntent {
+    static let title = LocalizedStringResource("연차 기록", comment: "Siri: log a day of annual leave")
+    static let description = IntentDescription(
+        LocalizedStringResource("하루 연차나 반차를 기록하고 남은 연차를 알려 줍니다.", comment: "Siri: log leave description")
+    )
+    static let authenticationPolicy = IntentAuthenticationPolicy.requiresAuthentication
+
+    @Parameter(title: LocalizedStringResource("날짜", comment: "Siri: the day of leave"),
+               requestValueDialog: IntentDialog(LocalizedStringResource("언제 쉬시나요?", comment: "Siri: ask which day to log")))
+    var date: Date
+
+    @Parameter(title: LocalizedStringResource("휴가 길이", comment: "Siri: how long the leave is (full day, half day, quarter day)"),
+               default: .full)
+    var length: LeaveLengthAppEnum
+
+    @Parameter(title: LocalizedStringResource("메모", comment: "Siri: optional note for the leave"))
+    var note: String?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$date)에 \(\.$length) 기록") {
+            \.$note
+        }
+    }
+
+    @Dependency private var container: ModelContainer
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<LeaveEntity> & ProvidesDialog {
+        let context = container.mainContext
+        guard let profile = try? context.fetch(FetchDescriptor<UserProfile>()).first else {
+            throw GoldweekIntentError.noProfile
+        }
+        let calendar = Calendar.app
+        let day = calendar.startOfDay(for: date)
+        let records = (try? context.fetch(FetchDescriptor<LeaveRecord>())) ?? []
+        let record = LeaveRecord(startDate: day, endDate: day, type: .annual,
+                                 status: day < calendar.startOfDay(for: .now) ? .used : .planned,
+                                 note: note ?? "", length: length.length)
+        let used = record.effectiveLeaveDays
+        guard used > 0 else { throw GoldweekIntentError.dayOff }
+        // 등록 화면(AddLeaveView.addDisabledReason)과 같은 한도 — 그 해의 연차를 넘지 않는다
+        if profile.userType != .leisure {
+            let available = LeaveUsageCalculator.availableAnnual(on: day, records: records,
+                                                                 annualGrant: profile.totalAnnualLeave,
+                                                                 startMonth: profile.yearStart)
+            guard available >= used else { throw GoldweekIntentError.notEnoughLeave(GoldweekLeaves.days(available)) }
+        }
+        context.insert(record)
+        do {
+            try context.save()
+        } catch {
+            context.delete(record)
+            throw error
+        }
+        let bonuses = ((try? context.fetch(FetchDescriptor<BonusLeave>())) ?? []).filter { !$0.isUsed }
+        if BonusLeaveReconciler.reconcile(records: records + [record], bonuses: bonuses) {
+            try? context.save()
+        }
+        UsageReportingService.record(event: "leave_added_siri")
+        let remaining = GoldweekLeaves.days(GoldweekLeaves.remaining(records + [record], profile))
+        let when = day.formatted(.dateTime.month().day().weekday())
+        return .result(value: LeaveEntity(record),
+                       dialog: IntentDialog(LocalizedStringResource("\(when) 휴가를 기록했어요. 올해 연차가 \(remaining)일 남았어요.", comment: "Siri: leave logged. Arguments: date, remaining days")))
     }
 }
 
 struct GoldweekShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: NextBreakPlanIntent(),
+            phrases: [
+                "Plan my next long weekend in \(.applicationName)",
+                "How much leave for the next break in \(.applicationName)",
+                "Next long break in \(.applicationName)"
+            ],
+            shortTitle: "Next Break Plan",
+            systemImageName: "sparkles"
+        )
+        AppShortcut(
+            intent: LogLeaveIntent(),
+            phrases: [
+                "Log \(\.$length) in \(.applicationName)",
+                "Log a day off in \(.applicationName)",
+                "Take a day off in \(.applicationName)"
+            ],
+            shortTitle: "Log Leave",
+            systemImageName: "calendar.badge.plus"
+        )
         AppShortcut(
             intent: RemainingLeaveIntent(),
             phrases: [
