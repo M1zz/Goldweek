@@ -1,5 +1,182 @@
 # Goldweek 릴리즈 노트
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+직접 만든 휴가 종류의 합계 탭이 생겼어요
+Siri에게 다음 연휴 계획을 물어보세요
+Siri로 연차를 바로 기록할 수 있어요
+공유 일정에서 앱이 꺼지던 문제를 고쳤어요
+
+### 앱스토어 (English)
+
+A Totals tab for your own leave types
+Ask Siri to plan your next long weekend
+Log leave with Siri in a moment
+Fixed a crash with shared schedules
+
+### 앱스토어 (Deutsch)
+
+Neuer Tab Summen für eigene Urlaubsarten
+Frag Siri nach dem nächsten Brückentag
+Urlaub direkt mit Siri eintragen
+Absturz bei geteilten Plänen behoben
+
+### 앱스토어 (Español)
+
+Nueva pestaña Totales para tus permisos
+Pide a Siri que planee tu próximo puente
+Registra vacaciones con Siri al instante
+Corregido un cierre al compartir planes
+
+### 앱스토어 (Français)
+
+Un onglet Totaux pour vos types de congé
+Demandez à Siri votre prochain pont
+Notez un congé avec Siri en un instant
+Plantage des plannings partagés corrigé
+
+### 앱스토어 (Italiano)
+
+Nuova scheda Totali per i tuoi permessi
+Chiedi a Siri di pianificare il ponte
+Registra le ferie con Siri in un attimo
+Risolto un arresto con i piani condivisi
+
+### 앱스토어 (日本語)
+
+自分で作った休暇の種類の合計タブを追加
+Siriに次の連休の計画を聞けます
+Siriで休暇をすぐ記録できます
+共有予定でアプリが落ちる問題を修正
+
+### 앱스토어 (pt-BR)
+
+Nova aba Totais para seus tipos de folga
+Peça à Siri um plano para o feriado
+Registre folgas com a Siri na hora
+Corrigida uma falha ao compartilhar
+
+### 앱스토어 (简体中文)
+
+自定义假期类型有了合计标签页
+可以让 Siri 规划下一个小长假
+用 Siri 马上记录休假
+修复了共享日程导致的闪退
+
+### 앱스토어 (繁體中文)
+
+自訂假別有了合計分頁
+可以請 Siri 規劃下一個連假
+用 Siri 馬上記錄休假
+修正共享行程造成的閃退
+
+### 앱스토어 (Русский)
+
+Новая вкладка Итого для ваших отпусков
+Спросите Siri о плане на праздники
+Записывайте отпуск через Siri
+Исправлен сбой с общими графиками
+
+### 앱스토어 (Indonesia)
+
+Tab Total baru untuk jenis cuti Anda
+Minta Siri merencanakan libur berikutnya
+Catat cuti lewat Siri dalam sekejap
+Perbaikan aplikasi tertutup sendiri
+
+### 앱스토어 (Nederlands)
+
+Tabblad Totalen voor je eigen verlof
+Vraag Siri je volgende lange weekend
+Noteer verlof direct met Siri
+Crash bij gedeelde roosters opgelost
+
+### 앱스토어 (Svenska)
+
+Ny flik Totalt för dina ledighetstyper
+Be Siri planera din nästa långhelg
+Registrera ledighet direkt med Siri
+Åtgärdade en krasch med delade scheman
+
+### 앱스토어 (Norsk bokmål)
+
+Ny fane Totalt for dine ferietyper
+Be Siri planlegge neste langhelg
+Registrer ferie rett fra Siri
+Rettet en krasj med delte kalendere
+
+### 앱스토어 (Dansk)
+
+Ny fane I alt til dine egne ferietyper
+Bed Siri planlægge næste lange weekend
+Registrer ferie direkte med Siri
+Rettede et nedbrud med delte planer
+
+### 앱스토어 (Suomi)
+
+Yhteensä välilehti omille lomatyypeille
+Pyydä Siriä suunnittelemaan tuleva loma
+Kirjaa loma suoraan Sirillä
+Korjattu jaettujen lomien kaatuminen
+
+### 앱스토어 (Polski)
+
+Nowa karta Razem dla Twoich typów urlopu
+Poproś Siri o plan na długi weekend
+Zapisuj urlop od razu przez Siri
+Naprawiono błąd udostępnianych planów
+
+### 앱스토어 (Čeština)
+
+Nová karta Celkem pro vaše druhy volna
+Požádejte Siri o plán na příští volno
+Zapište dovolenou rovnou přes Siri
+Opraven pád u sdílených plánů
+
+### 앱스토어 (Ελληνικά)
+
+Νέα καρτέλα Σύνολα για τα είδη άδειας
+Ζητήστε από το Siri πλάνο για την αργία
+Καταγράψτε άδεια αμέσως με το Siri
+Διορθώθηκε σφάλμα στα κοινόχρηστα πλάνα
+
+### 앱스토어 (Türkçe)
+
+İzin türleriniz için yeni Toplam sekmesi
+Siri'den sonraki tatil planını isteyin
+Siri ile izninizi hemen kaydedin
+Paylaşılan planlardaki çökme giderildi
+
+### 앱스토어 (ไทย)
+
+แท็บยอดรวมใหม่สำหรับประเภทการลาของคุณ
+ให้ Siri วางแผนวันหยุดยาวครั้งถัดไป
+บันทึกวันลาผ่าน Siri ได้ทันที
+แก้ปัญหาแอปปิดเองในตารางที่แชร์
+
+### 앱스토어 (Tiếng Việt)
+
+Thẻ Tổng mới cho các loại nghỉ của bạn
+Nhờ Siri lên kế hoạch kỳ nghỉ tới
+Ghi ngày nghỉ ngay bằng Siri
+Đã sửa lỗi thoát ứng dụng ở lịch chia sẻ
+
+### 앱스토어 (en-GB)
+
+A Totals tab for your own leave types
+Ask Siri to plan your next long weekend
+Log leave with Siri in a moment
+Fixed a crash with shared schedules
+
+### 앱스토어 (아랍어)
+
+تبويب الإجمالي الجديد لأنواع إجازاتك
+اطلب من Siri خطة العطلة القادمة
+سجّل إجازتك فورًا عبر Siri
+إصلاح توقف التطبيق مع الجداول المشتركة
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
