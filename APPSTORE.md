@@ -70,7 +70,7 @@ Turn holidays into long breaks
 
 ### 키워드
 
-weekend,leave,annual,optimizer,maximize,timeoff,sick,federal,getaway,accrual,bridge,off,planner,paid
+weekend,leave,planner,off,time,days,day,public,bank,paid,annual,optimizer,calculator,federal,timeoff
 
 ### 프로모션 텍스트
 
@@ -340,7 +340,7 @@ Goldweek - 有給・連休プランナー
 
 ### 키워드
 
-年休,シルバーウィーク,お盆休み,三連休,飛び石,振替休日,休暇計画,代休,有給休暇,休日,祝日カレンダー,夏休み,GW,年末年始,有休,休暇,休暇管理,半休,旅行計画,祝日,ゴールデンウィーク
+年休,シルバーウィーク,お盆休み,三連休,飛び石,振替休日,休暇計画,代休,有給休暇,有給管理,有給計算,休暇カレンダー,年末年始休み,長期休暇,大型連休,有給消化,冬休み,半休,ゴールデンウィーク
 
 ### 프로모션 텍스트
 
