@@ -260,10 +260,15 @@ final class LeaveCalculationTests: XCTestCase {
             LeaveRecord(startDate: future2, endDate: future2, type: .half, status: .planned),  // 예정 0.5
         ]
 
-        let homeUsed    = calcActualUsed(records: records)
-        let homePlanned = calcPlannedLeave(records: records)
-        let histUsed    = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
-        let histPlanned = calcHistoryTotalPlanned(records: records, yearStartMonth: 1)
+        // 날짜는 오늘에서 영업일로 ±3주 안이다. 연도 시작을 1월로 두면 12월 말에 돌릴 때 예정 휴가가
+        // 다음 해로 넘어가 합계가 달라진다. 오늘이 연차 연도 한가운데 오도록 시작 달을 고른다.
+        let todayMonth = Calendar.current.component(.month, from: Date.now)
+        let startMonth = (todayMonth + 5) % 12 + 1
+        let summary     = LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: startMonth))
+        let homeUsed    = summary.annualUsed
+        let homePlanned = summary.annualPlanned
+        let histUsed    = calcHistoryTotalUsed(records: records, yearStartMonth: startMonth)
+        let histPlanned = calcHistoryTotalPlanned(records: records, yearStartMonth: startMonth)
 
         XCTAssertEqual(homeUsed, histUsed,
                        "현황(완료)과 내역(totalUsed)이 일치해야 함: \(homeUsed) != \(histUsed)")
