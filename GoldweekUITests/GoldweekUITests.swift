@@ -75,9 +75,9 @@ final class GoldweekUITests: XCTestCase {
         app.buttons["Previous month"].tap()
         attachScreenshot(app, "past-empty")
 
-        // 지난달의 고를 수 있는 날 두 개를 누른다 (날짜 칸의 이름은 "Thursday, October 1, 2026")
-        let monthName = Calendar(identifier: .gregorian).date(byAdding: .month, value: -1, to: Date())
-            .map { $0.formatted(.dateTime.month(.wide).locale(Locale(identifier: "en_US"))) } ?? ""
+        // 지난달의 고를 수 있는 날 두 개를 누른다 (날짜 칸의 이름은 "Friday, May 1, 2026").
+        // 스크린샷 모드는 앱의 '오늘' 을 2026-06-17 로 고정한다(ScreenshotMode.fixedNow) — 지난달은 늘 5월이다.
+        let monthName = "May"
         let days = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", " \(monthName) "))
             .allElementsBoundByIndex.filter { $0.isEnabled }
         XCTAssertGreaterThanOrEqual(days.count, 2, "지난달에 고를 수 있는 날이 있어야 한다")
@@ -114,10 +114,11 @@ final class GoldweekUITests: XCTestCase {
             // ViewThatFits 안의 글자 — 현황 카드 범례("Used 8 days" · "Planned 4 days" · "Left 8 days")와
             // 다음 휴가("in 19 days · Dec 23") — 는 글자 스타일(.footnote · .title3)이라 크기를 따라 커지지만,
             // ViewThatFits 가 가로 · 세로 두 벌을 재는 탓에 점검이 "크기가 안 바뀐다" 로 잘못 본다.
+            // "현황에 모아 볼까요?" 카드의 두 단추(Show · No thanks, HomeOfferCard)도 같은 ViewThatFits 안의 .body 글자다.
             // 이 글자들은 낱말 사이가 줄바꿈 없는 공백(U+00A0)이라 보통 공백으로 바꿔 견준다.
             if issue.auditType == .dynamicType,
                let label = issue.element?.label.replacingOccurrences(of: "\u{00A0}", with: " "),
-               ["Used ", "Planned ", "Left ", "in ", "Today"].contains(where: label.hasPrefix) {
+               ["Used ", "Planned ", "Left ", "in ", "Today", "Show", "No thanks"].contains(where: label.hasPrefix) {
                 return true
             }
             // 그 밖에 걸러내는 것은 '거의 통과(nearly passed)' 한 대비 하나뿐이다.
