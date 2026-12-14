@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "commit": "ce93089",
+  "verdict": "needs-human",
+  "passed": 0,
+  "failed": 0,
+  "bugs": [],
+  "notChecked": [
+    "막힘: GoldweekUITests 가 폴더를 저절로 따라가지 않는 보통 그룹이라 GoldweekUITests/QA/ 의 시험이 빌드에 안 잡힘 — 프로젝트 설정을 고쳐야 함",
+    "핵심 기능 끝까지",
+    "데이터 저장(강제 종료 뒤 다시 켜기)",
+    "다국어 ko · en-US",
+    "버튼",
+    "다국어 나머지 23개 언어(이번 실행 범위 밖)"
+  ],
+  "suspects": [],
+  "device": "돌리지 못함 (정해진 기기: iPhone 16 Plus 실기기 00008140-001143310113001C)",
+  "locales": [],
+  "failures": []
+}
