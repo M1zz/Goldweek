@@ -342,83 +342,85 @@ struct SettingsView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showingBonusLeaveSheet) {
-                AddBonusLeaveSheet(
-                    bonusDays: $bonusDays,
-                    bonusType: $bonusType,
-                    bonusReason: $bonusReason,
-                    hasExpiration: $hasExpiration,
-                    expirationDate: $expirationDate,
-                    onSave: saveBonusLeave
-                )
-            }
-            .sheet(item: $editingBonus) { bonus in
-                EditBonusLeaveSheet(bonus: bonus)
-            }
-            .sheet(isPresented: $showingPaywall, onDismiss: { paywallProductID = nil }) {
-                PaywallView(initialProductID: paywallProductID)
-            }
-            .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
-            .sheet(isPresented: $showingGraduation) { GraduationSheet() }
-            .sheet(isPresented: $showingCalendarImport) {
-                CalendarImportSheet(existingRecords: Array(leaveRecords))
-            }
-            .sheet(isPresented: $showingPhotoImport) {
-                PhotoImportSheet()
-            }
-            .sheet(isPresented: $showingTutorial) {
-                TutorialView()
-            }
-            .sheet(isPresented: $showingWhatsNew) {
-                WhatsNewView { showingWhatsNew = false }
-            }
-            .sheet(isPresented: $showingOnboardingReplay) {
-                // 다시 볼 때는 프로필을 새로 만들지 않고 기존 값을 갱신한다(OnboardingView 안에서 처리)
-                OnboardingView(isOnboardingComplete: Binding(
-                    get: { false },
-                    set: { if $0 { showingOnboardingReplay = false } }
-                ))
-            }
-            .alert(Strings.helpResetTips, isPresented: $showingTipsResetNotice) {
-                Button(Strings.confirm, role: .cancel) { }
-            } message: {
-                Text(Strings.helpResetTipsDone)
-            }
-            .alert(Strings.resetDataTitle, isPresented: $showingResetAlert) {
-                Button(Strings.cancel, role: .cancel) { }
-                Button(Strings.reset, role: .destructive) {
-                    resetData()
-                }
-            } message: {
-                Text(Strings.resetDataMessage)
-            }
-            .alert(Strings.backup, isPresented: $showingBackupAlert) {
-                Button(Strings.confirm, role: .cancel) { }
-            } message: {
-                Text(backupAlertMessage)
-            }
-            .alert(Strings.restoreConfirmTitle, isPresented: $showingRestoreConfirm) {
-                Button(Strings.cancel, role: .cancel) { }
-                Button(Strings.restore, role: .destructive) {
-                    Task { await performRestore() }
-                }
-            } message: {
-                Text(Strings.restoreConfirmMessage)
-            }
-            .alert(Strings.deleteBonusLeaveTitle, isPresented: $showingBonusDeleteConfirm) {
-                Button(Strings.cancel, role: .cancel) { pendingBonusDeleteOffsets = nil }
-                Button(Strings.delete, role: .destructive) { performDeleteBonusLeave() }
-            } message: {
-                Text(Strings.deleteBonusLeaveConfirm)
-            }
-            .alert(Strings.alert, isPresented: $showingRestoreResult) {
-                Button(Strings.confirm, role: .cancel) { }
-            } message: {
-                Text(restoreResultMessage)
-            }
             .task {
                 await checkLastBackup()
             }
+        }
+        // 확인 창 · 시트는 NavigationStack 바깥에 둔다 — 안쪽 첫 화면(Form)에 달면 데이터 관리처럼
+        // 밀어 넣은 안쪽 화면에서 띄울 때 그 첫 화면이 창에 없어 아무것도 안 뜬다(초기화 · 복원 확인이 그랬다).
+        .sheet(isPresented: $showingBonusLeaveSheet) {
+            AddBonusLeaveSheet(
+                bonusDays: $bonusDays,
+                bonusType: $bonusType,
+                bonusReason: $bonusReason,
+                hasExpiration: $hasExpiration,
+                expirationDate: $expirationDate,
+                onSave: saveBonusLeave
+            )
+        }
+        .sheet(item: $editingBonus) { bonus in
+            EditBonusLeaveSheet(bonus: bonus)
+        }
+        .sheet(isPresented: $showingPaywall, onDismiss: { paywallProductID = nil }) {
+            PaywallView(initialProductID: paywallProductID)
+        }
+        .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
+        .sheet(isPresented: $showingGraduation) { GraduationSheet() }
+        .sheet(isPresented: $showingCalendarImport) {
+            CalendarImportSheet(existingRecords: Array(leaveRecords))
+        }
+        .sheet(isPresented: $showingPhotoImport) {
+            PhotoImportSheet()
+        }
+        .sheet(isPresented: $showingTutorial) {
+            TutorialView()
+        }
+        .sheet(isPresented: $showingWhatsNew) {
+            WhatsNewView { showingWhatsNew = false }
+        }
+        .sheet(isPresented: $showingOnboardingReplay) {
+            // 다시 볼 때는 프로필을 새로 만들지 않고 기존 값을 갱신한다(OnboardingView 안에서 처리)
+            OnboardingView(isOnboardingComplete: Binding(
+                get: { false },
+                set: { if $0 { showingOnboardingReplay = false } }
+            ))
+        }
+        .alert(Strings.helpResetTips, isPresented: $showingTipsResetNotice) {
+            Button(Strings.confirm, role: .cancel) { }
+        } message: {
+            Text(Strings.helpResetTipsDone)
+        }
+        .alert(Strings.resetDataTitle, isPresented: $showingResetAlert) {
+            Button(Strings.cancel, role: .cancel) { }
+            Button(Strings.reset, role: .destructive) {
+                resetData()
+            }
+        } message: {
+            Text(Strings.resetDataMessage)
+        }
+        .alert(Strings.backup, isPresented: $showingBackupAlert) {
+            Button(Strings.confirm, role: .cancel) { }
+        } message: {
+            Text(backupAlertMessage)
+        }
+        .alert(Strings.restoreConfirmTitle, isPresented: $showingRestoreConfirm) {
+            Button(Strings.cancel, role: .cancel) { }
+            Button(Strings.restore, role: .destructive) {
+                Task { await performRestore() }
+            }
+        } message: {
+            Text(Strings.restoreConfirmMessage)
+        }
+        .alert(Strings.deleteBonusLeaveTitle, isPresented: $showingBonusDeleteConfirm) {
+            Button(Strings.cancel, role: .cancel) { pendingBonusDeleteOffsets = nil }
+            Button(Strings.delete, role: .destructive) { performDeleteBonusLeave() }
+        } message: {
+            Text(Strings.deleteBonusLeaveConfirm)
+        }
+        .alert(Strings.alert, isPresented: $showingRestoreResult) {
+            Button(Strings.confirm, role: .cancel) { }
+        } message: {
+            Text(restoreResultMessage)
         }
         // 넓은 화면에서는 설정이 시트로 떠 있어 메인 화면의 축하가 가려진다 — 여기서도 같은 축하를 띄운다.
         .leeoCelebrations(appName: GoldweekSpec.displayName)
