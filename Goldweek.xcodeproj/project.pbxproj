@@ -20,20 +20,15 @@
 		7742C50334E3AD7E821C6C62 /* LaunchSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894561BA0757CA4397D4F482 /* LaunchSafety.swift */; };
 		7CE684CE43F66CEBB9E32BA0 /* ProBenefitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5188D6069DFBC27D689B2866 /* ProBenefitsView.swift */; };
 		822C36ACF4633F97AA71D066 /* GoldweekIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B652F693B74D9614C6A46C4 /* GoldweekIntents.swift */; };
-		C7A1D0E12F5B000100AA0001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9C2035672F29933E00AF1279 /* Localizable.xcstrings */; };
 		9C2035682F29933E00AF1279 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9C2035672F29933E00AF1279 /* Localizable.xcstrings */; };
 		9C5397B92F4E825600905CF0 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C5397B82F4E825600905CF0 /* ReviewManager.swift */; };
 		9C61C0042EDD629400BC5930 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9C61C0032EDD629400BC5930 /* WidgetKit.framework */; };
 		9C61C0062EDD629400BC5930 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9C61C0052EDD629400BC5930 /* SwiftUI.framework */; };
-		9C61C0172EDD629600BC5930 /* widgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9C61C0012EDD629400BC5930 /* widgetExtension.appex */; platformFilters = (
-				ios,
-				maccatalyst,
-			); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9C61C0172EDD629600BC5930 /* widgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9C61C0012EDD629400BC5930 /* widgetExtension.appex */; platformFilters = (ios, maccatalyst, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9CA11B8BA50188BC875C430D /* LeaveKindsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA3B5BBD68F2C9CD75F7A10A /* LeaveKindsView.swift */; };
 		A1000001 /* GoldweekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* GoldweekApp.swift */; };
 		A1000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* ContentView.swift */; };
 		A1000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2000003 /* Assets.xcassets */; };
-		C7A1D0E12F5B000100AA0002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C7A1D0E12F5B000100AA0003 /* AppIcon.icon */; };
 		A1000004 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000004 /* Models.swift */; };
 		A1000005 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000005 /* HomeView.swift */; };
 		A1000006 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000006 /* CalendarView.swift */; };
@@ -59,7 +54,6 @@
 		A1000032 /* ProManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000032 /* ProManager.swift */; };
 		A1000033 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000033 /* CalendarService.swift */; };
 		A1000034 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000034 /* PaywallView.swift */; };
-		A1000400 /* PaywallShowcaseArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000400 /* PaywallShowcaseArt.swift */; };
 		A1000035 /* HolidayManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000035 /* HolidayManagementView.swift */; };
 		A1000036 /* LeaveCalculationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000036 /* LeaveCalculationTests.swift */; };
 		A1000040 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2000040 /* InfoPlist.xcstrings */; };
@@ -82,6 +76,7 @@
 		A1000098 /* DayOffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000098 /* DayOffCalendar.swift */; };
 		A1000099 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000099 /* ScreenshotMode.swift */; };
 		A10000W1 /* WorldHolidays.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000W1 /* WorldHolidays.swift */; };
+		A1000400 /* PaywallShowcaseArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000400 /* PaywallShowcaseArt.swift */; };
 		A3FFEA928086F8B5A2792749 /* MaturityFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5905F2D583D5738917370D03 /* MaturityFeatureTests.swift */; };
 		B1000001 /* GoldweekSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000001 /* GoldweekSpec.swift */; };
 		B1000002 /* UsageReportingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000002 /* UsageReportingService.swift */; };
@@ -90,11 +85,13 @@
 		B1000005 /* UsageInsightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000005 /* UsageInsightsTests.swift */; };
 		B1000006 /* CrashReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000006 /* CrashReportsView.swift */; };
 		B1000010 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = B1000011 /* LeeoKit */; };
-		C1000010 /* GoldweekCore in Frameworks */ = {isa = PBXBuildFile; productRef = C1000011 /* GoldweekCore */; };
 		B1000020 /* LeaveUsageCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000020 /* LeaveUsageCalculator.swift */; };
 		B1000021 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000021 /* TutorialView.swift */; };
 		BF28326CF828E830D60A580A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47F0004AF8483A83DDDF01B5 /* Foundation.framework */; };
+		C1000010 /* GoldweekCore in Frameworks */ = {isa = PBXBuildFile; productRef = C1000011 /* GoldweekCore */; };
 		C1D0A11E5E1D4A7B9F000001 /* HolidayOverrides.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D0A11E5E1D4A7B9F000002 /* HolidayOverrides.swift */; };
+		C7A1D0E12F5B000100AA0001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9C2035672F29933E00AF1279 /* Localizable.xcstrings */; };
+		C7A1D0E12F5B000100AA0002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C7A1D0E12F5B000100AA0003 /* AppIcon.icon */; };
 		FA11A0032F0C4D2E00A1B001 /* FamilyAnniversaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11A0042F0C4D2E00A1B001 /* FamilyAnniversaryView.swift */; };
 		FA11A0052F0C4D2E00A1B001 /* FamilyTogetherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11A0062F0C4D2E00A1B001 /* FamilyTogetherView.swift */; };
 /* End PBXBuildFile section */
@@ -159,7 +156,6 @@
 		A2000001 /* GoldweekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldweekApp.swift; sourceTree = "<group>"; };
 		A2000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A2000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C7A1D0E12F5B000100AA0003 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		A2000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		A2000005 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		A2000006 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
@@ -185,7 +181,6 @@
 		A2000032 /* ProManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProManager.swift; sourceTree = "<group>"; };
 		A2000033 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
 		A2000034 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
-		A2000400 /* PaywallShowcaseArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallShowcaseArt.swift; sourceTree = "<group>"; };
 		A2000035 /* HolidayManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayManagementView.swift; sourceTree = "<group>"; };
 		A2000036 /* LeaveCalculationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaveCalculationTests.swift; sourceTree = "<group>"; };
 		A2000037 /* GoldweekTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GoldweekTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -209,6 +204,7 @@
 		A2000098 /* DayOffCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOffCalendar.swift; sourceTree = "<group>"; };
 		A2000099 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		A20000W1 /* WorldHolidays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldHolidays.swift; sourceTree = "<group>"; };
+		A2000400 /* PaywallShowcaseArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallShowcaseArt.swift; sourceTree = "<group>"; };
 		B2000001 /* GoldweekSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldweekSpec.swift; sourceTree = "<group>"; };
 		B2000002 /* UsageReportingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageReportingService.swift; sourceTree = "<group>"; };
 		B2000003 /* UsageInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageInsights.swift; sourceTree = "<group>"; };
@@ -220,6 +216,7 @@
 		B2000030 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		B8BD92084C0B9068BED80207 /* FoldPanes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoldPanes.swift; sourceTree = "<group>"; };
 		C1D0A11E5E1D4A7B9F000002 /* HolidayOverrides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayOverrides.swift; sourceTree = "<group>"; };
+		C7A1D0E12F5B000100AA0003 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		D79243653112DBACB8C8953B /* LeaveKinds.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LeaveKinds.swift; sourceTree = "<group>"; };
 		DA3B5BBD68F2C9CD75F7A10A /* LeaveKindsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LeaveKindsView.swift; sourceTree = "<group>"; };
 		E7C71484ED28E6076A53EB73 /* CalendarOverview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarOverview.swift; sourceTree = "<group>"; };
@@ -241,6 +238,13 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		4C75550B832BD47A9F107146 /* GoldweekUITests/QA */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = GoldweekUITests/QA;
+			sourceTree = "<group>";
+		};
 		9C61C0072EDD629400BC5930 /* widget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -322,6 +326,7 @@
 				A4000002 /* Products */,
 				FC75AD399E5271075A9EFD84 /* GoldweekUITests */,
 				54AFE1A202355C31964C529E /* AppShortcuts.xcstrings */,
+				4C75550B832BD47A9F107146 /* GoldweekUITests/QA */,
 			);
 			sourceTree = "<group>";
 		};
@@ -486,6 +491,9 @@
 			dependencies = (
 				1A1F94D809C9672F55F78821 /* PBXTargetDependency */,
 			);
+			fileSystemSynchronizedGroups = (
+				4C75550B832BD47A9F107146 /* GoldweekUITests/QA */,
+			);
 			name = GoldweekUITests;
 			productName = GoldweekUITests;
 			productReference = 8E9BD27D3793DB137E69D54C /* GoldweekUITests.xctest */;
@@ -605,7 +613,7 @@
 			mainGroup = A4000000;
 			packageReferences = (
 				B1000012 /* XCRemoteSwiftPackageReference "LeeoKit" */,
-				C1000012 /* XCLocalSwiftPackageReference "Packages/GoldweekCore" */,
+				C1000012 /* XCLocalSwiftPackageReference "GoldweekCore" */,
 			);
 			productRefGroup = A4000002 /* Products */;
 			projectDirPath = "";
@@ -1177,7 +1185,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		C1000012 /* XCLocalSwiftPackageReference "Packages/GoldweekCore" */ = {
+		C1000012 /* XCLocalSwiftPackageReference "GoldweekCore" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/GoldweekCore;
 		};
