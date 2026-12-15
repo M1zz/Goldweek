@@ -238,7 +238,14 @@ final class MaturityFeatureTests: XCTestCase {
         XCTAssertEqual(tips.productIDs, ProManager.tipProductIDs)
         // Plus 선물은 플러스 평생을 연다. 묶음 열쇠가 Pro 선물(번들 ID)과 겹치면 두 등급의 코드가 섞인다.
         let plusGift = try XCTUnwrap(paywall.moreGifts.first)
-        XCTAssertEqual(paywall.moreGifts.count, 1)
+        XCTAssertEqual(paywall.moreGifts.count, 5)
+        // 구독 선물 넷: 같은 기간의 구독을 열고, 산 사람에게는 아무것도 열지 않는다.
+        for sub in paywall.moreGifts.dropFirst() {
+            XCTAssertNotEqual(sub.term, .lifetime, sub.productID)
+            XCTAssertTrue(paywall.productIDs.contains(sub.grantsProductID), sub.productID)
+            XCTAssertFalse(paywall.entitlementIDs.contains(sub.productID), sub.productID)
+            XCTAssertEqual(ProManager.tier(of: sub.productID), .free, sub.productID)
+        }
         XCTAssertEqual(plusGift.productID, ProManager.plusGiftProductID)
         XCTAssertEqual(plusGift.grantsProductID, ProManager.plusLifetimeProductID)
         XCTAssertEqual(ProManager.tier(of: plusGift.grantsProductID), .plus)

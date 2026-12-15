@@ -68,7 +68,12 @@ enum GoldweekSpec: LeeoAppSpec {
                 sellsGifts: true,
                 tierName: "Plus",
                 poolKey: "com.Ysoup.LeaveWise#\(ProManager.plusLifetimeProductID)"
-            )],
+            )] + ProManager.subscriptionGifts.map {
+                // 구독 선물(플러스 · 프로 × 1개월 · 1년). 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+                LeeoGiftConfig(productID: $0.giftID, grantsProductID: $0.grantsID,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: $0.tier, term: $0.term)
+            },
             // 팁(응원). 이미 다 가진 사람이 더 내고 싶을 때. 아무것도 열지 않는 소모성 상품이다.
             // ⚠️ 이것도 productIDs · entitlementIDs 에 넣지 않는다(사전 점검 `tip.sellsPro`).
             tipJar: LeeoTipJarConfig(productIDs: ProManager.tipProductIDs,

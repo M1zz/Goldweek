@@ -1633,8 +1633,8 @@ struct GiftPageView: View {
                 LeeoGiftRedeemView<GoldweekSpec>(gift: gift, onContactSupport: { showingSupport = true })
             } else {
                 // "고마운 사람에게 이 좋은 경험을 선물하세요" — 보낼 등급을 고르고 선물하기 한 번(LeeoKit `LeeoGiftPickerView`).
-                // 줄은 싼 것(Plus)부터, 처음 골라 둔 것은 가장 높은 등급.
-                LeeoGiftPickerView<GoldweekSpec>(gifts: senders.reversed(), showsRedeemLink: Self.redeemGift(gifts) != nil,
+                // 줄은 싼 것부터(Plus 1개월 · 1년 · 평생, Pro 1개월 · 1년 · 평생), 처음 골라 둔 것은 맨 끝(Pro 평생).
+                LeeoGiftPickerView<GoldweekSpec>(gifts: GiftSendRow.ordered(senders), showsRedeemLink: Self.redeemGift(gifts) != nil,
                                                  onContactSupport: { showingSupport = true })
             }
         }
@@ -1655,6 +1655,15 @@ struct GiftPageView: View {
 private enum GiftSendRow {
     static func isShown(_ gift: LeeoGiftStore) -> Bool {
         gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty
+    }
+
+    /// 고르는 줄의 순서: Plus 가 먼저, 같은 등급 안에서는 1개월 · 1년 · 평생.
+    static func ordered(_ gifts: [LeeoGiftStore]) -> [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return gifts.sorted { rank($0) < rank($1) }
     }
 }
 
