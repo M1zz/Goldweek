@@ -122,6 +122,8 @@ struct LeaveRecordBackup: Codable {
     var bonusLeaveId: UUID? = nil
     /// 잡을 때의 공휴일 데이터 버전 — 2.4.2 부터
     var holidayDataVersion: String? = nil
+    /// 쉬려고 쓴 휴가인지 (직접 고른 값만) — 2026.51 부터
+    var isRestRaw: Bool? = nil
 }
 
 struct BonusLeaveBackup: Codable {
@@ -246,7 +248,8 @@ class BackupService {
                 durationMinutes: record.durationMinutes,
                 customTypeId: record.customTypeId,
                 bonusLeaveId: record.bonusLeaveId,
-                holidayDataVersion: record.holidayDataVersion
+                holidayDataVersion: record.holidayDataVersion,
+                isRestRaw: record.isRestRaw
             )
         }
 
@@ -451,6 +454,7 @@ class BackupService {
             )
             newRecord.lengthRaw = record.lengthRaw
             newRecord.holidayDataVersion = record.holidayDataVersion
+            newRecord.isRestRaw = record.isRestRaw
             modelContext.insert(newRecord)
         }
 

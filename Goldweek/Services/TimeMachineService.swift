@@ -436,6 +436,8 @@ struct TMLeaveData: Codable {
     let durationMinutes: Int?
     /// 직접 만든 휴가 종류
     let customTypeId: UUID?
+    /// 쉬려고 쓴 휴가인지 (직접 고른 값만) — 예전 스냅샷에는 없다
+    var isRestRaw: Bool? = nil
 
     init(from record: LeaveRecord) {
         self.id = record.id
@@ -449,6 +451,7 @@ struct TMLeaveData: Codable {
         self.lengthRaw = record.lengthRaw
         self.durationMinutes = record.durationMinutes
         self.customTypeId = record.customTypeId
+        self.isRestRaw = record.isRestRaw
     }
 
     func materialize() -> LeaveRecord {
@@ -465,6 +468,7 @@ struct TMLeaveData: Codable {
         )
         record.id = id
         record.lengthRaw = lengthRaw
+        record.isRestRaw = isRestRaw
         return record
     }
 }

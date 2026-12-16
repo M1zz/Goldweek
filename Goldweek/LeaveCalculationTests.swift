@@ -2088,6 +2088,62 @@ final class BurnoutHolidayRestTests: XCTestCase {
     }
 }
 
+// MARK: - 쉬려고 쓴 휴가만 휴식이다 (2026-12 피드백: 마지막 휴가일이 다르다)
+
+final class LeaveIsRestTests: XCTestCase {
+    private let cal = Calendar.current
+    /// 2026-11-10(화) — 앞뒤로 공휴일이 없는 평일
+    private let tue = Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 10))!
+
+    override func setUp() {
+        DayOffCalendar.shared.update(country: .korea, customHolidays: [], hiddenDates: [], breaks: [])
+    }
+
+    private func isRest(_ r: LeaveRecord) -> Bool {
+        BurnoutEngine.restBlocks(from: [r], around: tue).contains { cal.isDate($0.start, inSameDayAs: tue) }
+    }
+
+    func testDefaultsByKind() {
+        XCTAssertTrue(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .annual, status: .used)))
+        XCTAssertTrue(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .annual, status: .used, length: .half)))
+        XCTAssertTrue(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .compensatory, status: .used)), "대체휴무는 쉼")
+        XCTAssertTrue(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .special, status: .used)), "특별휴가는 쉼")
+        XCTAssertTrue(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .annual, status: .used, bonusLeaveId: UUID())), "보너스에서 뺀 연차도 쉼")
+        XCTAssertFalse(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .businessTrip, status: .used)), "출장은 쉼이 아니다")
+        XCTAssertFalse(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .sick, status: .used)))
+        XCTAssertFalse(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .official, status: .used)))
+        XCTAssertFalse(isRest(LeaveRecord(startDate: tue, endDate: tue, type: .annual, status: .used, length: .hours, durationMinutes: 120)), "시간 단위 휴가는 쉼이 아니다")
+    }
+
+    func testUserChoiceWins() {
+        let errand = LeaveRecord(startDate: tue, endDate: tue, type: .annual, status: .used)
+        errand.isRestRaw = false
+        XCTAssertFalse(isRest(errand), "볼일에 쓴 연차는 휴식에서 빠진다")
+        let sickRest = LeaveRecord(startDate: tue, endDate: tue, type: .sick, status: .used)
+        sickRest.isRestRaw = true
+        XCTAssertTrue(isRest(sickRest))
+    }
+
+    func testErrandLeaveDoesNotResetLastBreak() {
+        // 마지막 진짜 휴식은 한글날 연휴(10/11 끝). 11/10 볼일 연차는 세지 않는다 → 11/16 기준 36일
+        let errand = LeaveRecord(startDate: tue, endDate: tue, type: .annual, status: .used)
+        errand.isRestRaw = false
+        let today = cal.date(from: DateComponents(year: 2026, month: 11, day: 16))!
+        let a = BurnoutEngine().assess(breaks: BurnoutEngine.restBlocks(from: [errand], around: today), asOf: today)
+        XCTAssertEqual(a.daysSinceLastBreak, 36)
+    }
+
+    func testNextFireDateIsNearestTenAM() {
+        func at(_ h: Int) -> Date { Calendar.app.date(bySettingHour: h, minute: 0, second: 0, of: tue)! }
+        let morning = NotificationService.nextFireDate(after: at(8))
+        XCTAssertTrue(Calendar.app.isDate(morning, inSameDayAs: tue))
+        XCTAssertEqual(Calendar.app.component(.hour, from: morning), 10)
+        let noon = NotificationService.nextFireDate(after: at(12))
+        XCTAssertEqual(Calendar.app.dateComponents([.day], from: tue, to: Calendar.app.startOfDay(for: noon)).day, 1)
+        XCTAssertEqual(Calendar.app.component(.hour, from: noon), 10)
+    }
+}
+
 // MARK: - 보너스 차감 · 사진 가져오기 빠진 날 채우기
 
 final class BonusAndPhotoImportTests: XCTestCase {

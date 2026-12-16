@@ -338,7 +338,7 @@ struct BurnoutEngine {
 extension BurnoutEngine {
     /// 휴식 블록 — **실제로 연달아 쉰 날들**.
     ///
-    /// 기준점(anchor)은 휴가(연차 차감 휴가 + 출장 — 일상 루틴 이탈, 취소 제외)와 **평일에 걸린 공휴일**
+    /// 기준점(anchor)은 쉬려고 쓴 휴가(`LeaveRecord.isRest`, 취소 제외)와 **평일에 걸린 공휴일**
     /// (나라 공휴일 · 내 공휴일 · 내 방학)이다. 기준점에서 앞뒤로 붙은 주말·쉬는 날까지 이어 한 블록으로 묶는다.
     ///  · 금요일 공휴일 → 금·토·일 3일 휴식 (예전엔 공휴일을 아예 휴식으로 치지 않았다)
     ///  · 월~금 휴가 → 앞뒤 주말까지 9일 휴식
@@ -354,7 +354,7 @@ extension BurnoutEngine {
 
         // 1. 휴가 날 (같은 날 반차 두 번 등 겹쳐도 한 번)
         var leaveDays = Set<Date>()
-        for r in records where r.status != .cancelled && (r.deductsFromAnnualLeave || r.type == .businessTrip) {
+        for r in records where r.status != .cancelled && r.isRest {
             var d = day(r.startDate)
             let last = day(r.endDate)
             var guardrail = 0

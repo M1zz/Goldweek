@@ -679,6 +679,8 @@ struct EditLeaveSheet: View {
     @State private var durationMinutes: Int
     @State private var leaveStatus: LeaveStatus
     @State private var note: String
+    /// 쉬려고 쓴 휴가인지 — 직접 고른 값만 (nil 이면 종류·길이의 기본값)
+    @State private var isRestChoice: Bool?
     @State private var showingAlert = false
     @State private var alertMessage = ""
 
@@ -696,6 +698,7 @@ struct EditLeaveSheet: View {
         _durationMinutes = State(initialValue: record.durationMinutes ?? 120)
         _leaveStatus = State(initialValue: record.status)
         _note = State(initialValue: record.note)
+        _isRestChoice = State(initialValue: record.isRestRaw)
     }
 
     var originalLeaveDays: Double {
@@ -834,6 +837,15 @@ struct EditLeaveSheet: View {
                     }
                 }
 
+                // 쉬려고 쓴 휴가인지 — 휴식 알림의 "마지막 휴식" 에 쓰인다
+                Section {
+                    Toggle(Strings.leaveIsRestToggle, isOn: Binding(
+                        get: { isRestChoice ?? LeaveRecord.defaultIsRest(category: leaveType, length: length) },
+                        set: { isRestChoice = $0 }))
+                } footer: {
+                    Text(Strings.leaveIsRestFooter)
+                }
+
                 // 메모
                 Section(Strings.memo) {
                     TextField(Strings.leavePurpose, text: $note)
@@ -919,6 +931,7 @@ struct EditLeaveSheet: View {
         record.durationMinutes = length == .hours ? durationMinutes : nil
         record.status = leaveStatus
         record.note = note
+        record.isRestRaw = isRestChoice
 
         // 보너스 사용량은 기록 기준으로 다시 센다 — 일수 변경뿐 아니라 취소↔예정 전환도 반영된다
         BonusLeaveReconciler.reconcile(records: allLeaveRecords, bonuses: allBonusLeaves)

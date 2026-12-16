@@ -91,6 +91,24 @@ final class GoldweekUITests: XCTestCase {
         attachScreenshot(app, "past-saved")
     }
 
+    /// 휴가 넣기 > 자세히: "쉬려고 쓴 휴가" 토글이 있고, 출장을 고르면 꺼진다 (휴식 알림의 마지막 휴식)
+    @MainActor
+    func testLeaveIsRestToggle() throws {
+        let app = launchApp()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15))
+        app.buttons["Register Leave"].tap()
+        let more = app.buttons["Half Day, Type, Note"]
+        XCTAssertTrue(more.waitForExistence(timeout: 5), "빠른 추가에 자세히 단추가 있어야 한다")
+        more.tap()
+
+        let toggle = app.switches["Taken to rest"]
+        var swipes = 0
+        while !toggle.isHittable && swipes < 8 { app.swipeUp(); swipes += 1 }
+        XCTAssertTrue(toggle.isHittable, "휴가 양식에 쉬려고 쓴 휴가 토글이 있어야 한다")
+        XCTAssertEqual(toggle.value as? String, "1", "연차는 기본으로 쉼")
+        attachScreenshot(app, "rest-toggle")
+    }
+
     private func attachScreenshot(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name

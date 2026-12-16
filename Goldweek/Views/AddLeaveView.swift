@@ -312,6 +312,8 @@ struct LeaveRegistrationView: View {
     @State private var customType: CustomLeaveType?
     @Query(sort: \CustomLeaveType.createdAt) private var customLeaveTypes: [CustomLeaveType]
     @State private var note = ""
+    /// 쉬려고 쓴 휴가인지 — 사용자가 토글을 건드렸을 때만 값이 생긴다 (그 전엔 종류·길이의 기본값)
+    @State private var isRestChoice: Bool?
     @State private var showingAlert = false
     @State private var alertMessage = ""
     @State private var isSaving = false
@@ -743,6 +745,15 @@ struct LeaveRegistrationView: View {
                 }
             }
 
+            // 쉬려고 쓴 휴가인지 — 휴식 알림의 "마지막 휴식" 에 쓰인다
+            Section {
+                Toggle(Strings.leaveIsRestToggle, isOn: Binding(
+                    get: { isRestChoice ?? LeaveRecord.defaultIsRest(category: category, length: length) },
+                    set: { isRestChoice = $0 }))
+            } footer: {
+                Text(Strings.leaveIsRestFooter)
+            }
+
             // 메모
             Section(Strings.memoOptional) {
                 TextField(Strings.memoPlaceholder, text: $note)
@@ -873,6 +884,7 @@ struct LeaveRegistrationView: View {
             durationMinutes: length == .hours ? durationMinutes : nil,
             customTypeId: selectedBonusLeave == nil ? customType?.id : nil
         )
+        record.isRestRaw = isRestChoice
         modelContext.insert(record)
 
         // 보너스 연차 차감 (일반 연차는 레코드에서 자동 계산)

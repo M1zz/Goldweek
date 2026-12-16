@@ -19587,3 +19587,103 @@ extension Strings {
         }
     }
 }
+
+// MARK: - 쉬려고 쓴 휴가 (휴식 레이더)
+
+extension Strings {
+    /// 휴가 추가·수정 화면의 토글 — 켜져 있으면 휴식 알림이 이 휴가를 쉰 날로 센다
+    public static var leaveIsRestToggle: String {
+        switch lang {
+        case .korean: return "쉬려고 쓴 휴가"
+        case .english: return "Taken to rest"
+        case .swedish: return "Ledigt för att vila"
+        case .norwegian: return "Tatt fri for å hvile"
+        case .danish: return "Taget fri for at hvile"
+        case .finnish: return "Pidetty lepoa varten"
+        case .polish: return "Wolne na odpoczynek"
+        case .czech: return "Volno na odpočinek"
+        case .greek: return "Άδεια για ξεκούραση"
+        case .turkish: return "Dinlenmek için alındı"
+        case .russian: return "Чтобы отдохнуть"
+        case .indonesian: return "Diambil untuk istirahat"
+        case .thai: return "ลาเพื่อพักผ่อน"
+        case .vietnamese: return "Nghỉ để thư giãn"
+        case .arabic: return "إجازة للراحة"
+        case .dutch: return "Vrij genomen om uit te rusten"
+        case .japanese: return "休むための休暇"
+        case .chinese: return "用来休息的假"
+        case .german: return "Zum Erholen genommen"
+        case .french: return "Pris pour se reposer"
+        case .spanish: return "Para descansar"
+        case .italian: return "Preso per riposare"
+        case .portuguese: return "Tirado para descansar"
+        case .chineseTraditional: return "用來休息的假"
+        }
+    }
+
+    /// 토글 아래 설명
+    public static var leaveIsRestFooter: String {
+        switch lang {
+        case .korean: return "병원이나 이사처럼 볼일에 쓴 휴가라면 꺼 두세요. 휴식 알림이 이 날을 쉰 날로 치지 않아요."
+        case .english: return "Turn this off for leave used on errands, like a doctor's visit or a move. Rest reminders won't count it as a break."
+        case .swedish: return "Stäng av för ledighet du använt till ärenden, som läkarbesök eller flytt. Vilopåminnelser räknar den då inte som en paus."
+        case .norwegian: return "Slå av for fri brukt til ærender, som legebesøk eller flytting. Hvilevarslene teller det da ikke som en pause."
+        case .danish: return "Slå fra for fri brugt på ærinder, som lægebesøg eller flytning. Hvilepåmindelser tæller det så ikke som en pause."
+        case .finnish: return "Poista käytöstä, jos käytit vapaan asioiden hoitoon, kuten lääkärikäyntiin tai muuttoon. Lepomuistutukset eivät silloin laske sitä tauoksi."
+        case .polish: return "Wyłącz, jeśli wolne było na sprawy do załatwienia, np. lekarza czy przeprowadzkę. Przypomnienia o odpoczynku nie policzą go jako przerwy."
+        case .czech: return "Vypni u volna na vyřizování, třeba k lékaři nebo na stěhování. Připomínky odpočinku ho pak nebudou počítat jako pauzu."
+        case .greek: return "Απενεργοποίησέ το για άδεια που πήρες για υποχρεώσεις, όπως γιατρό ή μετακόμιση. Οι υπενθυμίσεις ξεκούρασης δεν θα τη μετρήσουν ως διάλειμμα."
+        case .turkish: return "Doktor ya da taşınma gibi işler için kullandığın izinlerde kapat. Dinlenme hatırlatıcıları bunu mola saymaz."
+        case .russian: return "Выключите, если брали выходной по делам — к врачу или на переезд. Напоминания об отдыхе не будут считать его отдыхом."
+        case .indonesian: return "Matikan untuk cuti yang dipakai mengurus keperluan, seperti ke dokter atau pindahan. Pengingat istirahat tidak akan menghitungnya sebagai istirahat."
+        case .thai: return "ปิดไว้ถ้าลาไปทำธุระ เช่น ไปหาหมอหรือย้ายบ้าน การแจ้งเตือนให้พักจะไม่นับวันนี้เป็นวันพัก"
+        case .vietnamese: return "Tắt nếu bạn nghỉ để lo việc riêng, như đi khám hay chuyển nhà. Nhắc nhở nghỉ ngơi sẽ không tính ngày này là ngày nghỉ."
+        case .arabic: return "أوقفه إذا استخدمت الإجازة لقضاء أمور مثل زيارة الطبيب أو الانتقال. لن تحسبها تذكيرات الراحة استراحة."
+        case .dutch: return "Zet dit uit voor verlof dat je aan klusjes besteedde, zoals een doktersbezoek of verhuizing. Rustherinneringen tellen het dan niet als pauze."
+        case .japanese: return "通院や引っ越しなど用事で使った休暇ならオフにしてください。休憩の通知がこの日を休んだ日として数えません。"
+        case .chinese: return "如果这天假是去看病、搬家等办事用的，请关闭。休息提醒不会把它算作休息。"
+        case .german: return "Schalte das aus, wenn du den Urlaub für Erledigungen wie Arzttermin oder Umzug genutzt hast. Erholungserinnerungen zählen ihn dann nicht als Pause."
+        case .french: return "Désactivez-le pour un congé pris pour des démarches, comme un rendez-vous médical ou un déménagement. Les rappels de repos ne le compteront pas comme une pause."
+        case .spanish: return "Desactívalo si usaste el día para trámites, como ir al médico o una mudanza. Los recordatorios de descanso no lo contarán como descanso."
+        case .italian: return "Disattivalo se hai usato il giorno per commissioni, come una visita medica o un trasloco. I promemoria di riposo non lo conteranno come pausa."
+        case .portuguese: return "Desative se usou a folga para resolver coisas, como ir ao médico ou uma mudança. Os lembretes de descanso não vão contar como pausa."
+        case .chineseTraditional: return "如果這天假是去看醫生、搬家等辦事用的，請關閉。休息提醒不會把它算作休息。"
+        }
+    }
+
+    /// 휴식 알림 부제 — "마지막 휴식 · 11월 3일"
+    public static func restRadarLastBreak(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: localeIdentifier)
+        f.setLocalizedDateFormatFromTemplate("MMMd")
+        let day = f.string(from: date)
+        let label: String
+        switch lang {
+        case .korean: label = "마지막 휴식"
+        case .english: label = "Last break"
+        case .swedish: label = "Senaste paus"
+        case .norwegian: label = "Siste pause"
+        case .danish: label = "Seneste pause"
+        case .finnish: label = "Viimeisin tauko"
+        case .polish: label = "Ostatnia przerwa"
+        case .czech: label = "Poslední pauza"
+        case .greek: label = "Τελευταίο διάλειμμα"
+        case .turkish: label = "Son mola"
+        case .russian: label = "Последний отдых"
+        case .indonesian: label = "Istirahat terakhir"
+        case .thai: label = "พักครั้งล่าสุด"
+        case .vietnamese: label = "Lần nghỉ gần nhất"
+        case .arabic: label = "آخر استراحة"
+        case .dutch: label = "Laatste pauze"
+        case .japanese: label = "前回の休み"
+        case .chinese: label = "上次休息"
+        case .german: label = "Letzte Pause"
+        case .french: label = "Dernière pause"
+        case .spanish: label = "Último descanso"
+        case .italian: label = "Ultima pausa"
+        case .portuguese: label = "Última pausa"
+        case .chineseTraditional: label = "上次休息"
+        }
+        return "\(label) · \(day)"
+    }
+}

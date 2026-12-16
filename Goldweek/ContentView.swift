@@ -193,6 +193,10 @@ struct ContentView: View {
                     .onChange(of: bonusLeaves.count) { _, _ in
                         updateWidget()
                     }
+                    // 휴가를 넣거나 고치면 예약된 휴식 알림도 바로 다시 맞춘다
+                    .onChange(of: restFingerprint) { _, _ in
+                        if !LaunchSafety.isSafeMode { refreshRestRadar(profile: profile) }
+                    }
                     // 필요해진 순간이 오면 기능을 하나 연다
                     .onChange(of: surfaceFingerprint, initial: true) { _, _ in
                         evaluateSurface()
@@ -305,6 +309,16 @@ struct ContentView: View {
             + "#" + leaveRecords.map { "\($0.startDate.timeIntervalSince1970)-\($0.endDate.timeIntervalSince1970)\($0.statusRaw)" }.joined(separator: ",")
     }
 
+    /// 휴식 레이더 입력값 요약 — 날짜·상태·종류·길이·쉼 여부
+    private var restFingerprint: Int {
+        var hasher = Hasher()
+        for r in leaveRecords {
+            hasher.combine(r.startDate); hasher.combine(r.endDate); hasher.combine(r.statusRaw)
+            hasher.combine(r.typeRaw); hasher.combine(r.lengthRaw); hasher.combine(r.isRestRaw)
+        }
+        return hasher.finalize()
+    }
+
     /// 휴가 기록의 공유 관련 필드 변화 감지용 (개수뿐 아니라 날짜/상태 수정도 포착)
     private var leaveSyncFingerprint: Int {
         var hasher = Hasher()
@@ -387,15 +401,17 @@ struct ContentView: View {
 
     private func refreshRestRadar(profile: UserProfile) {
         guard AppSurface.shared.shows(.restPace) else { return }
+        // 알림이 울리는 시각 기준으로 평가한다 — 받는 순간 "마지막 휴식 후 N일" 이 맞게
+        let fireDate = NotificationService.nextFireDate()
         let blocks = BurnoutEngine.restBlocks(from: leaveRecords)
         let assessment = BurnoutEngine().assess(
-            breaks: blocks, asOf: Date(),
+            breaks: blocks, asOf: fireDate,
             subjectiveFatigue: FatigueCheckIn.recentValue
         )
         let window = (assessment.level >= .overdue)
             ? bestRestWindow(profile: profile) : nil
         Task {
-            await NotificationService.refreshRestRadar(assessment: assessment, window: window)
+            await NotificationService.refreshRestRadar(assessment: assessment, window: window, fireDate: fireDate)
         }
     }
 

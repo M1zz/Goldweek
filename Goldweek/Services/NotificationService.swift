@@ -114,10 +114,19 @@ enum NotificationService {
         return Date() < until
     }
 
+    /// 마지막으로 **울린** 뒤 쿨다운 기간 안인가. `lastShownKey` 에는 울릴 시각을 적는다 —
+    /// 아직 안 울린(미래) 값은 `refreshRestRadar` 가 예약을 지우면서 함께 지운다.
     private static var inCooldown: Bool {
-        guard let last = UserDefaults.standard.object(forKey: lastShownKey) as? Date else { return false }
+        guard let last = UserDefaults.standard.object(forKey: lastShownKey) as? Date, last <= Date() else { return false }
         let days = Calendar.app.dateComponents([.day], from: last, to: Date()).day ?? 999
         return days < cooldownDays
+    }
+
+    /// 다음에 알림을 울릴 시각 — 가장 가까운 오전 10시 (10시 전이면 오늘, 지났으면 내일).
+    /// 업무 시작 직후, 휴식 계획에 적당한 시간. 평가는 이 시각 기준으로 해야 받는 순간 숫자가 맞는다.
+    static func nextFireDate(after now: Date = Date()) -> Date {
+        Calendar.app.nextDate(after: now, matching: DateComponents(hour: 10, minute: 0), matchingPolicy: .nextTime)
+            ?? now.addingTimeInterval(86_400)
     }
 
     // MARK: - 권한
@@ -176,9 +185,16 @@ enum NotificationService {
     // MARK: - 휴식 레이더 메인 진입점
 
     /// 번아웃 평가 + 저비용 창을 받아 필요 시 알림 예약.
-    /// 보통 앱 진입/백그라운드 진입 시 호출.
-    static func refreshRestRadar(assessment: BurnoutAssessment, window: RestWindowHint?) async {
-        guard isEnabled else { cancelPending(); return }
+    /// 보통 앱 진입·휴가 기록이 바뀔 때 호출. `assessment` 는 `fireDate` 기준으로 평가한 것이어야 한다.
+    ///
+    /// 먼저 예약된 알림을 지운다 — 예약 뒤 휴가를 기록했는데 옛 "마지막 휴식" 숫자로 울리던 문제(2026-12 피드백).
+    static func refreshRestRadar(assessment: BurnoutAssessment, window: RestWindowHint?, fireDate: Date) async {
+        cancelPending()
+        // 아직 안 울린 예약을 지웠으니, 그 예약 시각은 쿨다운에 치지 않는다
+        if let last = UserDefaults.standard.object(forKey: lastShownKey) as? Date, last > Date() {
+            UserDefaults.standard.removeObject(forKey: lastShownKey)
+        }
+        guard isEnabled else { return }
 
         // overdue 이상 + 스누즈/쿨다운 아님일 때만
         guard assessment.level >= .overdue, !isSnoozed, !inCooldown else {
@@ -191,34 +207,32 @@ enum NotificationService {
             return
         }
 
-        let (title, body) = content(for: assessment, window: window)
-        await schedule(title: title, body: body)
+        let (title, body) = content(for: assessment, window: window, asOf: fireDate)
+        let subtitle = assessment.daysSinceLastBreak
+            .flatMap { Calendar.app.date(byAdding: .day, value: -$0, to: fireDate) }
+            .map(Strings.restRadarLastBreak) ?? ""
+        await schedule(title: title, subtitle: subtitle, body: body, at: fireDate)
 
-        UserDefaults.standard.set(Date(), forKey: lastShownKey)
+        UserDefaults.standard.set(fireDate, forKey: lastShownKey)
     }
 
     // MARK: - 예약/취소
 
-    private static func schedule(title: String, body: String) async {
+    private static func schedule(title: String, subtitle: String, body: String, at fireDate: Date) async {
         #if canImport(UserNotifications)
         let content = UNMutableNotificationContent()
         content.title = title
+        content.subtitle = subtitle
         content.body = body
         content.sound = .default
         content.categoryIdentifier = categoryID
         content.userInfo = ["type": "rest_radar"]
 
-        // 내일 오전 10시 — 업무 시작 직후, 휴식 계획에 적당한 시간
-        var comps = Calendar.app.dateComponents([.year, .month, .day], from: Date())
-        comps.day = (comps.day ?? 1) + 1
-        comps.hour = 10
-        comps.minute = 0
+        let comps = Calendar.app.dateComponents([.year, .month, .day, .hour, .minute], from: fireDate)
         let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
 
         let request = UNNotificationRequest(identifier: restRadarIdentifier, content: content, trigger: trigger)
         do {
-            // 기존 동일 알림 교체
-            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [restRadarIdentifier])
             try await UNUserNotificationCenter.current().add(request)
             logInfo("휴식 레이더 알림 예약: \(title)", category: .app)
         } catch {
@@ -235,8 +249,8 @@ enum NotificationService {
 
     // MARK: - 문구 생성 (다국어)
 
-    /// 과학(주기) + 알고리즘(저비용 창)을 결합한 알림 문구.
-    static func content(for a: BurnoutAssessment, window: RestWindowHint?) -> (String, String) {
+    /// 과학(주기) + 알고리즘(저비용 창)을 결합한 알림 문구. `asOf` 는 알림이 울리는 시각 — "N일 후" 를 거기서 센다.
+    static func content(for a: BurnoutAssessment, window: RestWindowHint?, asOf: Date = Date()) -> (String, String) {
         let lang = AppLanguage.current
         let since = a.daysSinceLastBreak
         let cycle = a.personalCycleDays
@@ -472,84 +486,84 @@ enum NotificationService {
             switch lang {
             case .korean:
                 let h = w.holidayName.isEmpty ? "" : "\(w.holidayName)에 "
-                windowText = " \(daysFromNow(w.startDate, lang))후 \(h)연차 \(w.leaveDaysNeeded)일이면 \(w.totalDaysOff)일 휴식이 가능해요."
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang))후 \(h)연차 \(w.leaveDaysNeeded)일이면 \(w.totalDaysOff)일 휴식이 가능해요."
             case .japanese:
                 let h = w.holidayName.isEmpty ? "" : "\(w.holidayName)に"
-                windowText = " \(daysFromNow(w.startDate, lang))後、\(h)有給\(w.leaveDaysNeeded)日で\(w.totalDaysOff)連休が作れます。"
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang))後、\(h)有給\(w.leaveDaysNeeded)日で\(w.totalDaysOff)連休が作れます。"
             case .chinese:
                 let h = w.holidayName.isEmpty ? "" : "在\(w.holidayName)"
-                windowText = " \(daysFromNow(w.startDate, lang))后\(h)请\(w.leaveDaysNeeded)天年假即可获得\(w.totalDaysOff)天假期。"
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang))后\(h)请\(w.leaveDaysNeeded)天年假即可获得\(w.totalDaysOff)天假期。"
             case .english:
                 let h = w.holidayName.isEmpty ? "" : " around \(w.holidayName)"
-                windowText = " In \(daysFromNow(w.startDate, lang)),\(h) just \(w.leaveDaysNeeded) leave day(s) makes a \(w.totalDaysOff)-day break."
+                windowText = " In \(daysFromNow(w.startDate, from: asOf, lang)),\(h) just \(w.leaveDaysNeeded) leave day(s) makes a \(w.totalDaysOff)-day break."
             case .swedish:
                 let h = w.holidayName.isEmpty ? "" : " runt \(w.holidayName)"
-                windowText = " Om \(daysFromNow(w.startDate, lang)),\(h) ger bara \(w.leaveDaysNeeded) semesterdag(ar) dig \(w.totalDaysOff) dagars ledighet."
+                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang)),\(h) ger bara \(w.leaveDaysNeeded) semesterdag(ar) dig \(w.totalDaysOff) dagars ledighet."
             case .norwegian:
                 let h = w.holidayName.isEmpty ? "" : " rundt \(w.holidayName)"
-                windowText = " Om \(daysFromNow(w.startDate, lang)),\(h) gir bare \(w.leaveDaysNeeded) feriedag(er) deg \(w.totalDaysOff) dager fri."
+                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang)),\(h) gir bare \(w.leaveDaysNeeded) feriedag(er) deg \(w.totalDaysOff) dager fri."
             case .danish:
                 let h = w.holidayName.isEmpty ? "" : " omkring \(w.holidayName)"
-                windowText = " Om \(daysFromNow(w.startDate, lang)),\(h) giver blot \(w.leaveDaysNeeded) feriedag(e) en pause på \(w.totalDaysOff) dage."
+                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang)),\(h) giver blot \(w.leaveDaysNeeded) feriedag(e) en pause på \(w.totalDaysOff) dage."
             case .finnish:
                 let h = w.holidayName.isEmpty ? "" : " (\(w.holidayName))"
-                windowText = " \(daysFromNow(w.startDate, lang)) päästä\(h): \(w.leaveDaysNeeded) lomapäivällä saat \(w.totalDaysOff) päivän tauon."
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)) päästä\(h): \(w.leaveDaysNeeded) lomapäivällä saat \(w.totalDaysOff) päivän tauon."
             case .polish:
                 let h = w.holidayName.isEmpty ? "" : " przy: \(w.holidayName),"
-                windowText = " Za \(daysFromNow(w.startDate, lang)),\(h) tylko \(w.leaveDaysNeeded) dni urlopu da Ci \(w.totalDaysOff) dni wolnego."
+                windowText = " Za \(daysFromNow(w.startDate, from: asOf, lang)),\(h) tylko \(w.leaveDaysNeeded) dni urlopu da Ci \(w.totalDaysOff) dni wolnego."
             case .czech:
                 let h = w.holidayName.isEmpty ? "" : " kolem svátku \(w.holidayName)"
-                windowText = " Za \(daysFromNow(w.startDate, lang)),\(h) ti stačí dovolená (dní: \(w.leaveDaysNeeded)) a máš volno v kuse (dní: \(w.totalDaysOff))."
+                windowText = " Za \(daysFromNow(w.startDate, from: asOf, lang)),\(h) ti stačí dovolená (dní: \(w.leaveDaysNeeded)) a máš volno v kuse (dní: \(w.totalDaysOff))."
             case .greek:
                 let h = w.holidayName.isEmpty ? "" : " γύρω από \(w.holidayName)"
-                windowText = " Σε \(daysFromNow(w.startDate, lang)),\(h) με μόλις \(w.leaveDaysNeeded) ημέρα(ες) άδειας έχεις διάλειμμα \(w.totalDaysOff) ημερών."
+                windowText = " Σε \(daysFromNow(w.startDate, from: asOf, lang)),\(h) με μόλις \(w.leaveDaysNeeded) ημέρα(ες) άδειας έχεις διάλειμμα \(w.totalDaysOff) ημερών."
             case .turkish:
                 let h = w.holidayName.isEmpty ? "" : " \(w.holidayName) çevresinde"
-                windowText = " \(daysFromNow(w.startDate, lang)),\(h) sadece \(w.leaveDaysNeeded) izin günüyle \(w.totalDaysOff) günlük bir mola yapabilirsin."
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)),\(h) sadece \(w.leaveDaysNeeded) izin günüyle \(w.totalDaysOff) günlük bir mola yapabilirsin."
             case .russian:
                 let h = w.holidayName.isEmpty ? "" : " (\(w.holidayName))"
-                windowText = " Через \(daysFromNow(w.startDate, lang))\(h): всего \(w.leaveDaysNeeded) \(ruPlural(w.leaveDaysNeeded, "день", "дня", "дней")) отпуска — и \(w.totalDaysOff) \(ruPlural(w.totalDaysOff, "день", "дня", "дней")) отдыха."
+                windowText = " Через \(daysFromNow(w.startDate, from: asOf, lang))\(h): всего \(w.leaveDaysNeeded) \(ruPlural(w.leaveDaysNeeded, "день", "дня", "дней")) отпуска — и \(w.totalDaysOff) \(ruPlural(w.totalDaysOff, "день", "дня", "дней")) отдыха."
             case .indonesian:
                 let h = w.holidayName.isEmpty ? "" : " sekitar \(w.holidayName)"
-                windowText = " Dalam \(daysFromNow(w.startDate, lang)),\(h) cukup \(w.leaveDaysNeeded) hari cuti untuk libur \(w.totalDaysOff) hari."
+                windowText = " Dalam \(daysFromNow(w.startDate, from: asOf, lang)),\(h) cukup \(w.leaveDaysNeeded) hari cuti untuk libur \(w.totalDaysOff) hari."
             case .thai:
                 let h = w.holidayName.isEmpty ? "" : " ช่วง\(w.holidayName)"
-                windowText = " อีก \(daysFromNow(w.startDate, lang))\(h) ลาเพียง \(w.leaveDaysNeeded) วันก็ได้หยุดยาว \(w.totalDaysOff) วัน"
+                windowText = " อีก \(daysFromNow(w.startDate, from: asOf, lang))\(h) ลาเพียง \(w.leaveDaysNeeded) วันก็ได้หยุดยาว \(w.totalDaysOff) วัน"
             case .vietnamese:
                 let h = w.holidayName.isEmpty ? "" : " quanh dịp \(w.holidayName)"
-                windowText = " Trong \(daysFromNow(w.startDate, lang)),\(h) chỉ cần \(w.leaveDaysNeeded) ngày phép là được nghỉ \(w.totalDaysOff) ngày."
+                windowText = " Trong \(daysFromNow(w.startDate, from: asOf, lang)),\(h) chỉ cần \(w.leaveDaysNeeded) ngày phép là được nghỉ \(w.totalDaysOff) ngày."
             case .arabic:
                 let h = w.holidayName.isEmpty ? "" : " مع \(w.holidayName)"
-                windowText = " بعد \(daysFromNow(w.startDate, lang))\(h) يكفيك \(arDays(w.leaveDaysNeeded)) من الإجازة لتستريح \(arDays(w.totalDaysOff, true))."
+                windowText = " بعد \(daysFromNow(w.startDate, from: asOf, lang))\(h) يكفيك \(arDays(w.leaveDaysNeeded)) من الإجازة لتستريح \(arDays(w.totalDaysOff, true))."
             case .dutch:
                 let h = w.holidayName.isEmpty ? "" : " rond \(w.holidayName)"
-                windowText = " Over \(daysFromNow(w.startDate, lang)):\(h) met slechts \(w.leaveDaysNeeded) verlofdag(en) heb je \(w.totalDaysOff) dagen vrij."
+                windowText = " Over \(daysFromNow(w.startDate, from: asOf, lang)):\(h) met slechts \(w.leaveDaysNeeded) verlofdag(en) heb je \(w.totalDaysOff) dagen vrij."
             case .german:
                 let h = w.holidayName.isEmpty ? "" : " rund um \(w.holidayName)"
-                windowText = " In \(daysFromNow(w.startDate, lang)),\(h) reichen nur \(w.leaveDaysNeeded) Urlaubstag(e) für \(w.totalDaysOff) Tage frei."
+                windowText = " In \(daysFromNow(w.startDate, from: asOf, lang)),\(h) reichen nur \(w.leaveDaysNeeded) Urlaubstag(e) für \(w.totalDaysOff) Tage frei."
             case .french:
                 let h = w.holidayName.isEmpty ? "" : " autour de \(w.holidayName)"
-                windowText = " Dans \(daysFromNow(w.startDate, lang)),\(h) il suffit de \(w.leaveDaysNeeded) jour(s) de congé pour \(w.totalDaysOff) jours de repos."
+                windowText = " Dans \(daysFromNow(w.startDate, from: asOf, lang)),\(h) il suffit de \(w.leaveDaysNeeded) jour(s) de congé pour \(w.totalDaysOff) jours de repos."
             case .spanish:
                 let h = w.holidayName.isEmpty ? "" : " cerca de \(w.holidayName)"
-                windowText = " En \(daysFromNow(w.startDate, lang)),\(h) con solo \(w.leaveDaysNeeded == 1 ? "1 día" : "\(w.leaveDaysNeeded) días") de vacaciones tienes \(w.totalDaysOff) días de descanso."
+                windowText = " En \(daysFromNow(w.startDate, from: asOf, lang)),\(h) con solo \(w.leaveDaysNeeded == 1 ? "1 día" : "\(w.leaveDaysNeeded) días") de vacaciones tienes \(w.totalDaysOff) días de descanso."
             case .italian:
                 let h = w.holidayName.isEmpty ? "" : " intorno a \(w.holidayName)"
-                windowText = " Tra \(daysFromNow(w.startDate, lang)),\(h) \(w.leaveDaysNeeded == 1 ? "basta 1 giorno" : "bastano \(w.leaveDaysNeeded) giorni") di ferie per \(w.totalDaysOff) giorni di riposo."
+                windowText = " Tra \(daysFromNow(w.startDate, from: asOf, lang)),\(h) \(w.leaveDaysNeeded == 1 ? "basta 1 giorno" : "bastano \(w.leaveDaysNeeded) giorni") di ferie per \(w.totalDaysOff) giorni di riposo."
             case .portuguese:
                 let h = w.holidayName.isEmpty ? "" : " perto de \(w.holidayName)"
-                windowText = " Daqui a \(daysFromNow(w.startDate, lang)),\(h) com só \(w.leaveDaysNeeded == 1 ? "1 dia" : "\(w.leaveDaysNeeded) dias") de férias você tem \(w.totalDaysOff) dias de descanso."
+                windowText = " Daqui a \(daysFromNow(w.startDate, from: asOf, lang)),\(h) com só \(w.leaveDaysNeeded == 1 ? "1 dia" : "\(w.leaveDaysNeeded) dias") de férias você tem \(w.totalDaysOff) dias de descanso."
             case .chineseTraditional:
                 let h = w.holidayName.isEmpty ? "" : "\(w.holidayName)前後"
-                windowText = " \(daysFromNow(w.startDate, lang))後，\(h)只要請 \(w.leaveDaysNeeded) 天特休，就能連休 \(w.totalDaysOff) 天。"
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang))後，\(h)只要請 \(w.leaveDaysNeeded) 天特休，就能連休 \(w.totalDaysOff) 天。"
             }
         }
 
         return (title, reasonText + windowText)
     }
 
-    private static func daysFromNow(_ date: Date, _ lang: AppLanguage) -> String {
-        let d = Calendar.app.dateComponents([.day], from: Calendar.app.startOfDay(for: Date()),
+    private static func daysFromNow(_ date: Date, from now: Date, _ lang: AppLanguage) -> String {
+        let d = Calendar.app.dateComponents([.day], from: Calendar.app.startOfDay(for: now),
                                                 to: Calendar.app.startOfDay(for: date)).day ?? 0
         switch lang {
         case .korean:   return "\(max(0, d))일"

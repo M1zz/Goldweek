@@ -190,6 +190,9 @@ final class LeaveRecord {
     /// 이 휴가를 잡을 때의 공휴일 데이터 버전(`HolidayOverrideStore.dataVersion`).
     /// 나중에 공휴일이 바뀌면 그 전에 잡은 계획을 가려낸다. 예전 기록은 nil(모름).
     var holidayDataVersion: String?
+    /// 쉬려고 쓴 휴가인지 — 사용자가 직접 고른 값. nil 이면 종류·길이로 정한 기본값(`defaultIsRest`)을 따른다.
+    /// 휴식 레이더(BurnoutEngine)가 "마지막 휴식"을 셀 때 이 값을 본다.
+    var isRestRaw: Bool?
 
     init(
         startDate: Date,
@@ -240,6 +243,18 @@ final class LeaveRecord {
         switch type {
         case .half, .quarter: return .annual
         default: return type
+        }
+    }
+
+    /// 쉬려고 쓴 휴가인지 — 직접 고른 값, 없으면 기본값
+    var isRest: Bool { isRestRaw ?? Self.defaultIsRest(category: category, length: length) }
+
+    /// 기본값: 병가·공가·출장과 시간 단위 휴가는 쉼이 아니다. 나머지(연차·반차·대체휴무·특별휴가·보너스)는 쉼.
+    static func defaultIsRest(category: LeaveType, length: LeaveLength) -> Bool {
+        if length == .hours { return false }
+        switch category {
+        case .sick, .official, .businessTrip: return false
+        default: return true
         }
     }
 
