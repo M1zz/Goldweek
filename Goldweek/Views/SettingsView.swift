@@ -1320,7 +1320,7 @@ struct SettingsView: View {
 
             // 앱 공유하기
             ShareLink(
-                item: URL(string: "https://apps.apple.com/app/id6755983135")!,
+                item: LeeoShareText.appStoreURL(appStoreID: GoldweekSpec.appStoreID)!,
                 subject: Text(Strings.shareSubject),
                 message: Text(Strings.shareMessage)
             ) {
