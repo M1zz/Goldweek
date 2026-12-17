@@ -262,7 +262,7 @@ struct SettingsView: View {
                     // 평생을 가진 사람은 되돌릴 구매가 없다. 나머지는 칸 끝에 복원을 둔다.
                     if ProManager.shared.activePlan != .lifetime { restorePurchasesButton }
                 } header: {
-                    Text(Strings.planAndSupportSection)
+                    Text(LeeoTipText.planSection)
                 } footer: {
                     if !ProManager.shared.isPro, ProManager.shared.isLegacyUser {
                         Text(Strings.legacyFeaturesNote)
