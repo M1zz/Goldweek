@@ -5,6 +5,7 @@
   "email": "leeo@kakao.com",
   "copyright": "Goldweek",
   "year": 2026,
+  "thanks": {"app": "shared-day-designer", "name": "Goldweek"},
   "color": {"light": "#0066E6", "dark": "#5AA2FF", "darkBg": "#0a0d0f"},
   "shots": ["02-recommend", "01-home", "03-calendar", "04-settings"],
   "frame": "phone",
