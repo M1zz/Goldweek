@@ -37,6 +37,11 @@ enum GoldweekSpec: LeeoAppSpec {
         marketingURL: URL(string: "https://m1zz.github.io/Goldweek/")!
     )
 
+    /// 베타 테스터 모집 — 의견을 보냈거나 10번 넘게 연 사람에게만 제안 창(한 번)과 설정의 줄이 보인다.
+    /// 링크는 App Store Connect > TestFlight > 외부 그룹 "테스터" 의 공개 링크(최대 20명)다.
+    static let beta: LeeoBetaConfig? = LeeoBetaConfig(
+        testFlightURL: URL(string: "https://testflight.apple.com/join/TrbHzu9V")!)
+
     /// 수익모델: 무료 · 플러스 · 프로 세 칸. 유료 칸마다 연 구독과 평생을 나란히 판다 (2.4.2부터).
     /// ⚠️ productID는 App Store Connect·기존 사용자 영수증과의 계약이다. 변경 금지.
     /// 판매를 멈춘 패밀리는 판매 목록(productIDs)에서만 빠지고 권한 목록(entitlementIDs)에는 남는다.

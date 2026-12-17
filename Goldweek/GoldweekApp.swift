@@ -45,6 +45,8 @@ struct GoldweekApp: App {
 
         // LeeoKit 내부(페이월·피드백·리뷰) 이벤트도 같은 경로로 모은다.
         LeeoAnalyticsCenter.register(GoldweekSpec.self)
+        // 베타 테스터 모집 — bootstrap 을 쓰지 않아 여기서 켠다.
+        LeeoBeta.start(GoldweekSpec.self)
 
         // 원격 킬스위치 캐시 갱신 (6시간 쓰로틀, 실패해도 조용히 넘어간다 — 읽기는 항상 캐시).
         LeeoRemoteFlags(spec: GoldweekSpec.self).refreshInBackground(GoldweekFlag.self)

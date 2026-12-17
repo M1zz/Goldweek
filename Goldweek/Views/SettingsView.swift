@@ -1299,6 +1299,9 @@ struct SettingsView: View {
                 Label(Strings.sendFeedback, systemImage: "envelope.badge")
             }
 
+            // 베타 테스터 되기 — 조건이 맞는 사람에게만 보인다 (LeeoKit)
+            LeeoBetaRow<GoldweekSpec>()
+
             // 앞으로 만들 기능 — 원본은 GoldweekRoadmap.swift
             NavigationLink(destination: RoadmapScreen()) {
                 Label(RoadmapL10n.entry, systemImage: "map")
