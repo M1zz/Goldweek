@@ -58,8 +58,11 @@ struct BurnoutAssessment {
     let personalCycleDays: Int
     /// 주기의 신뢰도 — 휴식 표본이 충분한가 (간격 2개 미만이면 false → 기본값 사용 중)
     let cycleIsPersonalized: Bool
-    /// 마지막 휴식 종료 후 경과일 (없으면 nil)
+    /// 마지막 휴식 종료 후 경과일 (쉬는 중이면 0, 없으면 nil)
     let daysSinceLastBreak: Int?
+    /// 마지막 휴식 블록 (휴가에 붙은 주말 · 공휴일까지). 알림에 기간으로 보여 준다 — 끝 날만 보이면
+    /// 금요일까지 쓴 휴가가 일요일로 보여 '휴가 마지막 날이 다르다' 가 된다.
+    let lastBreak: RestBlock?
     /// 현 속도면 위험(critical 진입)이 예상되는 날. 이미 위험이면 nil(=지금).
     let predictedRiskDate: Date?
     /// 사용자에게 보여줄 1차 사유 키 (UI/알림 문구 선택용)
@@ -121,8 +124,10 @@ struct BurnoutEngine {
     ) -> BurnoutAssessment {
         let today = calendar.startOfDay(for: asOf)
 
+        // 시작한 휴식은 끝나지 않았어도 지난 쪽에 둔다 — 쉬는 중인 날은 '오늘 쉬었다' 이다.
+        // 예전에는 끝난 것만 지난 쪽에 넣어, 쉬는 중인 블록이 양쪽에서 빠졌다(휴가 중 알림이 옛 휴식을 마지막이라 함).
         let past = breaks
-            .filter { calendar.startOfDay(for: $0.end) <= today }
+            .filter { calendar.startOfDay(for: $0.start) <= today }
             .sorted { $0.end < $1.end }
         let future = breaks
             .filter { calendar.startOfDay(for: $0.start) > today }
@@ -131,11 +136,9 @@ struct BurnoutEngine {
         // 1. 개인 휴식 주기 (간격 중앙값)
         let (cycle, personalized) = personalCycle(past: past)
 
-        // 2. 마지막 휴식 후 경과일
-        let lastEnd = past.last?.end
-        let daysSince = lastEnd.map {
-            calendar.dateComponents([.day], from: calendar.startOfDay(for: $0), to: today).day ?? 0
-        }
+        // 2. 마지막 휴식 후 경과일 (쉬는 중이면 0)
+        let lastBreak = past.last
+        let daysSince = lastBreak.map { daysSinceEnd(of: $0, asOf: today) }
 
         // 3. 회복 잔량
         let reserveRatio = recoveryReserveRatio(past: past, asOf: today)
@@ -178,6 +181,7 @@ struct BurnoutEngine {
             personalCycleDays: Int(cycle.rounded()),
             cycleIsPersonalized: personalized,
             daysSinceLastBreak: daysSince,
+            lastBreak: lastBreak,
             predictedRiskDate: predicted,
             primaryReason: reason
         )
@@ -190,13 +194,19 @@ struct BurnoutEngine {
     func recoveryReserveRatio(past: [RestBlock], asOf today: Date) -> Double {
         var reserve = 0.0
         for b in past {
-            let endDay = calendar.startOfDay(for: b.end)
-            let d = Double(calendar.dateComponents([.day], from: endDay, to: today).day ?? 0)
+            let d = Double(daysSinceEnd(of: b, asOf: today))
             let decay = max(0, 1 - d / config.decayDays)
             guard decay > 0 else { continue }
             reserve += Double(b.length(calendar)) * decay
         }
         return min(1, reserve / config.fullTankRestDays)
+    }
+
+    /// 휴식이 끝난 뒤 지난 날 수. 아직 쉬는 중이면 0.
+    func daysSinceEnd(of block: RestBlock, asOf today: Date) -> Int {
+        let d = calendar.dateComponents([.day], from: calendar.startOfDay(for: block.end),
+                                        to: calendar.startOfDay(for: today)).day ?? 0
+        return max(0, d)
     }
 
     // MARK: - 개인 주기
@@ -297,16 +307,13 @@ struct BurnoutEngine {
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { break }
             let dayStart = calendar.startOfDay(for: day)
 
-            // 그날 기준, 그날 이전의 모든 휴식(과거 + 그 사이 예정)을 과거로 간주
+            // 그날 기준, 그날까지 시작한 모든 휴식(과거 + 그 사이 예정, 쉬는 중 포함)을 과거로 간주 — assess 와 같은 규칙
             let knownBreaks = (past + future).filter {
-                calendar.startOfDay(for: $0.end) <= dayStart
+                calendar.startOfDay(for: $0.start) <= dayStart
             }
             let reserve = recoveryReserveRatio(past: knownBreaks, asOf: dayStart)
             let (cycle, _) = personalCycle(past: knownBreaks)
-            let lastEnd = knownBreaks.map { $0.end }.max()
-            let daysSince = lastEnd.map {
-                calendar.dateComponents([.day], from: calendar.startOfDay(for: $0), to: dayStart).day ?? 0
-            }
+            let daysSince = knownBreaks.map { daysSinceEnd(of: $0, asOf: dayStart) }.min()
             // 그 사이/이후 예정 휴식이 곧 있으면 안심 반영
             let nextStart = (past + future)
                 .map { calendar.startOfDay(for: $0.start) }

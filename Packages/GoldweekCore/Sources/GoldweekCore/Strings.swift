@@ -19651,12 +19651,13 @@ extension Strings {
         }
     }
 
-    /// 휴식 알림 부제 — "마지막 휴식 · 11월 3일"
-    public static func restRadarLastBreak(_ date: Date) -> String {
-        let f = DateFormatter()
+    /// 휴식 알림 부제 — "마지막 휴식 · 11월 14일~22일" (하루면 날짜 하나)
+    public static func restRadarLastBreak(from start: Date, to end: Date) -> String {
+        let f = DateIntervalFormatter()
         f.locale = Locale(identifier: localeIdentifier)
-        f.setLocalizedDateFormatFromTemplate("MMMd")
-        let day = f.string(from: date)
+        f.calendar = Calendar.app
+        f.dateTemplate = "MMMd"
+        let day = f.string(from: start, to: max(start, end))
         let label: String
         switch lang {
         case .korean: label = "마지막 휴식"

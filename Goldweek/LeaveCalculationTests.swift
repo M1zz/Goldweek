@@ -2144,6 +2144,45 @@ final class LeaveIsRestTests: XCTestCase {
     }
 }
 
+// MARK: - 쉬는 중인 휴식도 휴식이다 (2026-12 피드백: 알림의 마지막 휴가일이 다르다)
+//
+// 시작했지만 아직 끝나지 않은 휴식 블록은 '지난 휴식' 에도 '앞으로의 휴식' 에도 들지 않아 통째로 빠졌다.
+// 그래서 휴가 중(또는 휴가 앞 주말)에 울린 알림이 한참 전 휴식을 마지막이라고 했다.
+
+final class OngoingBreakTests: XCTestCase {
+    private let cal = Calendar.current
+    private func d(_ m: Int, _ day: Int) -> Date { cal.date(from: DateComponents(year: 2026, month: m, day: day))! }
+
+    override func setUp() {
+        DayOffCalendar.shared.update(country: .korea, customHolidays: [], hiddenDates: [], breaks: [])
+    }
+
+    /// 11/16(월)~11/20(금) 휴가 → 앞뒤 주말까지 11/14(토)~11/22(일)
+    private var weekLeave: LeaveRecord { LeaveRecord(startDate: d(11, 16), endDate: d(11, 20), status: .used) }
+
+    private func assess(asOf day: Date) -> BurnoutAssessment {
+        BurnoutEngine().assess(breaks: BurnoutEngine.restBlocks(from: [weekLeave], around: day), asOf: day)
+    }
+
+    func testDuringLeaveLastBreakIsNow() {
+        let a = assess(asOf: d(11, 18))
+        XCTAssertEqual(a.daysSinceLastBreak, 0, "휴가 중인데 한글날 연휴(10/11)를 마지막 휴식으로 셌다")
+        XCTAssertLessThan(a.level, .overdue, "휴가 중에 쉬라는 알림이 울리면 안 된다")
+    }
+
+    func testWeekendBeforeLeaveIsAlreadyRest() {
+        // 휴가 앞 토요일 — 블록은 이날 시작한다
+        XCTAssertEqual(assess(asOf: d(11, 14)).daysSinceLastBreak, 0)
+    }
+
+    func testLastBreakRangeAfterLeave() {
+        let a = assess(asOf: d(11, 30))
+        XCTAssertEqual(a.daysSinceLastBreak, 8)
+        XCTAssertTrue(a.lastBreak.map { cal.isDate($0.start, inSameDayAs: d(11, 14)) } ?? false)
+        XCTAssertTrue(a.lastBreak.map { cal.isDate($0.end, inSameDayAs: d(11, 22)) } ?? false)
+    }
+}
+
 // MARK: - 보너스 차감 · 사진 가져오기 빠진 날 채우기
 
 final class BonusAndPhotoImportTests: XCTestCase {

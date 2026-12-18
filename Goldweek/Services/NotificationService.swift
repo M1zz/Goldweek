@@ -208,9 +208,8 @@ enum NotificationService {
         }
 
         let (title, body) = content(for: assessment, window: window, asOf: fireDate)
-        let subtitle = assessment.daysSinceLastBreak
-            .flatMap { Calendar.app.date(byAdding: .day, value: -$0, to: fireDate) }
-            .map(Strings.restRadarLastBreak) ?? ""
+        // 끝 날 하나가 아니라 기간으로 — 붙은 주말까지 친 끝 날만 보이면 휴가 마지막 날과 달라 보인다
+        let subtitle = assessment.lastBreak.map { Strings.restRadarLastBreak(from: $0.start, to: $0.end) } ?? ""
         await schedule(title: title, subtitle: subtitle, body: body, at: fireDate)
 
         UserDefaults.standard.set(fireDate, forKey: lastShownKey)
