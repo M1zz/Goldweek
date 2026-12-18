@@ -1610,15 +1610,16 @@ struct LeaveStatusCard: View {
             .sorted { $0.startDate < $1.startDate }
             .prefix(3)
 
-        let renderer = ImageRenderer(content: ShareableLeavePlanView(
-            remaining: effectiveRemaining,
-            used: displayUsed,
-            total: totalLeave,
-            upcoming: Array(upcoming)
-        ))
-        renderer.scale = 3
-        renderer.proposedSize = ProposedViewSize(width: 360, height: nil)
-        return renderer.uiImage
+        // 공유 카드 틀 — 아래 띠에 앱 아이콘 · 이름 · App Store에서 받기 · QR. 늘 밝게.
+        return LeeoShareCard(spec: GoldweekSpec.self, shape: .fit, colorScheme: .light) {
+            ShareableLeavePlanView(
+                remaining: effectiveRemaining,
+                used: displayUsed,
+                total: totalLeave,
+                upcoming: Array(upcoming)
+            )
+        }
+        .uiImage()
     }
 
 }
@@ -1655,8 +1656,8 @@ struct SharePlanPreviewSheet: View {
                 }
 
                 if let image {
-                    ShareLink(item: Image(uiImage: image),
-                              preview: SharePreview(Strings.shareCardTitle, image: Image(uiImage: image))) {
+                    LeeoShareCardLink(image: Image(uiImage: image), title: Strings.shareCardTitle,
+                                      appName: GoldweekSpec.displayName, appStoreID: GoldweekSpec.appStoreID) {
                         Text(Strings.shareNow)
                             .font(.body.weight(.semibold))
                             .foregroundStyle(AppTheme.Colors.onBrand)
@@ -1768,17 +1769,7 @@ struct ShareableLeavePlanView: View {
                 .background(AppTheme.Colors.brand.opacity(0.06))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }
-
-            // 푸터 (앱 브랜딩)
-            HStack(spacing: 6) {
-                Image(systemName: "calendar.badge.checkmark")
-                    .font(.body)
-                    .foregroundStyle(AppTheme.Colors.brand)
-                Text(Strings.shareCardFooter)
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(secondaryText)
-                Spacer()
-            }
+            // 앱 이름은 공유 카드 틀의 띠가 단다(renderShareImage)
         }
         .padding(24)
         .frame(width: 360)
