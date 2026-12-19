@@ -8250,35 +8250,6 @@ public enum Strings {
         }
     }
 
-    public static var legendAccessibility: String {
-        switch lang {
-        case .korean: return "범례: 빨간색 공휴일, 초록색 연차, 파란색 주말"
-        case .english: return "Legend: Red for holidays, Green for leave, Blue for weekends"
-        case .swedish: return "Förklaring: Rött för helgdagar, grönt för semester, blått för helger"
-        case .norwegian: return "Forklaring: Rød for helligdager, grønn for ferie, blå for helger"
-        case .danish: return "Forklaring: Rød for helligdage, grøn for ferie, blå for weekender"
-        case .finnish: return "Selite: punainen pyhäpäiville, vihreä lomalle, sininen viikonlopuille"
-        case .polish: return "Legenda: czerwony to święta, zielony to urlop, niebieski to weekendy"
-        case .czech: return "Legenda: červená svátky, zelená dovolená, modrá víkendy"
-        case .greek: return "Υπόμνημα: Κόκκινο για αργίες, Πράσινο για άδεια, Μπλε για Σαββατοκύριακα"
-        case .turkish: return "Açıklama: Kırmızı tatil, Yeşil izin, Mavi hafta sonu"
-        case .russian: return "Обозначения: красный — праздники, зелёный — отпуск, синий — выходные"
-        case .indonesian: return "Keterangan: merah untuk hari libur, hijau untuk cuti, biru untuk akhir pekan"
-        case .thai: return "คำอธิบาย: สีแดงคือวันหยุด สีเขียวคือวันลา สีน้ำเงินคือเสาร์-อาทิตย์"
-        case .vietnamese: return "Chú thích: đỏ là ngày lễ, xanh lá là ngày nghỉ phép, xanh dương là cuối tuần"
-        case .arabic: return "مفتاح الألوان: الأحمر للعطل الرسمية، والأخضر للإجازات، والأزرق لنهاية الأسبوع"
-        case .dutch: return "Legenda: rood voor feestdagen, groen voor verlof, blauw voor weekenden"
-        case .japanese: return "凡例: 赤は祝日、緑は有給、青は週末"
-        case .chinese: return "图例：红色节假日，绿色年假，蓝色周末"
-        case .german: return "Legende: Rot für Feiertage, Grün für Urlaub, Blau für Wochenenden"
-        case .french: return "Légende : rouge pour les jours fériés, vert pour les congés, bleu pour les week-ends"
-        case .spanish: return "Leyenda: rojo para festivos, verde para vacaciones, azul para fines de semana"
-        case .italian: return "Legenda: rosso per le festività, verde per le ferie, blu per i weekend"
-        case .portuguese: return "Legenda: vermelho para feriados, verde para férias, azul para fins de semana"
-        case .chineseTraditional: return "圖例：紅色為國定假日，綠色為特休，藍色為週末"
-        }
-    }
-
     // DayType labels (for recommendation date preview)
     // MARK: - 연차 관리 (AddLeaveView)
     public static var navTitleLeaveManagement: String {

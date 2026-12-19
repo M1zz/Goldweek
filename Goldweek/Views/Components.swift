@@ -86,7 +86,7 @@ struct CountrySelectionView: View {
                         dismiss()
                     }
                 } footer: {
-                    Text(Strings.customCountryBuiltInInfo)
+                    if selection == .custom { Text(Strings.customCountryBuiltInInfo) }
                 }
             } else if searchResults.isEmpty {
                 ContentUnavailableView.search(text: query)

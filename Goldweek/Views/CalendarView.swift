@@ -1089,7 +1089,6 @@ struct LegendView: View {
         }
         .font(.body)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Strings.legendAccessibility)
     }
 }
 

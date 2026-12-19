@@ -547,4 +547,15 @@ final class CulturalFestivalTests: XCTestCase {
         XCTAssertEqual(GoldweekLeaves.days(3), 3.formatted())
         XCTAssertEqual(GoldweekLeaves.days(2.5), 2.5.formatted(.number.precision(.fractionLength(1))))
     }
+
+    // MARK: - 휴가 넣기 요약
+
+    /// 하루짜리는 하루로 적는다 ("1 days off" 가 아니라 "1 day off").
+    func testQuickAddSummaryUsesSingularForOneDay() {
+        let savedLang = LanguageManager.shared.currentLanguage
+        defer { LanguageManager.shared.currentLanguage = savedLang }
+        LanguageManager.shared.currentLanguage = .english
+        XCTAssertEqual(Strings.quickAddSummary(leave: 1, rest: 1), "1 day of leave → 1 day off")
+        XCTAssertEqual(Strings.quickAddSummary(leave: 2, rest: 5), "2 days of leave → 5 days off")
+    }
 }

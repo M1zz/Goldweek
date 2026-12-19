@@ -272,7 +272,6 @@ struct PaywallView: View {
         if availableTerms.isEmpty {
             priceStatus
         } else {
-            // 연간 줄의 할인 배지가 줄 위로 올라오므로 간격과 위 여백을 둔다
             VStack(spacing: 14) {
                 ForEach(availableTerms, id: \.self) { optionRow($0) }
                 // 평생 가격이 오르기 전까지만 서는 한 줄
@@ -301,7 +300,11 @@ struct PaywallView: View {
                     .foregroundStyle(selected ? Color.accentColor : Color(.tertiaryLabel))
                     .voDecorative()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title(t)).font(.body.weight(.semibold))
+                    // 할인 배지는 이름 옆, 자리가 모자라면 이름 아래 — 값을 가리지 않는다
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { titleAndBadge(t) }
+                        VStack(alignment: .leading, spacing: 4) { titleAndBadge(t) }
+                    }
                     if let caption = caption(t) {
                         Text(caption)
                             .font(.footnote)
@@ -335,13 +338,16 @@ struct PaywallView: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 2)
             )
-            .overlay(alignment: .topTrailing) {
-                if let percent = saving(t) { savingBadge(percent) }
-            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private func titleAndBadge(_ t: Term) -> some View {
+        Text(title(t)).font(.body.weight(.semibold))
+        if let percent = saving(t) { savingBadge(percent) }
     }
 
     private func title(_ t: Term) -> String {
@@ -394,16 +400,15 @@ struct PaywallView: View {
         return PaywallPricing.yearlySaving(monthly: product(.monthly)?.price, yearly: product(.yearly)?.price)
     }
 
-    /// 연간 줄 모서리에 올라앉는 할인 배지 — 눈에 띄게(LeeoKit 3.37 페이월과 같은 모양)
+    /// 연간 이름 옆에 서는 할인 배지
     private func savingBadge(_ percent: Int) -> some View {
         Text(Strings.yearlySaving(percent))
-            .font(.subheadline.weight(.heavy))
+            .font(.footnote.weight(.heavy))
             .foregroundStyle(AppTheme.Colors.onBrand)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 5)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
             .background(Color.accentColor, in: Capsule())
-            .shadow(color: Color.accentColor.opacity(0.35), radius: 4, y: 2)
-            .offset(x: -14, y: -14)
+            .fixedSize()
     }
 
     /// 가격 로드 실패/로딩 중. 빈칸 대신 상태를 보여준다
