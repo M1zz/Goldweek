@@ -16,28 +16,28 @@ Rest reminders now show your last break correctly
 Choose which days off count as real rest
 Share your leave plan on a better looking card
 
-### App Store (de)
+### App Store (German)
 
 Kein Einfrieren mehr nach der Neuinstallation
 Erinnerungen nennen deine letzte Pause jetzt richtig
 Lege fest, welcher Urlaub als Erholung zählt
 Teile deinen Urlaubsplan als schönere Karte
 
-### App Store (es)
+### App Store (Spanish)
 
 Corregido un bloqueo tras instalar la app
 Los avisos muestran bien tu último descanso
 Elige qué días libres cuentan como descanso
 Comparte tu plan en una tarjeta más bonita
 
-### App Store (fr)
+### App Store (French)
 
 L'app ne se fige plus après l'installation
 Les rappels indiquent bien votre dernier repos
 Choisissez les congés qui comptent comme repos
 Partagez votre planning sur une plus belle carte
 
-### App Store (it)
+### App Store (Italian)
 
 Risolto un blocco dopo la prima installazione
 I promemoria indicano bene l'ultimo riposo
@@ -72,91 +72,91 @@ Compartilhe seu plano em um cartão mais bonito
 可以自己選擇哪些假期算是休息
 分享休假計畫的卡片更好看了
 
-### App Store (ru)
+### App Store (Russian)
 
 Исправлено зависание после новой установки
 Напоминания верно показывают последний отдых
 Выбирайте, какие выходные считать отдыхом
 Делитесь планом отпуска на красивой карточке
 
-### App Store (id)
+### App Store (Indonesian)
 
 Memperbaiki aplikasi yang macet setelah dipasang
 Pengingat kini menampilkan istirahat terakhir dengan benar
 Pilih cuti mana yang dihitung sebagai istirahat
 Bagikan rencana cuti dengan kartu yang lebih cantik
 
-### App Store (nl)
+### App Store (Dutch)
 
 De app loopt niet meer vast na installatie
 Herinneringen tonen je laatste rust nu juist
 Kies welke vrije dagen als rust tellen
 Deel je verlofplan op een mooiere kaart
 
-### App Store (sv)
+### App Store (Swedish)
 
 Appen fryser inte längre efter installation
 Påminnelser visar din senaste vila rätt
 Välj vilka lediga dagar som räknas som vila
 Dela din ledighetsplan på ett snyggare kort
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Appen fryser ikke lenger etter installasjon
 Påminnelser viser siste hvile riktig
 Velg hvilke fridager som teller som hvile
 Del ferieplanen på et penere kort
 
-### App Store (da)
+### App Store (Danish)
 
 Appen fryser ikke længere efter installation
 Påmindelser viser din seneste pause korrekt
 Vælg hvilke fridage der tæller som hvile
 Del din ferieplan på et flottere kort
 
-### App Store (fi)
+### App Store (Finnish)
 
 Sovellus ei enää jumiudu asennuksen jälkeen
 Muistutukset näyttävät viime levon oikein
 Valitse, mitkä vapaat lasketaan levoksi
 Jaa lomasuunnitelma kauniimmalla kortilla
 
-### App Store (pl)
+### App Store (Polish)
 
 Aplikacja nie zawiesza się już po instalacji
 Przypomnienia poprawnie podają ostatni odpoczynek
 Wybierz, które dni wolne liczą się jako odpoczynek
 Udostępniaj plan urlopu na ładniejszej karcie
 
-### App Store (cs)
+### App Store (Czech)
 
 Aplikace už po instalaci nezamrzne
 Připomínky správně ukazují poslední odpočinek
 Vyberte, které volno se počítá jako odpočinek
 Sdílejte plán dovolené na hezčí kartě
 
-### App Store (el)
+### App Store (Greek)
 
 Η εφαρμογή δεν παγώνει πια μετά την εγκατάσταση
 Οι υπενθυμίσεις δείχνουν σωστά την τελευταία ξεκούραση
 Επιλέξτε ποιες άδειες μετρούν ως ξεκούραση
 Μοιραστείτε το πλάνο αδειών με πιο όμορφη κάρτα
 
-### App Store (tr)
+### App Store (Turkish)
 
 Yeni kurulumdan sonraki donma sorunu giderildi
 Hatırlatıcılar son dinlenmenizi doğru gösteriyor
 Hangi izinlerin dinlenme sayılacağını seçin
 İzin planınızı daha güzel bir kartla paylaşın
 
-### App Store (th)
+### App Store (Thai)
 
 แก้ปัญหาแอปค้างหลังติดตั้งใหม่
 การเตือนแสดงวันพักครั้งล่าสุดได้ถูกต้อง
 เลือกได้ว่าวันลาไหนนับเป็นการพัก
 แชร์แผนวันลาด้วยการ์ดที่สวยขึ้น
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Đã sửa lỗi ứng dụng bị treo sau khi cài mới
 Lời nhắc hiển thị đúng lần nghỉ gần nhất
@@ -170,7 +170,7 @@ Rest reminders now show your last break correctly
 Choose which days off count as real rest
 Share your leave plan on a better looking card
 
-### App Store (ar)
+### App Store (Arabic)
 
 أصلحنا توقف التطبيق بعد التثبيت الجديد
 تعرض التذكيرات آخر فترة راحة بدقة
