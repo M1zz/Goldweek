@@ -87,8 +87,10 @@ xcrun simctl bootstatus "$DEST_ID" >/dev/null 2>&1 || true
 # 시뮬레이터 상태에 따라 흔들릴 수 있어 배포를 막는 데 쓰지 않는다 — Xcode 에서 스킴 시험으로 돌린다.
 # 병렬 시험을 끈다: 켜 두면 xcodebuild 가 기기 복제본('Clone 1 of …')을 새로 만들어 부팅하는데,
 # 그 복제본 부팅이 위와 같은 60초 제한에 걸린다. 시험 내용은 그대로이고 순서대로 돌 뿐이다.
+# clean 으로 시작한다: 이어 빌드에서 Xcode 가 바뀐 파일만 보고 단축어(App Intents) 정보를
+# 빈 것으로 덮어써 단축어 시험(MaturityFeatureTests)이 "shortcuts.missing" 으로 깨졌다(12-21).
 echo "🧪 단위 테스트 실행 ($SCHEME)"
-xcodebuild test \
+xcodebuild clean test \
   "$PROJECT_FLAG" "$PROJECT" \
   -scheme "$SCHEME" \
   -destination "$DEST" \
