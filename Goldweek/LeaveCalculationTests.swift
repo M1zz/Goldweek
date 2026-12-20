@@ -31,6 +31,10 @@ final class LeaveCalculationTests: XCTestCase {
         return d
     }
 
+    /// 오늘이 연차 연도 한가운데 오게 하는 시작 달. `makeDate` 로 만든 ±몇 주의 날짜가 12월 말 · 1월 초에
+    /// 시험을 돌려도 다음(지난) 연차 연도로 넘어가 합계가 달라지지 않는다.
+    private static let distantStartMonth = (Calendar.current.component(.month, from: Date.now) + 5) % 12 + 1
+
     // MARK: - effectiveLeaveDays 기본 테스트
 
     func testEffectiveLeaveDays_Half() {
@@ -260,10 +264,7 @@ final class LeaveCalculationTests: XCTestCase {
             LeaveRecord(startDate: future2, endDate: future2, type: .half, status: .planned),  // 예정 0.5
         ]
 
-        // 날짜는 오늘에서 영업일로 ±3주 안이다. 연도 시작을 1월로 두면 12월 말에 돌릴 때 예정 휴가가
-        // 다음 해로 넘어가 합계가 달라진다. 오늘이 연차 연도 한가운데 오도록 시작 달을 고른다.
-        let todayMonth = Calendar.current.component(.month, from: Date.now)
-        let startMonth = (todayMonth + 5) % 12 + 1
+        let startMonth = Self.distantStartMonth
         let summary     = LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: startMonth))
         let homeUsed    = summary.annualUsed
         let homePlanned = summary.annualPlanned
@@ -285,8 +286,8 @@ final class LeaveCalculationTests: XCTestCase {
 
         let homeUsed    = calcActualUsed(records: [record])
         let homePlanned = calcPlannedLeave(records: [record])
-        let histUsed    = calcHistoryTotalUsed(records: [record], yearStartMonth: 1)
-        let histPlanned = calcHistoryTotalPlanned(records: [record], yearStartMonth: 1)
+        let histUsed    = calcHistoryTotalUsed(records: [record], yearStartMonth: Self.distantStartMonth)
+        let histPlanned = calcHistoryTotalPlanned(records: [record], yearStartMonth: Self.distantStartMonth)
 
         XCTAssertEqual(homeUsed, histUsed, "과거 .planned: 현황/내역 완료 일치")
         XCTAssertEqual(homePlanned, histPlanned, "과거 .planned: 현황/내역 예정 일치")
@@ -312,12 +313,12 @@ final class LeaveCalculationTests: XCTestCase {
                        "현황: 보너스 예정도 연차 차감 0")
 
         // 내역 카드도 같은 정의를 쓴다 — 보너스 연결 기록은 연차를 깎지 않으므로 양쪽 다 0.
-        XCTAssertEqual(calcHistoryTotalUsed(records: records, yearStartMonth: 1), 0.0,
+        XCTAssertEqual(calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth), 0.0,
                        "내역 카드: 보너스 사용분은 연차 사용이 아니다")
-        XCTAssertEqual(calcHistoryTotalPlanned(records: records, yearStartMonth: 1), 0.0,
+        XCTAssertEqual(calcHistoryTotalPlanned(records: records, yearStartMonth: Self.distantStartMonth), 0.0,
                        "내역 카드: 보너스 예정도 연차 예정이 아니다")
         // 쉰 날로 세면 보이는 값 (보너스 반차 0.5 + 보너스 연차 예정 1.0은 예정이라 제외)
-        XCTAssertEqual(calcAllTypesUsed(records: records, yearStartMonth: 1), 0.5,
+        XCTAssertEqual(calcAllTypesUsed(records: records, yearStartMonth: Self.distantStartMonth), 0.5,
                        "쉰 날: 보너스 반차 0.5일")
     }
 
@@ -338,12 +339,12 @@ final class LeaveCalculationTests: XCTestCase {
                        "현황: 비차감 예정도 연차 차감 0")
 
         // 내역 카드도 이제 홈과 같은 정의(연차 차감분)를 쓴다 — 두 화면이 같은 숫자를 보여야 한다.
-        XCTAssertEqual(calcHistoryTotalUsed(records: records, yearStartMonth: 1), 0.0,
+        XCTAssertEqual(calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth), 0.0,
                        "내역 카드: 비차감 유형은 연차 사용 0")
-        XCTAssertEqual(calcHistoryTotalPlanned(records: records, yearStartMonth: 1), 0.0,
+        XCTAssertEqual(calcHistoryTotalPlanned(records: records, yearStartMonth: Self.distantStartMonth), 0.0,
                        "내역 카드: 비차감 예정도 0")
         // "며칠 쉬었나"는 여전히 셀 수 있다 — 다만 연차 옆에 놓는 숫자가 아니다.
-        XCTAssertEqual(calcAllTypesUsed(records: records, yearStartMonth: 1), 2.0,
+        XCTAssertEqual(calcAllTypesUsed(records: records, yearStartMonth: Self.distantStartMonth), 2.0,
                        "병가 1일 + 대체휴무 1일 = 쉰 날 2일")
     }
 
@@ -360,9 +361,9 @@ final class LeaveCalculationTests: XCTestCase {
                        "현황: 취소 레코드는 완료 0")
         XCTAssertEqual(calcPlannedLeave(records: records), 0.0,
                        "현황: 취소 레코드는 예정 0")
-        XCTAssertEqual(calcHistoryTotalUsed(records: records, yearStartMonth: 1), 0.0,
+        XCTAssertEqual(calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth), 0.0,
                        "내역: 취소 레코드는 totalUsed 0")
-        XCTAssertEqual(calcHistoryTotalPlanned(records: records, yearStartMonth: 1), 0.0,
+        XCTAssertEqual(calcHistoryTotalPlanned(records: records, yearStartMonth: Self.distantStartMonth), 0.0,
                        "내역: 취소 레코드는 totalPlanned 0")
     }
 
@@ -386,8 +387,8 @@ final class LeaveCalculationTests: XCTestCase {
         let remaining = totalAnnual - used - planned
 
         // 내역에서도 동일한 값
-        let histUsed    = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
-        let histPlanned = calcHistoryTotalPlanned(records: records, yearStartMonth: 1)
+        let histUsed    = calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth)
+        let histPlanned = calcHistoryTotalPlanned(records: records, yearStartMonth: Self.distantStartMonth)
 
         XCTAssertEqual(used, histUsed, "완료 싱크")
         XCTAssertEqual(planned, histPlanned, "예정 싱크")
@@ -409,7 +410,7 @@ final class LeaveCalculationTests: XCTestCase {
         ]
 
         let homeUsed = calcActualUsed(records: records)
-        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
+        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth)
 
         XCTAssertEqual(homeUsed, 1.5, "현황 완료: 연차 1.0 + 반차 0.5")
         XCTAssertEqual(homeUsed, histUsed,
@@ -426,8 +427,8 @@ final class LeaveCalculationTests: XCTestCase {
         ]
 
         let homeUsed = calcActualUsed(records: records)
-        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
-        let allTypes = calcAllTypesUsed(records: records, yearStartMonth: 1)
+        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth)
+        let allTypes = calcAllTypesUsed(records: records, yearStartMonth: Self.distantStartMonth)
         let nonDeductingUsed = calcNonDeductingUsed(records: records)
 
         XCTAssertEqual(homeUsed, 1.0, "현황: 연차 차감분만 1.0일")
@@ -448,8 +449,8 @@ final class LeaveCalculationTests: XCTestCase {
         ]
 
         let homeUsed = calcActualUsed(records: records)
-        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
-        let allTypes = calcAllTypesUsed(records: records, yearStartMonth: 1)
+        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth)
+        let allTypes = calcAllTypesUsed(records: records, yearStartMonth: Self.distantStartMonth)
         let nonDeductingUsed = calcNonDeductingUsed(records: records)
 
         XCTAssertEqual(homeUsed, 1.0, "현황: 일반 연차 1.0일 (보너스 제외)")
@@ -471,8 +472,8 @@ final class LeaveCalculationTests: XCTestCase {
         ]
 
         let homeUsed         = calcActualUsed(records: records)
-        let histUsed         = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
-        let allTypes         = calcAllTypesUsed(records: records, yearStartMonth: 1)
+        let histUsed         = calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth)
+        let allTypes         = calcAllTypesUsed(records: records, yearStartMonth: Self.distantStartMonth)
         let nonDeductingUsed = calcNonDeductingUsed(records: records)
 
         XCTAssertEqual(homeUsed, 1.5, accuracy: 0.001,
@@ -496,7 +497,7 @@ final class LeaveCalculationTests: XCTestCase {
         ]
 
         let homeUsed = calcActualUsed(records: records)
-        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: 1)
+        let histUsed = calcHistoryTotalUsed(records: records, yearStartMonth: Self.distantStartMonth)
 
         // 연차 소진 검증
         XCTAssertLessThanOrEqual(homeUsed, totalAnnual + 0.001,
@@ -602,11 +603,11 @@ final class LeaveCalculationTests: XCTestCase {
     //    이제 전부 `LeaveUsageCalculator`(= 화면이 쓰는 그 코드)를 호출한다.
 
     private func calcActualUsed(records: [LeaveRecord]) -> Double {
-        LeaveUsageCalculator.currentSummary(records: records, startMonth: 1).annualUsed
+        LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: Self.distantStartMonth)).annualUsed
     }
 
     private func calcPlannedLeave(records: [LeaveRecord]) -> Double {
-        LeaveUsageCalculator.currentSummary(records: records, startMonth: 1).annualPlanned
+        LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: Self.distantStartMonth)).annualPlanned
     }
 
     // HomeView.LeaveStatusCard.displayUsed 로직 복제
@@ -899,7 +900,7 @@ final class LeaveCalculationTests: XCTestCase {
             LeaveRecord(startDate: past, endDate: past, type: .sick, status: .used),        // 연차 차감 아님
             LeaveRecord(startDate: past, endDate: past, type: .businessTrip, status: .used) // 연차 차감 아님
         ]
-        let summary = LeaveUsageCalculator.currentSummary(records: records, startMonth: 1)
+        let summary = LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: Self.distantStartMonth))
 
         XCTAssertEqual(summary.annualUsed, 1.0, "연차에서 깎인 건 1일뿐")
         XCTAssertEqual(summary.allTypesUsed, 3.0, "쉰 날로 세면 3일 — 두 숫자는 뜻이 다르다")
@@ -914,7 +915,7 @@ final class LeaveCalculationTests: XCTestCase {
             LeaveRecord(startDate: past, endDate: past, type: .annual, status: .planned),   // 지나간 예정
             LeaveRecord(startDate: future, endDate: future, type: .annual, status: .planned)
         ]
-        let summary = LeaveUsageCalculator.currentSummary(records: records, startMonth: 1)
+        let summary = LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: Self.distantStartMonth))
 
         XCTAssertEqual(summary.annualUsed, 1.0, "종료일이 지난 예정은 사용으로 센다")
         XCTAssertEqual(summary.annualPlanned, 1.0)
@@ -924,7 +925,7 @@ final class LeaveCalculationTests: XCTestCase {
     func testCancelledIsCountedNowhere() {
         let past = makeDate(daysFromNow: -3)
         let records = [LeaveRecord(startDate: past, endDate: past, type: .annual, status: .cancelled)]
-        let summary = LeaveUsageCalculator.currentSummary(records: records, startMonth: 1)
+        let summary = LeaveUsageCalculator.currentSummary(records: records, startMonth: YearStart(month: Self.distantStartMonth))
 
         XCTAssertEqual(summary.annualUsed, 0)
         XCTAssertEqual(summary.annualPlanned, 0)
@@ -1003,7 +1004,7 @@ final class LeaveCalculationTests: XCTestCase {
         let bonus = BonusLeave(days: 2, type: .compensatory)
         bonus.usedDays = 1
         let records = [LeaveRecord(startDate: past, endDate: past, type: .annual, status: .used)]
-        let summary = LeaveUsageCalculator.currentSummary(records: records, bonuses: [bonus], startMonth: 1)
+        let summary = LeaveUsageCalculator.currentSummary(records: records, bonuses: [bonus], startMonth: YearStart(month: Self.distantStartMonth))
 
         let grant = 15.0
         let total = summary.total(annualGrant: grant, includingBonus: true)
@@ -1024,7 +1025,7 @@ final class LeaveCalculationTests: XCTestCase {
         let alive = BonusLeave(days: 3, type: .compensatory)
         alive.expirationDate = makeDate(daysFromNow: 30)
 
-        let summary = LeaveUsageCalculator.currentSummary(records: [], bonuses: [expired, alive], startMonth: 1)
+        let summary = LeaveUsageCalculator.currentSummary(records: [], bonuses: [expired, alive], startMonth: YearStart(month: Self.distantStartMonth))
 
         XCTAssertEqual(summary.grantedBonus, 5, "부여량은 만료와 무관하게 5일")
         XCTAssertEqual(summary.remainingBonus, 3, "쓸 수 있는 건 만료 안 된 3일뿐")
@@ -1037,7 +1038,7 @@ final class LeaveCalculationTests: XCTestCase {
         let bonus = BonusLeave(days: 2, type: .compensatory)
         bonus.usedDays = 0.5
         let records = [LeaveRecord(startDate: past, endDate: past, type: .annual, status: .used)]
-        let summary = LeaveUsageCalculator.currentSummary(records: records, bonuses: [bonus], startMonth: 1)
+        let summary = LeaveUsageCalculator.currentSummary(records: records, bonuses: [bonus], startMonth: YearStart(month: Self.distantStartMonth))
         let grant = 15.0
 
         // 토글 OFF — 순수 연차만
