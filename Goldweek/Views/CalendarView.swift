@@ -12,6 +12,7 @@ import LeeoKit
 import GoldweekCore
 
 struct CalendarView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @Bindable var profile: UserProfile
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \LeaveRecord.startDate) private var leaveRecords: [LeaveRecord]
@@ -244,17 +245,22 @@ struct CalendarView: View {
 
         do {
             try modelContext.save()
-            UsageReportingService.record(event: "recommendation_added")
+            UsageReportingService.recordWhileAdding(event: "recommendation_added")
             A11yAnnounce.post(Strings.a11yRecommendationAdded(recommendation.title))
             AppTips.recommendation.invalidate(reason: .actionPerformed)
             HapticFeedback.success()
-            ReviewMoments.shared.trigger(.recommendationAdded)
         } catch {
             addedRecommendationIDs.remove(recommendation.id)
             records.forEach { modelContext.delete($0) }
             HapticFeedback.error()
             showingAddError = true
         }
+    }
+
+    /// 추천을 다 담고 캘린더를 떠날 때 — 응원 · 리뷰 부탁은 이때부터. 하나씩 담는 도중에는 끼어들지 않는다.
+    private func finishAddingRecommendations() {
+        guard UsageReportingService.finishAdding() else { return }
+        ReviewMoments.shared.trigger(.recommendationAdded)
     }
 
     // MARK: 첫 단계
@@ -437,6 +443,11 @@ struct CalendarView: View {
             .toolbar(.hidden, for: .navigationBar)
             .task(id: "\(calendar.component(.year, from: currentMonth))-\(Int(availableLeave))-\(leaveRecords.count)-\(profile.preferredDurationRaw)-\(profile.preferLongWeekend)-\(profile.preferConsecutive)-\(profile.avoidPeakSeason)") {
                 computeRecommendations(year: calendar.component(.year, from: currentMonth))
+            }
+            .onDisappear(perform: finishAddingRecommendations)
+            // 넓은 화면(Mac)은 캘린더가 늘 떠 있다 — 앱을 떠날 때가 다 담은 때다
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background { finishAddingRecommendations() }
             }
             .alert(Strings.alert, isPresented: $showingAddError) {
                 Button(Strings.confirm, role: .cancel) { }

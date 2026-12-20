@@ -558,4 +558,17 @@ final class CulturalFestivalTests: XCTestCase {
         XCTAssertEqual(Strings.quickAddSummary(leave: 1, rest: 1), "1 day of leave → 1 day off")
         XCTAssertEqual(Strings.quickAddSummary(leave: 2, rest: 5), "2 days of leave → 5 days off")
     }
+
+    /// 응원 부탁은 참여도가 오르는 순간에 뜬다 — 추천을 담는 동안에는 오르지 않고, 다 담고 떠날 때 담은 만큼 오른다.
+    @MainActor
+    func testAddingRecommendationsCountsOnlyAfterLeaving() {
+        UsageReportingService.finishAdding()
+        let before = LeeoEngagement.shared.significantEventCount
+        UsageReportingService.recordWhileAdding(event: "recommendation_added")
+        UsageReportingService.recordWhileAdding(event: "recommendation_added")
+        XCTAssertEqual(LeeoEngagement.shared.significantEventCount, before)
+        XCTAssertTrue(UsageReportingService.finishAdding())
+        XCTAssertEqual(LeeoEngagement.shared.significantEventCount, before + 2)
+        XCTAssertFalse(UsageReportingService.finishAdding(), "한 번만 센다")
+    }
 }

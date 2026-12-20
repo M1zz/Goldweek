@@ -95,6 +95,26 @@ enum UsageReportingService {
         reporter.logEventInBackground(String(name.prefix(60)))
     }
 
+    /// 여러 개를 이어서 담는 중의 행동 1건. 허브에는 바로 남기되 참여도는 `finishAdding()` 에서 센다 —
+    /// 참여도가 오르는 순간에 응원 부탁(LeeoKit)이 뜨므로, 바로 세면 담는 도중을 덮는다.
+    @MainActor
+    static func recordWhileAdding(event name: String) {
+        heldEngagements += 1
+        record(event: name, countsAsEngagement: false)
+    }
+
+    /// 다 담고 그 화면을 떠났다. 담은 것이 있었으면 true.
+    @MainActor @discardableResult
+    static func finishAdding() -> Bool {
+        guard heldEngagements > 0 else { return false }
+        let count = heldEngagements
+        heldEngagements = 0
+        for _ in 0..<count { LeeoEngagement.shared.registerSignificantEvent() }
+        return true
+    }
+
+    @MainActor private static var heldEngagements = 0
+
     // MARK: - 지표
 
     /// 이 설치의 대략 지표 — 스냅샷 한 필드(metrics JSON)로 들어간다.
