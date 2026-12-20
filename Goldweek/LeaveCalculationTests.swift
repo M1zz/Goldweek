@@ -2865,6 +2865,26 @@ final class HolidayOverrideTests: XCTestCase {
         return holidays.first { cal.isDate($0.date, inSameDayAs: day) }
     }
 
+    /// 새로 깐 뒤 첫 실행에서 앱이 얼었다: 받은 고침을 저장하면 저장 알림이 메인 스레드를 기다리는데,
+    /// 메인은 화면을 그리며 저장 중에 쥔 잠금을 기다렸다. 저장 알림이 도는 동안에도 읽을 수 있어야 한다.
+    func testOverridesAreReadableWhileSaving() {
+        let readable = DispatchSemaphore(value: 0)
+        nonisolated(unsafe) var results: [DispatchTimeoutResult] = []
+        let token = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification,
+                                                           object: nil, queue: nil) { _ in
+            guard results.isEmpty else { return }
+            DispatchQueue.global().async {
+                _ = HolidayOverrideStore.overrides
+                readable.signal()
+            }
+            results.append(readable.wait(timeout: .now() + 3))
+        }
+        HolidayOverrideStore.replace(with: [change(.add, "2027-04-07")])
+        NotificationCenter.default.removeObserver(token)
+        XCTAssertEqual(results.first, .success, "저장하는 동안 잠금을 쥐고 있다")
+        XCTAssertEqual(HolidayOverrideStore.overrides.count, 1)
+    }
+
     func testAddRemoveRename() {
         let base = HolidayService().getHolidays(for: 2027, country: .korea)
         XCTAssertNil(has(base, 2027, 4, 7))

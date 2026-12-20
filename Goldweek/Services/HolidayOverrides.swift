@@ -93,11 +93,16 @@ enum HolidayOverrideStore {
     nonisolated(unsafe) private static var memory: [HolidayOverride]?
 
     /// 지금 덮어쓸 고침 (기기에 남겨 둔 것)
+    ///
+    /// ⚠️ `lock` 을 쥔 채 `UserDefaults` 를 부르지 않는다. 값을 쓰면 `@AppStorage` 가 메인 스레드를 기다리는데,
+    /// 메인이 화면을 그리며 여기 `lock` 을 기다리면 둘 다 영영 멈춘다(새로 깐 뒤 첫 실행에서 앱이 얼었다).
     static var overrides: [HolidayOverride] {
-        lock.withLock {
+        if let memory = lock.withLock({ memory }) { return memory }
+        let loaded = UserDefaults.standard.data(forKey: cacheKey)
+            .flatMap { try? JSONDecoder().decode([HolidayOverride].self, from: $0) } ?? []
+        return lock.withLock {
+            // 읽는 사이 새로 받은 것이 들어왔으면 그것이 맞다
             if let memory { return memory }
-            let loaded = UserDefaults.standard.data(forKey: cacheKey)
-                .flatMap { try? JSONDecoder().decode([HolidayOverride].self, from: $0) } ?? []
             memory = loaded
             return loaded
         }
@@ -133,10 +138,8 @@ enum HolidayOverrideStore {
     /// 받은 고침을 기기에 남기고 바로 쓴다
     static func replace(with overrides: [HolidayOverride]) {
         let sorted = overrides.sorted { ($0.modifiedAt, $0.id) < ($1.modifiedAt, $1.id) }
-        lock.withLock {
-            memory = sorted
-            UserDefaults.standard.set(try? JSONEncoder().encode(sorted), forKey: cacheKey)
-        }
+        lock.withLock { memory = sorted }
+        UserDefaults.standard.set(try? JSONEncoder().encode(sorted), forKey: cacheKey)
     }
 
     /// 공개 데이터베이스의 고침을 모두 읽는다. 읽기에는 iCloud 로그인이 필요 없다.
