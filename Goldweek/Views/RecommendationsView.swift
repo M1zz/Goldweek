@@ -844,9 +844,15 @@ struct MiniLegend: View {
 struct EmptyRecommendationView: View {
     var body: some View {
         VStack(spacing: 16) {
-            Image(systemName: "calendar.badge.exclamationmark")
-                .font(.system(.largeTitle))
-                .foregroundStyle(AppTheme.Colors.inkSoft)
+            // 비어 있는 자리 — 떠나고 싶어지는 창밖 풍경 (CC0, docs/engineering/photo-credits.md)
+            Color.clear
+                .frame(height: 160)
+                .overlay {
+                    Image("EmptyTripWindow")
+                        .resizable()
+                        .scaledToFill()
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 16))
                 .voDecorative()
 
             Text(Strings.noRecommendations)
@@ -857,7 +863,7 @@ struct EmptyRecommendationView: View {
                 .foregroundStyle(AppTheme.Colors.inkSoft)
                 .multilineTextAlignment(.center)
         }
-        .padding(.top, 60)
+        .padding(.top, 24)
     }
 }
 
@@ -1027,6 +1033,18 @@ enum TravelSeason: Hashable {
         case 9...11: return .fall
         default: return .winter
         }
+    }
+}
+
+// MARK: - 도시 사진
+
+/// 도시 키 → 카드 사진 에셋. 이름은 `City` + 도시 키(첫 글자 대문자), 예: "osaka" → `CityOsaka`.
+/// 에셋을 하나 더하면 그 도시 카드에 바로 사진이 붙고, 사진이 없는 도시는 nil 이라 카드가 색 그라디언트를 쓴다.
+enum CityPhoto {
+    static func assetName(for cityKey: String) -> String? {
+        guard let first = cityKey.first else { return nil }
+        let name = "City" + first.uppercased() + cityKey.dropFirst()
+        return UIImage(named: name) == nil ? nil : name
     }
 }
 
@@ -2050,6 +2068,20 @@ struct TravelSuggestionCard: View {
                         endPoint: .bottomTrailing
                     )
                     .frame(height: 88)
+                    // 도시 사진이 있으면 그라디언트 위에 깐다. 없는 도시는 그라디언트 그대로.
+                    .overlay {
+                        if let photo = CityPhoto.assetName(for: suggestion.cityKey) {
+                            Image(photo)
+                                .resizable()
+                                .scaledToFill()
+                                .overlay(
+                                    LinearGradient(colors: [.black.opacity(0.35), .clear],
+                                                   startPoint: .top, endPoint: .center)
+                                )
+                        }
+                    }
+                    .clipped()
+                    .voDecorative()
 
                     // 우측 상단: 가격대 배지
                     Text(Strings.priceTierLabel(suggestion.priceTierKey))
@@ -2066,6 +2098,7 @@ struct TravelSuggestionCard: View {
                         .font(.system(.largeTitle))
                         .padding(.leading, 12)
                         .padding(.top, 10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .voDecorative()
                 }
                 .clipShape(.rect(topLeadingRadius: 14, topTrailingRadius: 14))

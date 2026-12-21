@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "EmptyTripWindow.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
