@@ -460,11 +460,13 @@ class ProManager {
     @ObservationIgnored private var celebratedTier: ProTier?
 
     /// 산 칸이 있으면 LeeoKit 에 알린다 — 이 실행에서 올랐으면 콘페티로 축하, 이미 있었으면 칸마다 한 번 감사.
-    /// TestFlight 로 열린 프로는 산 게 아니라서 건너뛴다.
+    /// TestFlight 로 열린 프로는 산 게 아니라서 건너뛴다. 칸이 없으면 회원 카드의 요금제를 지운다.
     @MainActor private func celebrate(_ found: Entitlement) {
         let now: ProTier = found.plan == nil ? .free : found.tier
         defer { celebratedTier = now }
-        guard now > .free, !isTestFlight else { return }
+        guard !isTestFlight else { return }
+        // 권한을 다 읽었는데 산 칸이 없으면(구독이 끝남) 회원 카드의 요금제를 지운다.
+        guard now > .free else { return LeeoMembership.shared.notePlan(id: nil, name: nil) }
         LeeoCelebration.shared.noteOwned(tierID: now == .pro ? "pro" : "plus",
                                          tierName: Strings.trimName(now),
                                          justNow: celebratedTier.map { now > $0 } ?? false)
