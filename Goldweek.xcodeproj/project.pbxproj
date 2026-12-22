@@ -94,6 +94,18 @@
 		C7A1D0E12F5B000100AA0002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C7A1D0E12F5B000100AA0003 /* AppIcon.icon */; };
 		FA11A0032F0C4D2E00A1B001 /* FamilyAnniversaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11A0042F0C4D2E00A1B001 /* FamilyAnniversaryView.swift */; };
 		FA11A0052F0C4D2E00A1B001 /* FamilyTogetherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11A0062F0C4D2E00A1B001 /* FamilyTogetherView.swift */; };
+		CC6913E4D0F927D8EA9462B0 /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = E98956BC0685286A31A1BBA7 /* ClipInvite.swift */; };
+		21AB45D335EEBA21ED79CD20 /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = E98956BC0685286A31A1BBA7 /* ClipInvite.swift */; };
+		C2797739DE006BD7E0CFF6D0 /* BreakInviteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3AFE88C4F1102F67CE1B86 /* BreakInviteView.swift */; };
+		5AAB5FC1070432B10E4D60C5 /* BreakInviteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3AFE88C4F1102F67CE1B86 /* BreakInviteView.swift */; };
+		B5F79B2B9EC2EDFA8CB8216C /* BreakInvite.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 190F42B0D540762598959329 /* BreakInvite.xcstrings */; };
+		CEA8D548C6E361172D652A0D /* BreakInvite.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 190F42B0D540762598959329 /* BreakInvite.xcstrings */; };
+		D393CC298E9A07D4EED93E24 /* ClipInviteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AC60F5EC2A1744896EDFB9 /* ClipInviteTests.swift */; };
+		6CF14163B03CE6037C857E7B /* GoldweekClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2BF37A954D9A34D687B643C /* GoldweekClipApp.swift */; };
+		28F35487144D07A49F24EE76 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 39A6A2983093F31401028306 /* InfoPlist.xcstrings */; };
+		9B57DC7E93A69C02BBF6AC8A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 59DDC0E3E3B65C2745FEB8F7 /* PrivacyInfo.xcprivacy */; };
+		F79C26CE0047A7D43D577CA2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C7A1D0E12F5B000100AA0003 /* AppIcon.icon */; };
+		999AC1A58E3F2AD095BE6ECD /* GoldweekClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 62B752E9A9C02041995CC369 /* GoldweekClip.app */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -118,6 +130,13 @@
 			remoteGlobalIDString = A5000001;
 			remoteInfo = Goldweek;
 		};
+		C427CB1204E521D440CCF6AF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A7000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8342AC391E6026539EBEAD1E;
+			remoteInfo = GoldweekClip;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -130,6 +149,17 @@
 				9C61C0172EDD629600BC5930 /* widgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62DFC54887AC77D5283E3961 /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				999AC1A58E3F2AD095BE6ECD /* GoldweekClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -225,6 +255,16 @@
 		FA11A0042F0C4D2E00A1B001 /* FamilyAnniversaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyAnniversaryView.swift; sourceTree = "<group>"; };
 		FA11A0062F0C4D2E00A1B001 /* FamilyTogetherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTogetherView.swift; sourceTree = "<group>"; };
 		FC7E7019BF358938CD858EB3 /* GoldweekRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GoldweekRoadmap.swift; sourceTree = "<group>"; };
+		E98956BC0685286A31A1BBA7 /* ClipInvite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipInvite.swift; sourceTree = "<group>"; };
+		DB3AFE88C4F1102F67CE1B86 /* BreakInviteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakInviteView.swift; sourceTree = "<group>"; };
+		190F42B0D540762598959329 /* BreakInvite.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = BreakInvite.xcstrings; sourceTree = "<group>"; };
+		83AC60F5EC2A1744896EDFB9 /* ClipInviteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipInviteTests.swift; sourceTree = "<group>"; };
+		C2BF37A954D9A34D687B643C /* GoldweekClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldweekClipApp.swift; sourceTree = "<group>"; };
+		026733DD538310B4189A6651 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		39A6A2983093F31401028306 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		59DDC0E3E3B65C2745FEB8F7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E72084573760D9985D02DF2A /* GoldweekClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GoldweekClip.entitlements; sourceTree = "<group>"; };
+		62B752E9A9C02041995CC369 /* GoldweekClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoldweekClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -293,6 +333,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2332DEEC37C26C18ACBF49C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -317,6 +364,7 @@
 		A4000000 = {
 			isa = PBXGroup;
 			children = (
+				5CA015D8507B9196C142DBA7 /* GoldweekClip */,
 				B2000030 /* Version.xcconfig */,
 				9C2035672F29933E00AF1279 /* Localizable.xcstrings */,
 				584ABA652F211E1E008AD1DB /* widgetExtension.entitlements */,
@@ -333,6 +381,7 @@
 		A4000001 /* Goldweek */ = {
 			isa = PBXGroup;
 			children = (
+				83AC60F5EC2A1744896EDFB9 /* ClipInviteTests.swift */,
 				584ABA642F211E0C008AD1DB /* Goldweek.entitlements */,
 				A2000040 /* InfoPlist.xcstrings */,
 				A2000041 /* GoldweekSecrets.swift */,
@@ -358,6 +407,7 @@
 		A4000002 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				62B752E9A9C02041995CC369 /* GoldweekClip.app */,
 				A2000000 /* Goldweek.app */,
 				9C61C0012EDD629400BC5930 /* widgetExtension.appex */,
 				A2000037 /* GoldweekTests.xctest */,
@@ -369,6 +419,7 @@
 		A4000003 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				E98956BC0685286A31A1BBA7 /* ClipInvite.swift */,
 				A2000004 /* Models.swift */,
 				A2000030 /* SchemaVersioning.swift */,
 				D79243653112DBACB8C8953B /* LeaveKinds.swift */,
@@ -379,6 +430,8 @@
 		A4000004 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				DB3AFE88C4F1102F67CE1B86 /* BreakInviteView.swift */,
+				190F42B0D540762598959329 /* BreakInvite.xcstrings */,
 				A2000005 /* HomeView.swift */,
 				A2000006 /* CalendarView.swift */,
 				A2000007 /* PreferencesView.swift */,
@@ -475,6 +528,18 @@
 			path = GoldweekUITests;
 			sourceTree = "<group>";
 		};
+		5CA015D8507B9196C142DBA7 /* GoldweekClip */ = {
+			isa = PBXGroup;
+			children = (
+				E72084573760D9985D02DF2A /* GoldweekClip.entitlements */,
+				C2BF37A954D9A34D687B643C /* GoldweekClipApp.swift */,
+				026733DD538310B4189A6651 /* Info.plist */,
+				39A6A2983093F31401028306 /* InfoPlist.xcstrings */,
+				59DDC0E3E3B65C2745FEB8F7 /* PrivacyInfo.xcprivacy */,
+			);
+			path = GoldweekClip;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -527,11 +592,13 @@
 				A3000001 /* Frameworks */,
 				A3000003 /* Resources */,
 				9C61C0182EDD629600BC5930 /* Embed Foundation Extensions */,
+				62DFC54887AC77D5283E3961 /* Embed App Clips */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				9C61C0162EDD629600BC5930 /* PBXTargetDependency */,
+				9F3A51228FF9114983475EE4 /* PBXTargetDependency */,
 			);
 			name = Goldweek;
 			productName = Goldweek;
@@ -556,6 +623,23 @@
 			productReference = A2000037 /* GoldweekTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		8342AC391E6026539EBEAD1E /* GoldweekClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 16D5B2FBB23C4ADEF514E2F5 /* Build configuration list for PBXNativeTarget "GoldweekClip" */;
+			buildPhases = (
+				EF6BAB8E04E59ECF8C7B7858 /* Sources */,
+				A2332DEEC37C26C18ACBF49C /* Frameworks */,
+				79547FD774B4A241B3684C0F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GoldweekClip;
+			productName = GoldweekClip;
+			productReference = 62B752E9A9C02041995CC369 /* GoldweekClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -571,6 +655,9 @@
 					};
 					A5000001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					8342AC391E6026539EBEAD1E = {
+						CreatedOnToolsVersion = 26.0;
 					};
 					A5000002 = {
 						CreatedOnToolsVersion = 15.0;
@@ -623,6 +710,7 @@
 				9C61C0002EDD629400BC5930 /* widgetExtension */,
 				A5000002 /* GoldweekTests */,
 				51D0E79CE60BC6929ACA9445 /* GoldweekUITests */,
+				8342AC391E6026539EBEAD1E /* GoldweekClip */,
 			);
 		};
 /* End PBXProject section */
@@ -640,6 +728,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B5F79B2B9EC2EDFA8CB8216C /* BreakInvite.xcstrings in Resources */,
 				A1000003 /* Assets.xcassets in Resources */,
 				C7A1D0E12F5B000100AA0002 /* AppIcon.icon in Resources */,
 				A1000040 /* InfoPlist.xcstrings in Resources */,
@@ -660,6 +749,17 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79547FD774B4A241B3684C0F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F79C26CE0047A7D43D577CA2 /* AppIcon.icon in Resources */,
+				CEA8D548C6E361172D652A0D /* BreakInvite.xcstrings in Resources */,
+				28F35487144D07A49F24EE76 /* InfoPlist.xcstrings in Resources */,
+				9B57DC7E93A69C02BBF6AC8A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -685,6 +785,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C2797739DE006BD7E0CFF6D0 /* BreakInviteView.swift in Sources */,
+				CC6913E4D0F927D8EA9462B0 /* ClipInvite.swift in Sources */,
 				B1000021 /* TutorialView.swift in Sources */,
 				B1000020 /* LeaveUsageCalculator.swift in Sources */,
 				B1000001 /* GoldweekSpec.swift in Sources */,
@@ -760,11 +862,22 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D393CC298E9A07D4EED93E24 /* ClipInviteTests.swift in Sources */,
 				B1000005 /* UsageInsightsTests.swift in Sources */,
 				A1000036 /* LeaveCalculationTests.swift in Sources */,
 				A1000062 /* BurnoutEngineTests.swift in Sources */,
 				A1000063 /* LeaveTableParserTests.swift in Sources */,
 				A3FFEA928086F8B5A2792749 /* MaturityFeatureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF6BAB8E04E59ECF8C7B7858 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AAB5FC1070432B10E4D60C5 /* BreakInviteView.swift in Sources */,
+				21AB45D335EEBA21ED79CD20 /* ClipInvite.swift in Sources */,
+				6CF14163B03CE6037C857E7B /* GoldweekClipApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -790,6 +903,14 @@
 			isa = PBXTargetDependency;
 			target = A5000001 /* Goldweek */;
 			targetProxy = A9000002 /* PBXContainerItemProxy */;
+		};
+		9F3A51228FF9114983475EE4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilters = (
+				ios,
+			);
+			target = 8342AC391E6026539EBEAD1E /* GoldweekClip */;
+			targetProxy = C427CB1204E521D440CCF6AF /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1134,6 +1255,72 @@
 			};
 			name = Debug;
 		};
+		D2FA315A27118DB68A6E6EB5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GoldweekClip/GoldweekClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GoldweekClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Goldweek;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.Ysoup.LeaveWise.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		873BED4E60187D2B084E59E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GoldweekClip/GoldweekClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GoldweekClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Goldweek;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.Ysoup.LeaveWise.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1182,6 +1369,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		16D5B2FBB23C4ADEF514E2F5 /* Build configuration list for PBXNativeTarget "GoldweekClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D2FA315A27118DB68A6E6EB5 /* Debug */,
+				873BED4E60187D2B084E59E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -1197,7 +1393,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.95.0;
+				minimumVersion = 3.95.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

@@ -616,6 +616,16 @@ struct DetailedRecommendationCard: View {
             .background(Color(.secondarySystemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
+            // 친구에게 링크로 — 앱 없이 달력으로 보고, 자기 연차가 며칠 드는지 셈한다 (→ ClipInvite.swift). 무료.
+            if let invite = ClipInvite(recommendation: recommendation, country: country) {
+                ShareLink(item: invite.url, message: Text(Strings.shareBreakMessage)) {
+                    Label(Strings.shareBreakWithFriend, systemImage: "paperplane.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
+
             Button(action: onAdd) {
                 HStack {
                     Spacer()
@@ -645,6 +655,23 @@ struct DetailedRecommendationCard: View {
         .cardSurface()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("\(recommendation.title), \(summaryLabel)"))
+    }
+}
+
+extension ClipInvite {
+    /// 추천 하나를 친구에게 보낼 링크로 — 공휴일 · 주말은 보낸 사람(나)의 나라 · 근무 형태로 셈해 담는다.
+    init?(recommendation: LeaveRecommendation, country: Country, calendar: Calendar = .app) {
+        let start = calendar.startOfDay(for: recommendation.startDate)
+        guard let span = calendar.dateComponents([.day], from: start, to: calendar.startOfDay(for: recommendation.endDate)).day else { return nil }
+        let years = Set([recommendation.startDate, recommendation.endDate].map { calendar.component(.year, from: $0) })
+        let holidayDays = Set(years.flatMap { DayOffCalendar.shared.holidays(for: $0, country: country) }.map { calendar.startOfDay(for: $0.date) })
+        var holidays: Set<Int> = [], weekends: Set<Int> = []
+        for offset in 0...max(span, 0) {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: start) else { continue }
+            if holidayDays.contains(day) { holidays.insert(offset) }
+            if HolidayService.isRestWeekend(day, country: country, calendar: calendar) { weekends.insert(offset) }
+        }
+        self.init(start: start, days: span + 1, holidays: holidays, weekends: weekends, title: recommendation.title)
     }
 }
 

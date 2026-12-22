@@ -47,6 +47,8 @@ struct ContentView: View {
     @State private var showingWhatsNew = false
     /// 구독 중인 사람에게 6개월째 · 갱신 7일 전에 한 번씩 평생가를 보인다(LeeoGraduation)
     @State private var showingGraduation = false
+    /// 친구가 링크로 보낸 연휴 (→ ClipInvite.swift). 앱 클립에서 받았거나, 앱이 깔려 있어 링크가 바로 여기로 왔다.
+    @State private var receivedBreak: ClipInvite?
     /// 만족 순간에 띄우는 만족도 프롬프트 (추천 등록·플랜 등록·휴가 복귀)
     @State private var reviewMoments = ReviewMoments.shared
 
@@ -77,6 +79,21 @@ struct ContentView: View {
                         showingWhatsNew = true
                     }
                     .sheet(isPresented: $showingGraduation) { GraduationSheet() }
+                    // 친구가 보낸 연휴 — 앱이 깔려 있으면 앱 클립 대신 여기로 온다. 앱 클립에서 받은 것은 앱을 받아 처음 열 때.
+                    .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                        if let invite = ClipInvite(url: activity.webpageURL) { receivedBreak = invite }
+                    }
+                    .task { if let invite = ClipInvite.takeFromClip() { receivedBreak = invite } }
+                    .sheet(item: $receivedBreak) { invite in
+                        NavigationStack {
+                            ScrollView { BreakInviteView(invite: invite).padding(20) }
+                                .toolbar {
+                                    ToolbarItem(placement: .cancellationAction) {
+                                        Button(Strings.close) { receivedBreak = nil }
+                                    }
+                                }
+                        }
+                    }
                     .task {
                         // 다른 시트(새로운 기능 · 사용법)와 겹치지 않게 늦게, 그것들이 없을 때만
                         guard !ScreenshotMode.isActive, !LaunchSafety.isSafeMode else { return }
