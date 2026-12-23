@@ -75,7 +75,6 @@
 		A1000064 /* AppTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000064 /* AppTips.swift */; };
 		A1000098 /* DayOffCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000098 /* DayOffCalendar.swift */; };
 		A1000099 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000099 /* ScreenshotMode.swift */; };
-		A10000W1 /* WorldHolidays.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000W1 /* WorldHolidays.swift */; };
 		A1000400 /* PaywallShowcaseArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000400 /* PaywallShowcaseArt.swift */; };
 		A3FFEA928086F8B5A2792749 /* MaturityFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5905F2D583D5738917370D03 /* MaturityFeatureTests.swift */; };
 		B1000001 /* GoldweekSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000001 /* GoldweekSpec.swift */; };
@@ -85,6 +84,7 @@
 		B1000005 /* UsageInsightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000005 /* UsageInsightsTests.swift */; };
 		B1000006 /* CrashReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000006 /* CrashReportsView.swift */; };
 		B1000010 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = B1000011 /* LeeoKit */; };
+		5E0A98C1D2F34B6789AB0001 /* LeeoHolidays in Frameworks */ = {isa = PBXBuildFile; productRef = 5E0A98C1D2F34B6789AB0002 /* LeeoHolidays */; };
 		B1000020 /* LeaveUsageCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000020 /* LeaveUsageCalculator.swift */; };
 		B1000021 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000021 /* TutorialView.swift */; };
 		BF28326CF828E830D60A580A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47F0004AF8483A83DDDF01B5 /* Foundation.framework */; };
@@ -233,7 +233,6 @@
 		A2000064 /* AppTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTips.swift; sourceTree = "<group>"; };
 		A2000098 /* DayOffCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOffCalendar.swift; sourceTree = "<group>"; };
 		A2000099 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
-		A20000W1 /* WorldHolidays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldHolidays.swift; sourceTree = "<group>"; };
 		A2000400 /* PaywallShowcaseArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallShowcaseArt.swift; sourceTree = "<group>"; };
 		B2000001 /* GoldweekSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldweekSpec.swift; sourceTree = "<group>"; };
 		B2000002 /* UsageReportingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageReportingService.swift; sourceTree = "<group>"; };
@@ -322,6 +321,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1000010 /* LeeoKit in Frameworks */,
+				5E0A98C1D2F34B6789AB0001 /* LeeoHolidays in Frameworks */,
 				C1000010 /* GoldweekCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -474,7 +474,6 @@
 				C1D0A11E5E1D4A7B9F000002 /* HolidayOverrides.swift */,
 				A2000061 /* NotificationService.swift */,
 				A2000012 /* HolidayService.swift */,
-				A20000W1 /* WorldHolidays.swift */,
 				A2000098 /* DayOffCalendar.swift */,
 				A2000017 /* WidgetService.swift */,
 				A2000018 /* BackupService.swift */,
@@ -809,7 +808,6 @@
 				C1D0A11E5E1D4A7B9F000001 /* HolidayOverrides.swift in Sources */,
 				A1000061 /* NotificationService.swift in Sources */,
 				A1000012 /* HolidayService.swift in Sources */,
-				A10000W1 /* WorldHolidays.swift in Sources */,
 				A1000098 /* DayOffCalendar.swift in Sources */,
 				A1000013 /* Components.swift in Sources */,
 				A1000014 /* Extensions.swift in Sources */,
@@ -1393,7 +1391,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.97.1;
+				minimumVersion = 3.98.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -1403,6 +1401,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B1000012 /* XCRemoteSwiftPackageReference "LeeoKit" */;
 			productName = LeeoKit;
+		};
+		5E0A98C1D2F34B6789AB0002 /* LeeoHolidays */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B1000012 /* XCRemoteSwiftPackageReference "LeeoKit" */;
+			productName = LeeoHolidays;
 		};
 		C1000011 /* GoldweekCore */ = {
 			isa = XCSwiftPackageProductDependency;

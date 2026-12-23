@@ -62,5 +62,5 @@ names    {"ko":"임시공휴일","en":"Temporary Public Holiday","ja":"臨時公
 
 ## 앱 안 표도 함께 고친다
 
-고침은 급한 불을 끄는 것이다. 다음 앱 업데이트 때 `HolidayService.swift` 의 표(예: `getKoreanSpecialHolidays`)에도 넣고,
+고침은 급한 불을 끄는 것이다. 다음 앱 업데이트 때 LeeoKit 의 `LeeoHolidays/HolidayTables.swift` 표(예: `getKoreanSpecialHolidays`)에도 넣고,
 그 뒤 고침 기록은 `active` 0 으로 끈다. 같은 날이 두 번 들어가도 `add` 는 같은 이름이면 건너뛰지만, 이름이 다르면 두 줄이 된다.

@@ -11,6 +11,7 @@ import SwiftData
 import CloudKit
 @testable import Goldweek
 import GoldweekCore
+import LeeoHolidays
 
 final class LeaveCalculationTests: XCTestCase {
 
@@ -2962,7 +2963,7 @@ final class OfficialScheduleFreshnessTests: XCTestCase {
         ("싱가포르 — MOM 발표 (6월)", 8, { HolidayService().isHolidayDataReliable(for: $0, country: .singapore) }),
         ("인도네시아 — SKB 3 Menteri (9~10월)", 11, { HolidayService().isHolidayDataReliable(for: $0, country: .indonesia) }),
         ("러시아 — 정부 결정 (9~10월)", 11, { HolidayService().isHolidayDataReliable(for: $0, country: .russia) }),
-        ("스페인 — 관보 BOE 지역 공휴일 (10월)", 11, { HolidayService.spainOfficialRegional[$0] != nil }),
+        ("스페인 — 관보 BOE 지역 공휴일 (10월)", 11, { PublicHolidays.isRegionReliable($0, country: .spain) }),
         ("중국 — 국무원 통지 (11월 초)", 12, { HolidayService().isHolidayDataReliable(for: $0, country: .china) }),
     ]
 
