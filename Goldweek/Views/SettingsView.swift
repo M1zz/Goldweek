@@ -250,8 +250,8 @@ struct SettingsView: View {
                         }
                         .accessibilityInputLabels([Text(Strings.planUpgrade), Text("Pro")])
                     }
-                    // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다.
-                    LeeoMemberCardRow<GoldweekSpec>()
+                    // 내 회원 카드 — 열린 기능과 '요금제 보기' 까지. 산 사람에게만 선다.
+                    LeeoMemberCardRow<GoldweekSpec>(ProManager.shared.tier.plan) { PaywallView() }
                     // 응원 · 선물도 같은 칸. 간단히 보기에서도, 무료 사용자에게도 선다.
                     if let tipJar = ProExtras.shared.tipJar {
                         TipRow(tipJar: tipJar)

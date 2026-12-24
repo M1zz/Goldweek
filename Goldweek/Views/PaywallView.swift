@@ -821,3 +821,17 @@ struct ProBannerView: View {
     ProBannerView()
         .padding()
 }
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoMemberCardRow)
+
+extension ProTier {
+    /// 무료면 nil. 페이월의 기능 줄 그대로, 새로 열린 것부터 아래 칸에서 열린 것까지 ('플러스 전부' 요약 줄은 풀어 적는다).
+    var plan: LeeoPlan? {
+        guard self > .free else { return nil }
+        return LeeoPlan(id: self == .pro ? "pro" : "plus", name: Strings.trimName(self),
+                        features: [ProTier.pro, .plus].filter { $0 <= self }
+                            .flatMap(PaywallView.features(of:))
+                            .filter { !$0.isSummary }
+                            .map { .init(icon: $0.icon, title: $0.title) })
+    }
+}
