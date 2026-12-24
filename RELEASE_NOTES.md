@@ -1,5 +1,157 @@
 # Goldweek 릴리즈 노트
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+추천 화면에 여행지 사진이 생겼어요
+연휴를 링크로 친구에게 보낼 수 있어요
+구매한 기능을 설정에서 한눈에 확인해요
+
+### App Store (English)
+
+Real travel photos in your recommendations
+Send a break to friends as a link
+See what your plan unlocks in Settings
+
+### App Store (en-GB)
+
+Real travel photos in your recommendations
+Send a break to friends as a link
+See what your plan unlocks in Settings
+
+### App Store (zh-Hans)
+
+推荐页面新增了旅行地照片
+用链接把假期发给朋友
+在设置中查看方案已解锁的功能
+
+### App Store (zh-Hant)
+
+推薦頁面新增了旅遊地照片
+用連結把假期傳給朋友
+在設定中查看方案已解鎖的功能
+
+### App Store (Japanese)
+
+おすすめ画面に旅先の写真が加わりました
+連休をリンクで友だちに送れます
+プランで使える機能を設定で確認できます
+
+### App Store (Russian)
+
+В рекомендациях появились фото мест
+Отправляйте выходные друзьям ссылкой
+Возможности вашего тарифа видны в настройках
+
+### App Store (Spanish)
+
+Fotos reales de destinos en las sugerencias
+Envía un puente a tus amigos con un enlace
+Consulta en Ajustes lo que incluye tu plan
+
+### App Store (German)
+
+Echte Reisefotos in den Empfehlungen
+Sende freie Tage als Link an Freunde
+Sieh in Einstellungen, was dein Plan kann
+
+### App Store (French)
+
+De vraies photos de voyage dans les suggestions
+Envoyez un pont à vos amis par lien
+Voyez dans Réglages ce qu'inclut votre offre
+
+### App Store (Italian)
+
+Foto vere delle mete nei suggerimenti
+Invia un ponte agli amici con un link
+Scopri in Impostazioni cosa include il piano
+
+### App Store (pt-BR)
+
+Fotos reais dos destinos nas sugestões
+Envie um feriadão aos amigos por link
+Veja em Ajustes o que seu plano libera
+
+### App Store (Thai)
+
+หน้าแนะนำมีรูปสถานที่ท่องเที่ยวจริงแล้ว
+ส่งวันหยุดยาวให้เพื่อนเป็นลิงก์ได้
+ดูฟีเจอร์ที่แพ็กเกจปลดล็อกได้ในการตั้งค่า
+
+### App Store (Vietnamese)
+
+Gợi ý nay có ảnh thật của điểm đến
+Gửi kỳ nghỉ cho bạn bè bằng liên kết
+Xem tính năng gói của bạn trong Cài đặt
+
+### App Store (Czech)
+
+Doporučení mají skutečné fotky destinací
+Pošlete volno přátelům jako odkaz
+V Nastavení uvidíte, co váš tarif odemyká
+
+### App Store (Danish)
+
+Rigtige rejsefotos i anbefalingerne
+Send en ferie til venner som link
+Se i Indstillinger, hvad din plan låser op
+
+### App Store (Greek)
+
+Αληθινές φωτογραφίες προορισμών στις προτάσεις
+Στείλτε τις αργίες σε φίλους με σύνδεσμο
+Δείτε στις Ρυθμίσεις τι ξεκλειδώνει το πλάνο
+
+### App Store (Finnish)
+
+Suosituksissa on nyt oikeita matkakuvia
+Lähetä loma ystäville linkkinä
+Näe Asetuksista, mitä pakettisi avaa
+
+### App Store (Indonesian)
+
+Foto asli destinasi di rekomendasi
+Kirim libur panjang ke teman lewat tautan
+Lihat fitur paket Anda di Pengaturan
+
+### App Store (Norwegian Bokmål)
+
+Ekte reisebilder i anbefalingene
+Send en ferie til venner som lenke
+Se i Innstillinger hva planen din låser opp
+
+### App Store (Dutch)
+
+Echte reisfoto's bij de aanbevelingen
+Stuur vrije dagen als link naar vrienden
+Bekijk in Instellingen wat je plan ontgrendelt
+
+### App Store (Polish)
+
+Prawdziwe zdjęcia miejsc w polecanych
+Wyślij wolne dni znajomym jako link
+Sprawdź w Ustawieniach, co daje Twój plan
+
+### App Store (Swedish)
+
+Riktiga resebilder bland förslagen
+Skicka en ledighet till vänner som länk
+Se i Inställningar vad din plan låser upp
+
+### App Store (Turkish)
+
+Önerilerde gerçek gezi fotoğrafları
+Tatili arkadaşlarınıza bağlantıyla gönderin
+Planınızın açtıklarını Ayarlar'da görün
+
+### App Store (Arabic)
+
+صور حقيقية للوجهات في التوصيات
+أرسل العطلة لأصدقائك برابط
+شاهد في الإعدادات ما تفتحه خطتك
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)
