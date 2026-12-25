@@ -500,7 +500,7 @@ enum CalendarError: LocalizedError {
             case .permissionDenied: return "Kalenterin käyttölupa evätty."
             case .unknownPermissionStatus: return "Tuntematon lupatila."
             case .noAvailableSource: return "Käytettävissä olevaa kalenterilähdettä ei ole."
-            case .proFeatureRequired: return "Vaatii Pro-ominaisuuden."
+            case .proFeatureRequired: return "Vaatii Pro-version."
             case .eventNotFound: return "Tapahtumaa ei löytynyt."
             case .calendarNotFound: return "Kalenteria ei löytynyt."
             }
@@ -509,7 +509,7 @@ enum CalendarError: LocalizedError {
             case .permissionDenied: return "Odmowa dostępu do kalendarza."
             case .unknownPermissionStatus: return "Nieznany stan uprawnień."
             case .noAvailableSource: return "Brak dostępnego źródła kalendarza."
-            case .proFeatureRequired: return "Wymagana funkcja Pro."
+            case .proFeatureRequired: return "Ta funkcja wymaga Pro."
             case .eventNotFound: return "Nie znaleziono wydarzenia."
             case .calendarNotFound: return "Nie znaleziono kalendarza."
             }
@@ -545,7 +545,7 @@ enum CalendarError: LocalizedError {
             case .permissionDenied: return "Доступ к календарю запрещён."
             case .unknownPermissionStatus: return "Неизвестный статус доступа."
             case .noAvailableSource: return "Нет доступного источника календарей."
-            case .proFeatureRequired: return "Нужна подписка Pro."
+            case .proFeatureRequired: return "Эта функция доступна в Pro."
             case .eventNotFound: return "Событие не найдено."
             case .calendarNotFound: return "Календарь не найден."
             }
@@ -609,7 +609,7 @@ enum CalendarError: LocalizedError {
             case .unknownPermissionStatus: return "未知的权限状态。"
             case .noAvailableSource: return "没有可用的日历源。"
             case .proFeatureRequired: return "需要Pro功能。"
-            case .eventNotFound: return "找不到事件。"
+            case .eventNotFound: return "找不到日程。"
             case .calendarNotFound: return "找不到日历。"
             }
         case .german:

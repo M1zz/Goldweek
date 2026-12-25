@@ -116,7 +116,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ يوم إجازة"
+            "value" : "%1$@ · أيام الإجازة: %2$@"
           }
         },
         "cs" : {
@@ -134,13 +134,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ Urlaubstage"
+            "value" : "%1$@ · Urlaubstage: %2$@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · άδεια %2$@ ημέρες"
+            "value" : "%1$@ · ημέρες άδειας: %2$@"
           }
         },
         "en" : {
@@ -158,19 +158,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ días de vacaciones"
+            "value" : "%1$@ · Días de vacaciones: %2$@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ päivää lomaa"
+            "value" : "%1$@ · lomapäiviä: %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ jours de congé"
+            "value" : "%1$@ · Congés : %2$@ j"
           }
         },
         "id" : {
@@ -182,7 +182,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ giorni di ferie"
+            "value" : "%1$@ · ferie: %2$@ g"
           }
         },
         "ja" : {
@@ -200,25 +200,25 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ feriedager"
+            "value" : "%1$@ · feriedager: %2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ vakantiedagen"
+            "value" : "%1$@ · %2$@ verlofdagen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · urlop: %2$@ dni"
+            "value" : "%1$@ · dni urlopu: %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ dias de férias"
+            "value" : "%1$@ · Dias de férias: %2$@"
           }
         },
         "ru" : {
@@ -230,7 +230,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · %2$@ semesterdagar"
+            "value" : "%1$@ · semesterdagar: %2$@"
           }
         },
         "th" : {
@@ -323,13 +323,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم تسجيل إجازة %1$@. المتبقي من إجازتك هذا العام: %2$@ يوم."
+            "value" : "تم تسجيل إجازة %1$@. أيام الإجازة المتبقية هذا العام: %2$@."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volno na %1$@ zapsáno. Letos vám zbývá %2$@ dní dovolené."
+            "value" : "Volno na %1$@ zapsáno. Letos ti zbývá dní dovolené: %2$@."
           }
         },
         "da" : {
@@ -341,13 +341,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Urlaub am %1$@ eingetragen. Du hast dieses Jahr noch %2$@ Urlaubstage."
+            "value" : "Urlaub am %1$@ eingetragen. Verbleibende Urlaubstage dieses Jahr: %2$@."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η άδεια για %1$@ καταχωρίστηκε. Σας απομένουν %2$@ ημέρες άδειας φέτος."
+            "value" : "Η άδεια για %1$@ καταχωρίστηκε. Ημέρες άδειας που σου μένουν φέτος: %2$@."
           }
         },
         "en" : {
@@ -365,7 +365,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listo, día libre del %1$@ registrado. Te quedan %2$@ días de vacaciones este año."
+            "value" : "Listo, día libre del %1$@ registrado. Días de vacaciones restantes este año: %2$@."
           }
         },
         "fi" : {
@@ -377,19 +377,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Congé du %1$@ enregistré. Il vous reste %2$@ jours de congé cette année."
+            "value" : "Congé du %1$@ enregistré. Jours de congé restants cette année : %2$@."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuti %1$@ sudah dicatat. Sisa cuti Anda tahun ini %2$@ hari."
+            "value" : "Cuti %1$@ sudah dicatat. Sisa cutimu tahun ini %2$@ hari."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ferie del %1$@ registrate. Ti restano %2$@ giorni quest’anno."
+            "value" : "Ferie del %1$@ registrate. Giorni di ferie rimasti quest’anno: %2$@."
           }
         },
         "ja" : {
@@ -401,7 +401,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fri %1$@ er registrert. Du har %2$@ feriedager igjen i år."
+            "value" : "Fri %1$@ er registrert. Feriedager igjen i år: %2$@."
           }
         },
         "nl" : {
@@ -419,7 +419,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folga de %1$@ registrada. Restam %2$@ dias de férias neste ano."
+            "value" : "Folga de %1$@ registrada. Dias de férias restantes neste ano: %2$@."
           }
         },
         "ru" : {
@@ -431,7 +431,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ledigheten %1$@ är registrerad. Du har %2$@ semesterdagar kvar i år."
+            "value" : "Ledigheten %1$@ är registrerad. Semesterdagar kvar i år: %2$@."
           }
         },
         "th" : {
@@ -546,73 +546,249 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "خذ %2$@ يوم إجازة (%1$@) لتحصل على %3$lld يوم راحة."
+            "value" : "خطة %1$@: أيام الإجازة %2$@، وأيام الراحة %3$lld."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vezměte si %2$@ dní dovolené (%1$@) a budete mít %3$lld dní volna."
+            "value" : "Vezmi si dovolenou (%1$@). Dní dovolené: %2$@, dní volna v kuse: %3$lld."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tag %2$@ feriedage (%1$@), så har du fri i %3$lld dage."
+            "value" : "Tag %2$@ feriedage (%1$@), så har du fri i %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dage"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nimm %2$@ Urlaubstage (%1$@) und du hast %3$lld Tage frei."
+            "value" : "Urlaubstage für %1$@: %2$@. Damit hast du %#@days@ frei."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Tag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Tage"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πάρτε %2$@ ημέρες άδεια (%1$@) και ξεκουραστείτε %3$lld ημέρες."
+            "value" : "Για %1$@, ημέρες άδειας: %2$@. Έτσι έχεις %#@days@ ρεπό."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ημέρα"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ημέρες"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take %2$@ days of leave for %1$@ and you get %3$lld days off."
+            "value" : "Take %2$@ days of leave for %1$@ and you get %#@days@ off."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take %2$@ days of leave for %1$@ and you get %3$lld days off."
+            "value" : "Take %2$@ days of leave for %1$@ and you get %#@days@ off."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si pides %2$@ días de vacaciones (%1$@), descansas %3$lld días."
+            "value" : "Días de vacaciones para %1$@: %2$@. Así descansas %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg día"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg días"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käytä %2$@ lomapäivää (%1$@), niin saat %3$lld päivää vapaata."
+            "value" : "%2$@ lomapäivällä (%1$@) saat %#@days@ vapaata."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg päivä"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg päivää"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Posez %2$@ jours de congé (%1$@) et profitez de %3$lld jours de repos."
+            "value" : "Jours de congé à poser : %2$@ (%1$@), pour %#@days@ de repos."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg jour"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg jours"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ambil cuti %2$@ hari (%1$@), Anda bisa libur %3$lld hari."
+            "value" : "Ambil cuti %2$@ hari (%1$@), kamu bisa libur %3$lld hari."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con %2$@ giorni di ferie (%1$@) stai a casa %3$lld giorni."
+            "value" : "Per %1$@: giorni di ferie da usare %2$@, giorni liberi in totale %3$lld."
           }
         },
         "ja" : {
@@ -624,13 +800,57 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta ut %2$@ feriedager (%1$@), så har du fri i %3$lld dager."
+            "value" : "Feriedager du må ta ut (%1$@): %2$@. Da har du fri i %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dager"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neem %2$@ verlofdagen op (%1$@) en je bent %3$lld dagen vrij."
+            "value" : "Neem %2$@ verlofdagen op (%1$@) en je bent %#@days@ vrij."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dagen"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pl" : {
@@ -642,7 +862,29 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usando %2$@ dias de férias (%1$@), você folga %3$lld dias."
+            "value" : "Dias de férias a usar (%1$@): %2$@. Você folga %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dia"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dias"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -654,7 +896,29 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta ut %2$@ semesterdagar (%1$@) så är du ledig i %3$lld dagar."
+            "value" : "Ta semester %1$@ (antal dagar: %2$@) så är du ledig i %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dagar"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "th" : {
@@ -718,7 +982,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ημέρες"
+            "value" : "%@ ημ."
           }
         },
         "en" : {
@@ -742,13 +1006,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ päivää"
+            "value" : "%@ pv"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jours"
+            "value" : "%@ j"
           }
         },
         "id" : {
@@ -760,7 +1024,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ giorni"
+            "value" : "%@ g"
           }
         },
         "ja" : {
@@ -790,7 +1054,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ dias"
+            "value" : "%@ d"
           }
         },
         "ru" : {
@@ -843,7 +1107,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المتبقي %@ يوم"
+            "value" : "الأيام المتبقية: %@"
           }
         },
         "cs" : {
@@ -861,13 +1125,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch %@ Tage"
+            "value" : "Tage übrig: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "απομένουν %@ ημέρες"
+            "value" : "υπόλοιπο: %@ ημ."
           }
         },
         "en" : {
@@ -885,19 +1149,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quedan %@ días"
+            "value" : "Días restantes: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ päivää jäljellä"
+            "value" : "%@ pv jäljellä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jours restants"
+            "value" : "Restant : %@ j"
           }
         },
         "id" : {
@@ -909,7 +1173,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mancano %@ giorni"
+            "value" : "Rimasti: %@ g"
           }
         },
         "ja" : {
@@ -933,13 +1197,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zostało: %@ dni"
+            "value" : "Zostało dni: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faltam %@ dias"
+            "value" : "Saldo: %@ d"
           }
         },
         "ru" : {
@@ -951,7 +1215,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ dagar kvar"
+            "value" : "Dagar kvar: %@"
           }
         },
         "th" : {
@@ -1272,7 +1536,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld%%"
+            "value" : "%%%lld"
           }
         },
         "vi" : {
@@ -1367,13 +1631,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resta il %lld%%"
+            "value" : "%lld%% rimanente"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld%%残り"
+            "value" : "残り%lld%%"
           }
         },
         "nb" : {
@@ -1421,7 +1685,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld%% kaldı"
+            "value" : "%%%lld kaldı"
           }
         },
         "vi" : {
@@ -1500,51 +1764,147 @@
           }
         },
         "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dage"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dage"
+                }
+              }
+            }
           }
         },
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Tage"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage"
+                }
+              }
+            }
           }
         },
         "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ημέρες"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ημέρα"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ημέρες"
+                }
+              }
+            }
           }
         },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
           }
         },
         "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld días"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld día"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld días"
+                }
+              }
+            }
           }
         },
         "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld päivää"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld päivä"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld päivää"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld jours"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jours"
+                }
+              }
+            }
           }
         },
         "id" : {
@@ -1554,9 +1914,21 @@
           }
         },
         "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld giorni"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorno"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorni"
+                }
+              }
+            }
           }
         },
         "ja" : {
@@ -1566,27 +1938,87 @@
           }
         },
         "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dager"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dager"
+                }
+              }
+            }
           }
         },
         "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dagen"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dagen"
+                }
+              }
+            }
           }
         },
         "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dni"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dzień"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dni"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dni"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dnia"
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dias"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -1620,9 +2052,21 @@
           }
         },
         "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dagar"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dagar"
+                }
+              }
+            }
           }
         },
         "th" : {
@@ -1708,51 +2152,147 @@
           }
         },
         "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dage"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dage"
+                }
+              }
+            }
           }
         },
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Tage"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage"
+                }
+              }
+            }
           }
         },
         "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ημέρες"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ημέρα"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ημέρες"
+                }
+              }
+            }
           }
         },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
           }
         },
         "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld días"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld día"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld días"
+                }
+              }
+            }
           }
         },
         "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld päivää"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld päivä"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld päivää"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld jours"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jours"
+                }
+              }
+            }
           }
         },
         "id" : {
@@ -1762,9 +2302,21 @@
           }
         },
         "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld giorni"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorno"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorni"
+                }
+              }
+            }
           }
         },
         "ja" : {
@@ -1774,27 +2326,87 @@
           }
         },
         "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dager"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dager"
+                }
+              }
+            }
           }
         },
         "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dagen"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dagen"
+                }
+              }
+            }
           }
         },
         "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dni"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dzień"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dni"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dni"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dnia"
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dias"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -1828,9 +2440,21 @@
           }
         },
         "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dagar"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dagar"
+                }
+              }
+            }
           }
         },
         "th" : {
@@ -1899,7 +2523,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "+%@ ημέρες"
+            "value" : "+%@ ημ."
           }
         },
         "en" : {
@@ -1923,13 +2547,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "+%@ päivää"
+            "value" : "+%@ pv"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "+%@ jours"
+            "value" : "+%@ j"
           }
         },
         "id" : {
@@ -1941,7 +2565,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "+%@ giorni"
+            "value" : "+%@ g"
           }
         },
         "ja" : {
@@ -1971,7 +2595,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "+%@ dias"
+            "value" : "+%@ d"
           }
         },
         "ru" : {
@@ -2165,7 +2789,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎉 Là hôm nay!"
+            "value" : "🎉 Hôm nay rồi!"
           }
         },
         "zh-Hans" : {
@@ -2371,7 +2995,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επόμενη μεγάλη αργία μετά τις ${from}"
+            "value" : "Επόμενο διάλειμμα μετά τις ${from}"
           }
         },
         "en" : {
@@ -2395,7 +3019,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seuraava pitkä vapaa ${from} jälkeen"
+            "value" : "Seuraava pitkä vapaa päivästä ${from} eteenpäin"
           }
         },
         "fr" : {
@@ -2769,7 +3393,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ДЕНЬ"
+            "value" : "DAY"
           }
         },
         "sv" : {
@@ -3154,7 +3778,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επόμενη μεγάλη αργία"
+            "value" : "Πλάνο επόμενου διαλείμματος"
           }
         },
         "en" : {
@@ -3321,7 +3945,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Next Holiday"
+            "value" : "Next Bank Holiday"
           }
         },
         "es" : {
@@ -3411,7 +4035,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonraki tatil"
+            "value" : "Sonraki resmî tatil"
           }
         },
         "vi" : {
@@ -3423,7 +4047,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下一个假日"
+            "value" : "下一个节假日"
           }
         },
         "zh-Hant" : {
@@ -3469,7 +4093,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Υπόλοιπη άδεια"
+            "value" : "Υπόλοιπο άδειας"
           }
         },
         "en" : {
@@ -3511,7 +4135,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ferie residue"
+            "value" : "Ferie rimaste"
           }
         },
         "ja" : {
@@ -3535,7 +4159,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resterende verlof"
+            "value" : "Resterend verlof"
           }
         },
         "pl" : {
@@ -3589,7 +4213,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "剩餘年假"
+            "value" : "剩餘特休"
           }
         }
       }
@@ -3793,51 +4417,147 @@
           }
         },
         "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dage til fornyelse"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag til fornyelse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dage til fornyelse"
+                }
+              }
+            }
           }
         },
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch %lld Tage bis zum Reset"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Tag bis zum Reset"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Tage bis zum Reset"
+                }
+              }
+            }
           }
         },
         "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ημέρες έως την ανανέωση"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ημέρα έως την ανανέωση"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ημέρες έως την ανανέωση"
+                }
+              }
+            }
           }
         },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days until reset"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day until reset"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days until reset"
+                }
+              }
+            }
           }
         },
         "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days until reset"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day until reset"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days until reset"
+                }
+              }
+            }
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld días para la renovación"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld día para la renovación"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld días para la renovación"
+                }
+              }
+            }
           }
         },
         "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld päivää uusiutumiseen"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld päivä uusiutumiseen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld päivää uusiutumiseen"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld jours avant renouvellement"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jour avant renouvellement"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jours avant renouvellement"
+                }
+              }
+            }
           }
         },
         "id" : {
@@ -3847,9 +4567,21 @@
           }
         },
         "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld giorni al rinnovo"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorno al rinnovo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorni al rinnovo"
+                }
+              }
+            }
           }
         },
         "ja" : {
@@ -3859,27 +4591,87 @@
           }
         },
         "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dager til fornyelse"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag til fornyelse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dager til fornyelse"
+                }
+              }
+            }
           }
         },
         "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nog %lld dagen tot reset"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nog %lld dag tot reset"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nog %lld dagen tot reset"
+                }
+              }
+            }
           }
         },
         "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do odnowienia: %lld dni"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Do odnowienia: %lld dzień"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Do odnowienia: %lld dni"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Do odnowienia: %lld dni"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Do odnowienia: %lld dnia"
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dias até a renovação"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia até a renovação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias até a renovação"
+                }
+              }
+            }
           }
         },
         "ru" : {
@@ -3913,9 +4705,21 @@
           }
         },
         "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dagar till förnyelse"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag till förnyelse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dagar till förnyelse"
+                }
+              }
+            }
           }
         },
         "th" : {
@@ -4034,7 +4838,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snart tid ✈️"
+            "value" : "Starter snart ✈️"
           }
         },
         "nl" : {
@@ -4111,7 +4915,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ten den už máte volno, dovolenou si brát nemusíte."
+            "value" : "Ten den už máš volno, dovolenou si brát nemusíš."
           }
         },
         "da" : {
@@ -4129,7 +4933,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Εκείνη η μέρα είναι ήδη ελεύθερη, δεν χρειάζεται να πάρετε άδεια."
+            "value" : "Εκείνη τη μέρα έχεις ήδη ρεπό, δεν χρειάζεται να πάρεις άδεια."
           }
         },
         "en" : {
@@ -4612,7 +5416,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Target"
+            "value" : "Acuan"
           }
         },
         "it" : {
@@ -4666,7 +5470,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เป้าหมาย"
+            "value" : "เกณฑ์"
           }
         },
         "tr" : {
@@ -4678,7 +5482,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mục tiêu"
+            "value" : "Mức chuẩn"
           }
         },
         "zh-Hans" : {
@@ -5077,7 +5881,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gjenstående ferie"
+            "value" : "Gjenværende ferie"
           }
         },
         "nl" : {
@@ -5147,7 +5951,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المتبقي من الإجازة %@ يوم"
+            "value" : "أيام الإجازة المتبقية: %@"
           }
         },
         "cs" : {
@@ -5165,13 +5969,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch %@ Urlaubstage"
+            "value" : "Urlaubstage übrig: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Απομένουν %@ ημέρες άδειας"
+            "value" : "Υπόλοιπο άδειας: %@ ημ."
           }
         },
         "en" : {
@@ -5189,19 +5993,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te quedan %@ días de vacaciones"
+            "value" : "Días de vacaciones restantes: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lomapäivää jäljellä"
+            "value" : "Lomapäiviä jäljellä: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jours de congé restants"
+            "value" : "Congés restants : %@ j"
           }
         },
         "id" : {
@@ -5213,7 +6017,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ti restano %@ giorni di ferie"
+            "value" : "Giorni di ferie rimasti: %@"
           }
         },
         "ja" : {
@@ -5225,25 +6029,25 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ feriedager igjen"
+            "value" : "Feriedager igjen: %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog %@ vakantiedagen"
+            "value" : "Nog %@ verlofdagen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zostało urlopu: %@ dni"
+            "value" : "Zostało dni urlopu: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restam %@ dias de férias"
+            "value" : "Dias de férias restantes: %@"
           }
         },
         "ru" : {
@@ -5255,7 +6059,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ semesterdagar kvar"
+            "value" : "Semesterdagar kvar: %@"
           }
         },
         "th" : {
@@ -5302,7 +6106,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najde nejbližší prodloužené volno, na které vám zbývající dovolená stačí, a řekne, kolik dní volna získáte za kolik dní dovolené."
+            "value" : "Najde nejbližší prodloužené volno, na které ti zbývající dovolená stačí, a řekne, kolik dní volna získáš za kolik dní dovolené."
           }
         },
         "da" : {
@@ -5320,7 +6124,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Βρίσκει την πιο κοντινή μεγάλη αργία που βγαίνει με την υπόλοιπη άδειά σας και πόσες μέρες ξεκούρασης παίρνετε με πόσες μέρες άδειας."
+            "value" : "Βρίσκει το πιο κοντινό διάλειμμα που βγαίνει με την υπόλοιπη άδειά σου και πόσες μέρες ρεπό παίρνεις με πόσες μέρες άδειας."
           }
         },
         "en" : {
@@ -5344,7 +6148,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etsii lähimmän pitkän vapaan, jonka jäljellä olevilla lomapäivillä saa, ja kertoo, montako vapaapäivää saat montako lomapäivää käyttämällä."
+            "value" : "Etsii lähimmän pitkän vapaan, jonka jäljellä olevilla lomapäivillä saa, ja kertoo, montako lomapäivää se vie ja montako vapaapäivää saat."
           }
         },
         "fr" : {
@@ -5356,7 +6160,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mencari libur panjang terdekat yang bisa dibuat dengan sisa cuti Anda, berapa hari cuti yang dipakai, dan berapa hari Anda libur."
+            "value" : "Mencari libur panjang terdekat yang bisa dibuat dengan sisa cutimu, serta berapa hari cuti yang dipakai dan berapa hari kamu libur."
           }
         },
         "it" : {
@@ -5398,7 +6202,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Находит ближайшие длинные выходные, на которые хватит оставшегося отпуска, и говорит, сколько дней отпуска даст сколько дней отдыха."
+            "value" : "Находит ближайшие длинные выходные, на которые хватит оставшегося отпуска, и подсказывает, сколько дней отпуска понадобится и сколько дней вы отдохнёте."
           }
         },
         "sv" : {
@@ -5469,7 +6273,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν βρέθηκε μεγάλη αργία που να βγαίνει με την υπόλοιπη άδειά σας."
+            "value" : "Δεν βρέθηκε διάλειμμα που να βγαίνει με την υπόλοιπη άδειά σου."
           }
         },
         "en" : {
@@ -5505,7 +6309,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak ada libur panjang yang bisa dibuat dengan sisa cuti Anda."
+            "value" : "Tidak ada libur panjang yang bisa dibuat dengan sisa cutimu."
           }
         },
         "it" : {
@@ -5547,7 +6351,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "С оставшимся отпуском не удалось найти длинных выходных."
+            "value" : "Не удалось найти длинные выходные, на которые хватило бы оставшегося отпуска."
           }
         },
         "sv" : {
@@ -5605,7 +6409,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se din resterende ferie og kommende fri"
+            "value" : "Se din resterende og kommende ferie"
           }
         },
         "de" : {
@@ -5617,19 +6421,19 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δες την υπόλοιπη άδειά σου και τις επερχόμενες διακοπές"
+            "value" : "Δες την υπόλοιπη άδειά σου και τις επερχόμενες άδειες"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check your remaining leave and upcoming vacations"
+            "value" : "Check your remaining and upcoming leave"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check your remaining leave and upcoming holidays"
+            "value" : "Check your remaining and upcoming leave"
           }
         },
         "es" : {
@@ -5653,7 +6457,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat sisa cuti dan liburan berikutnya"
+            "value" : "Lihat sisa cuti dan cuti mendatang"
           }
         },
         "it" : {
@@ -5671,19 +6475,19 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se gjenstående ferie og kommende fridager"
+            "value" : "Se gjenværende ferie og kommende fridager"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bekijk je resterende verlof en komende vakanties"
+            "value" : "Bekijk je resterende verlof en komend verlof"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sprawdź pozostały urlop i nadchodzące wakacje"
+            "value" : "Sprawdź pozostały urlop i nadchodzące urlopy"
           }
         },
         "pt-BR" : {
@@ -5707,13 +6511,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ดูวันลาคงเหลือและวันหยุดที่กำลังจะถึง"
+            "value" : "ดูวันลาคงเหลือและวันลาที่กำลังจะถึง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kalan izinlerini ve yaklaşan tatillerini gör"
+            "value" : "Kalan iznini ve yaklaşan izinlerini gör"
           }
         },
         "vi" : {
@@ -5802,7 +6606,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saran libur untuk tahun depan tersedia di versi berbayar."
+            "value" : "Rekomendasi libur untuk tahun depan tersedia di versi berbayar."
           }
         },
         "it" : {
@@ -5844,7 +6648,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подсказки на следующий год доступны в платной версии."
+            "value" : "Рекомендации на следующий год доступны в платной версии."
           }
         },
         "sv" : {
@@ -6194,7 +6998,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenašel jsem žádný nadcházející svátek."
+            "value" : "Žádný nadcházející svátek se nepodařilo najít."
           }
         },
         "da" : {
@@ -6224,7 +7028,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I couldn’t find an upcoming holiday."
+            "value" : "I couldn’t find an upcoming bank holiday."
           }
         },
         "es" : {
@@ -6278,7 +7082,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie znalazłem nadchodzącego święta."
+            "value" : "Nie udało się znaleźć nadchodzącego święta."
           }
         },
         "pt-BR" : {
@@ -6290,7 +7094,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не нашёл ближайших праздников."
+            "value" : "Не удалось найти ближайшие праздники."
           }
         },
         "sv" : {
@@ -6308,7 +7112,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yaklaşan bir tatil bulamadım."
+            "value" : "Yaklaşan bir resmî tatil bulunamadı."
           }
         },
         "vi" : {
@@ -6320,7 +7124,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有找到即将到来的假日。"
+            "value" : "没有找到即将到来的节假日。"
           }
         },
         "zh-Hant" : {
@@ -6521,7 +7325,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Next Holiday"
+            "value" : "Next Bank Holiday"
           }
         },
         "es" : {
@@ -6605,7 +7409,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonraki tatil"
+            "value" : "Sonraki resmî tatil"
           }
         },
         "vi" : {
@@ -6617,7 +7421,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下一个假日"
+            "value" : "下一个节假日"
           }
         },
         "zh-Hant" : {
@@ -6658,7 +7462,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σας λέει την επόμενη αργία και σε πόσες ημέρες είναι."
+            "value" : "Σου λέει την επόμενη αργία και πόσες ημέρες μένουν."
           }
         },
         "en" : {
@@ -6670,7 +7474,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tells you the next public holiday and how many days away it is."
+            "value" : "Tells you the next bank holiday and how many days away it is."
           }
         },
         "es" : {
@@ -6748,7 +7552,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บอกวันหยุดราชการถัดไปและอีกกี่วัน"
+            "value" : "บอกวันหยุดนักขัตฤกษ์ถัดไปและอีกกี่วัน"
           }
         },
         "tr" : {
@@ -6766,7 +7570,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "告诉你下一个公共假日以及还有几天。"
+            "value" : "告诉你下一个节假日以及还有几天。"
           }
         },
         "zh-Hant" : {
@@ -6789,43 +7593,209 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Příští svátek je %2$@ (%1$@), za %3$lld dní."
+            "value" : "Příští svátek je %2$@ (%1$@), za %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg den"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dny"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dne"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dní"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Næste helligdag er %2$@ den %1$@, om %3$lld dage."
+            "value" : "Næste helligdag er %2$@ den %1$@, om %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dage"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der nächste Feiertag ist %2$@ am %1$@, in %3$lld Tagen."
+            "value" : "Der nächste Feiertag ist %2$@ am %1$@, in %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Tag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Tagen"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η επόμενη αργία είναι %2$@ στις %1$@, σε %3$lld ημέρες."
+            "value" : "Η επόμενη αργία είναι %2$@ στις %1$@, σε %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ημέρα"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg ημέρες"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The next holiday is %2$@ on %1$@, in %3$lld days."
+            "value" : "The next holiday is %2$@ on %1$@, in %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The next holiday is %2$@ on %1$@, in %3$lld days."
+            "value" : "The next bank holiday is %2$@ on %1$@, in %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El próximo festivo es %2$@, el %1$@, dentro de %3$lld días."
+            "value" : "El próximo festivo es %2$@, el %1$@, dentro de %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg día"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg días"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fi" : {
@@ -6837,7 +7807,29 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le prochain jour férié est %2$@, le %1$@, dans %3$lld jours."
+            "value" : "Le prochain jour férié est %2$@, le %1$@, dans %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg jour"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg jours"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "id" : {
@@ -6849,7 +7841,29 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La prossima festività è %2$@, il %1$@, tra %3$lld giorni."
+            "value" : "La prossima festività è %2$@, il %1$@, tra %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg giorno"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg giorni"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
@@ -6861,37 +7875,159 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neste helligdag er %2$@ %1$@, om %3$lld dager."
+            "value" : "Neste helligdag er %2$@ %1$@, om %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dager"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De volgende feestdag is %2$@ op %1$@, over %3$lld dagen."
+            "value" : "De volgende feestdag is %2$@ op %1$@, over %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dagen"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Następne święto to %2$@ (%1$@), za %3$lld dni."
+            "value" : "Następne święto to %2$@ (%1$@). Zostało dni: %3$lld."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O próximo feriado é %2$@, em %1$@, daqui a %3$lld dias."
+            "value" : "O próximo feriado é %2$@, em %1$@, daqui a %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dia"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dias"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Следующий праздник — %2$@, %1$@, через %3$lld дн."
+            "value" : "Следующий праздник — %2$@, %1$@, через %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg день"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg дня"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg дней"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg дня"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nästa helgdag är %2$@ den %1$@, om %3$lld dagar."
+            "value" : "Nästa helgdag är %2$@ den %1$@, om %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg dagar"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "th" : {
@@ -6903,7 +8039,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonraki tatil %1$@ tarihinde %2$@, %3$lld gün sonra."
+            "value" : "Sonraki resmî tatil %1$@ tarihinde %2$@, %3$lld gün sonra."
           }
         },
         "vi" : {
@@ -6915,7 +8051,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下一个假日是%1$@的%2$@，还有 %3$lld 天。"
+            "value" : "下一个节假日是%1$@的%2$@，还有 %3$lld 天。"
           }
         },
         "zh-Hant" : {
@@ -6956,7 +8092,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επόμενη μεγάλη αργία"
+            "value" : "Πλάνο επόμενου διαλείμματος"
           }
         },
         "en" : {
@@ -7313,7 +8449,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volgende vakantie"
+            "value" : "Volgend verlof"
           }
         },
         "pl" : {
@@ -7389,7 +8525,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tæl ned til din næste fri"
+            "value" : "Tæl ned til din næste ferie"
           }
         },
         "de" : {
@@ -7401,7 +8537,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μέτρα αντίστροφα τις ημέρες μέχρι το επόμενο ρεπό σου"
+            "value" : "Μέτρα αντίστροφα τις ημέρες μέχρι την επόμενη άδειά σου"
           }
         },
         "en" : {
@@ -7425,7 +8561,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lasketaan päiviä seuraavaan vapaaseesi"
+            "value" : "Seuraa lähtölaskentaa seuraavaan vapaaseesi"
           }
         },
         "fr" : {
@@ -7491,13 +8627,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "นับถอยหลังสู่วันหยุดครั้งถัดไป"
+            "value" : "นับถอยหลังสู่วันลาครั้งถัดไป"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir sonraki tatiline kalan günleri geri sayımla gör"
+            "value" : "Bir sonraki iznine kalan günleri geri sayımla gör"
           }
         },
         "vi" : {
@@ -7532,7 +8668,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nejdřív si v aplikaci nastavte dovolenou."
+            "value" : "Nejdřív si v aplikaci nastav dovolenou."
           }
         },
         "da" : {
@@ -7550,7 +8686,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ρυθμίστε πρώτα την άδειά σας στην εφαρμογή."
+            "value" : "Ρύθμισε πρώτα την άδειά σου στην εφαρμογή."
           }
         },
         "en" : {
@@ -7586,7 +8722,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atur cuti Anda di aplikasi terlebih dahulu."
+            "value" : "Atur cutimu di aplikasi terlebih dahulu."
           }
         },
         "it" : {
@@ -7664,7 +8800,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請先在 App 裡設定年假。"
+            "value" : "請先在 App 裡設定特休。"
           }
         }
       }
@@ -7789,7 +8925,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึก"
+            "value" : "หมายเหตุ"
           }
         },
         "tr" : {
@@ -7842,7 +8978,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viertel Tag"
+            "value" : "Vierteltag"
           }
         },
         "el" : {
@@ -7872,7 +9008,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neljännespäivä"
+            "value" : "Neljäsosapäivä"
           }
         },
         "fr" : {
@@ -7920,7 +9056,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um quarto de dia"
+            "value" : "Quarto de dia"
           }
         },
         "ru" : {
@@ -7938,7 +9074,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ลา 1 ใน 4 วัน"
+            "value" : "ลาเสี้ยววัน"
           }
         },
         "tr" : {
@@ -8187,7 +9323,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extra"
+            "value" : "Bonus"
           }
         },
         "ja" : {
@@ -8217,7 +9353,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extra"
+            "value" : "Bônus"
           }
         },
         "ru" : {
@@ -8253,13 +9389,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "奖励假"
+            "value" : "奖励年假"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "額外"
+            "value" : "獎勵"
           }
         }
       }
@@ -9016,7 +10152,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Který den si berete volno?"
+            "value" : "Který den si bereš volno?"
           }
         },
         "da" : {
@@ -9034,7 +10170,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ποια μέρα παίρνετε άδεια;"
+            "value" : "Ποια μέρα παίρνεις άδεια;"
           }
         },
         "en" : {
@@ -9070,7 +10206,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hari apa Anda cuti?"
+            "value" : "Tanggal berapa kamu cuti?"
           }
         },
         "it" : {
@@ -9307,7 +10443,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ يوم إجازة"
+            "value" : "أيام الإجازة: %@"
           }
         },
         "cs" : {
@@ -9325,13 +10461,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Urlaubstage"
+            "value" : "Urlaubstage: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ημέρες άδειας"
+            "value" : "Άδεια: %@ ημ."
           }
         },
         "en" : {
@@ -9349,19 +10485,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ días de vacaciones"
+            "value" : "Días de vacaciones: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lomapäivää"
+            "value" : "Lomapäiviä: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jours de congé"
+            "value" : "Congés : %@ j"
           }
         },
         "id" : {
@@ -9373,7 +10509,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ giorni di ferie"
+            "value" : "Ferie: %@ g"
           }
         },
         "ja" : {
@@ -9385,25 +10521,25 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ feriedager"
+            "value" : "Feriedager: %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ vakantiedagen"
+            "value" : "%@ verlofdagen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Urlop: %@ dni"
+            "value" : "Dni urlopu: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ dias de férias"
+            "value" : "Dias de férias: %@"
           }
         },
         "ru" : {
@@ -9415,7 +10551,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ semesterdagar"
+            "value" : "Semesterdagar: %@"
           }
         },
         "th" : {
@@ -9455,7 +10591,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المتبقي من الإجازة %@ يوم"
+            "value" : "أيام الإجازة المتبقية: %@"
           }
         },
         "cs" : {
@@ -9473,13 +10609,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch %@ Urlaubstage"
+            "value" : "Urlaubstage übrig: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Απομένουν %@ ημέρες άδειας"
+            "value" : "Υπόλοιπο άδειας: %@ ημ."
           }
         },
         "en" : {
@@ -9497,19 +10633,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quedan %@ días de vacaciones"
+            "value" : "Días de vacaciones restantes: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lomapäivää jäljellä"
+            "value" : "Lomapäiviä jäljellä: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jours de congé restants"
+            "value" : "Congés restants : %@ j"
           }
         },
         "id" : {
@@ -9521,7 +10657,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restano %@ giorni di ferie"
+            "value" : "Ferie rimaste: %@ g"
           }
         },
         "ja" : {
@@ -9533,25 +10669,25 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ feriedager igjen"
+            "value" : "Feriedager igjen: %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog %@ vakantiedagen"
+            "value" : "Nog %@ verlofdagen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozostało urlopu: %@ dni"
+            "value" : "Pozostało dni urlopu: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restam %@ dias de férias"
+            "value" : "Dias de férias restantes: %@"
           }
         },
         "ru" : {
@@ -9563,7 +10699,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ semesterdagar kvar"
+            "value" : "Semesterdagar kvar: %@"
           }
         },
         "th" : {
@@ -9978,7 +11114,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ferieforbrukstempo"
+            "value" : "Forbrukstempo for ferie"
           }
         },
         "nl" : {
@@ -10197,13 +11333,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذّر التسجيل، فلم يتبقَّ لك سوى %@ يوم من الإجازة."
+            "value" : "تعذّر التسجيل لأن رصيدك لا يكفي. أيام الإجازة المتبقية: %@."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nelze zapsat – zbývá vám jen %@ dní dovolené."
+            "value" : "Nelze zapsat – zbývající dny dovolené: jen %@."
           }
         },
         "da" : {
@@ -10215,13 +11351,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht eingetragen – du hast nur noch %@ Urlaubstage."
+            "value" : "Nicht eingetragen – verbleibende Urlaubstage: nur %@."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν καταχωρίστηκε· σας απομένουν μόνο %@ ημέρες άδειας."
+            "value" : "Δεν καταχωρίστηκε. Ημέρες άδειας που σου μένουν: %@."
           }
         },
         "en" : {
@@ -10239,7 +11375,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo registrar: solo te quedan %@ días de vacaciones."
+            "value" : "No se pudo registrar. Días de vacaciones restantes: solo %@."
           }
         },
         "fi" : {
@@ -10251,19 +11387,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible d'enregistrer : il ne vous reste que %@ jours de congé."
+            "value" : "Congé non enregistré. Jours de congé restants : seulement %@."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak bisa dicatat karena sisa cuti Anda tinggal %@ hari."
+            "value" : "Tidak bisa dicatat karena sisa cutimu tinggal %@ hari."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non registrato: ti restano solo %@ giorni di ferie."
+            "value" : "Non registrato: i giorni di ferie rimasti sono solo %@."
           }
         },
         "ja" : {
@@ -10275,7 +11411,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kunne ikke registreres – du har bare %@ feriedager igjen."
+            "value" : "Kunne ikke registreres. Du har for lite ferie igjen (feriedager: %@)."
           }
         },
         "nl" : {
@@ -10293,7 +11429,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não deu para registrar: restam só %@ dias de férias."
+            "value" : "Não deu para registrar. Dias de férias restantes: só %@."
           }
         },
         "ru" : {
@@ -10305,7 +11441,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kunde inte registreras – du har bara %@ semesterdagar kvar."
+            "value" : "Kunde inte registreras – semesterdagar kvar: %@."
           }
         },
         "th" : {
@@ -10650,7 +11786,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Řekne, kolik dní dovolené vám letos zbývá."
+            "value" : "Řekne, kolik dní dovolené ti letos zbývá."
           }
         },
         "da" : {
@@ -10668,7 +11804,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σας λέει πόσες ημέρες άδειας σας απομένουν φέτος."
+            "value" : "Σου λέει πόσες ημέρες άδειας σου μένουν φέτος."
           }
         },
         "en" : {
@@ -10704,7 +11840,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memberi tahu sisa hari cuti Anda tahun ini."
+            "value" : "Memberi tahu sisa hari cutimu tahun ini."
           }
         },
         "it" : {
@@ -10782,7 +11918,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "告訴你今年還剩多少天年假。"
+            "value" : "告訴你今年還剩多少天特休。"
           }
         }
       }
@@ -10793,13 +11929,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المتبقي من إجازتك هذا العام: %@ يوم."
+            "value" : "أيام الإجازة المتبقية هذا العام: %@."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letos vám zbývá %@ dní dovolené."
+            "value" : "Letos ti zbývá dní dovolené: %@."
           }
         },
         "da" : {
@@ -10811,13 +11947,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast dieses Jahr noch %@ Urlaubstage."
+            "value" : "Verbleibende Urlaubstage dieses Jahr: %@."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σας απομένουν %@ ημέρες άδειας φέτος."
+            "value" : "Ημέρες άδειας που σου μένουν φέτος: %@."
           }
         },
         "en" : {
@@ -10835,7 +11971,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te quedan %@ días de vacaciones este año."
+            "value" : "Días de vacaciones restantes este año: %@."
           }
         },
         "fi" : {
@@ -10847,19 +11983,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il vous reste %@ jours de congé cette année."
+            "value" : "Jours de congé restants cette année : %@."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sisa cuti Anda tahun ini %@ hari."
+            "value" : "Sisa cutimu tahun ini %@ hari."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ti restano %@ giorni di ferie quest’anno."
+            "value" : "Giorni di ferie rimasti quest’anno: %@."
           }
         },
         "ja" : {
@@ -10871,7 +12007,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har %@ feriedager igjen i år."
+            "value" : "Feriedager igjen i år: %@."
           }
         },
         "nl" : {
@@ -10889,7 +12025,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restam %@ dias de férias neste ano."
+            "value" : "Dias de férias restantes neste ano: %@."
           }
         },
         "ru" : {
@@ -10901,7 +12037,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har %@ semesterdagar kvar i år."
+            "value" : "Semesterdagar kvar i år: %@."
           }
         },
         "th" : {
@@ -10931,7 +12067,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今年還剩 %@ 天年假。"
+            "value" : "今年還剩 %@ 天特休。"
           }
         }
       }
@@ -10948,7 +12084,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hledá prodloužené volno po tomto datu. Nechte prázdné pro hledání od dneška."
+            "value" : "Hledá prodloužené volno po tomto datu. Nech prázdné pro hledání od dneška."
           }
         },
         "da" : {
@@ -10966,7 +12102,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ψάχνει μεγάλες αργίες μετά από αυτή την ημερομηνία. Αφήστε το κενό για αναζήτηση από σήμερα."
+            "value" : "Ψάχνει διαλείμματα μετά από αυτή την ημερομηνία. Άφησέ το κενό για αναζήτηση από σήμερα."
           }
         },
         "en" : {
@@ -10990,7 +12126,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etsii pitkiä vapaita tämän päivän jälkeen. Jätä tyhjäksi, niin haku alkaa tästä päivästä."
+            "value" : "Etsii pitkiä vapaita valitun päivän jälkeen. Jätä tyhjäksi, niin haku alkaa tästä päivästä."
           }
         },
         "fr" : {
@@ -11056,7 +12192,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ค้นหาวันหยุดยาวหลังวันที่นี้ ถ้าเว้นว่างจะเริ่มค้นจากวันนี้"
+            "value" : "ค้นหาวันหยุดยาวหลังวันที่ที่เลือก ถ้าเว้นว่างจะเริ่มค้นจากวันนี้"
           }
         },
         "tr" : {
@@ -11096,7 +12232,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "dní"
+            "value" : "d"
           }
         },
         "da" : {
@@ -11138,13 +12274,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "päivää"
+            "value" : "pv"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "jours"
+            "value" : "j"
           }
         },
         "id" : {
@@ -11609,7 +12745,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "残率"
+            "value" : "残り"
           }
         },
         "nb" : {
@@ -11691,13 +12827,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sleduj D-day a zbývající dovolenou na zamčené obrazovce"
+            "value" : "Sleduj odpočet a zbývající dovolenou na zamčené obrazovce"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se D-day og resterende ferie på låseskærmen"
+            "value" : "Se nedtælling og resterende ferie på låseskærmen"
           }
         },
         "de" : {
@@ -11715,19 +12851,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check your D-day and remaining leave on the lock screen"
+            "value" : "See a countdown to your next time off and your remaining leave on the Lock Screen"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check your D-day and remaining leave on the lock screen"
+            "value" : "See a countdown to your next time off and your remaining leave on the Lock Screen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulta la cuenta atrás y tus vacaciones restantes en la pantalla bloqueada"
+            "value" : "Consulta la cuenta atrás y tus vacaciones restantes en la pantalla de bloqueo"
           }
         },
         "fi" : {
@@ -11757,25 +12893,25 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ロック画面でD-dayと残り有給を確認"
+            "value" : "ロック画面で次の休暇までの日数と残り有給を確認"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se D-dag og gjenstående ferie på låseskjermen"
+            "value" : "Se nedtelling og gjenværende ferie på låst skjerm"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aftellen en resterend verlof op je vergrendelscherm"
+            "value" : "Aftellen en resterend verlof op je toegangsscherm"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sprawdź D-day i pozostały urlop na ekranie blokady"
+            "value" : "Sprawdź odliczanie do urlopu i pozostały urlop na ekranie blokady"
           }
         },
         "pt-BR" : {
@@ -11787,13 +12923,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D-day и остаток отпуска на экране блокировки"
+            "value" : "Обратный отсчёт и остаток отпуска на экране блокировки"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se din D-dag och kvarvarande semester på låsskärmen"
+            "value" : "Se nedräkningen och kvarvarande semester på låsskärmen"
           }
         },
         "th" : {
@@ -11805,7 +12941,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D-day'ini ve kalan izinlerini Kilit Ekranı'nda gör"
+            "value" : "D-day'ini ve kalan iznini Kilitli Ekran'da gör"
           }
         },
         "vi" : {
@@ -11899,13 +13035,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Equilibrato"
+            "value" : "In linea"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ちょうどいい"
+            "value" : "適正"
           }
         },
         "nb" : {
@@ -11929,7 +13065,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Equilibrado"
+            "value" : "No ritmo"
           }
         },
         "ru" : {
@@ -11953,7 +13089,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dengeli"
+            "value" : "Yolunda"
           }
         },
         "vi" : {
@@ -11965,7 +13101,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正好"
+            "value" : "正常"
           }
         },
         "zh-Hant" : {
@@ -11987,13 +13123,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V pořádku ✓"
+            "value" : "Akorát ✓"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Som planlagt ✓"
+            "value" : "Passende ✓"
           }
         },
         "de" : {
@@ -12035,13 +13171,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dans les temps ✓"
+            "value" : "Équilibré ✓"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sesuai ✓"
+            "value" : "Pas ✓"
           }
         },
         "it" : {
@@ -12119,7 +13255,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正常 ✓"
+            "value" : "剛好 ✓"
           }
         }
       }
@@ -12664,7 +13800,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cały urlop"
+            "value" : "Łączny urlop"
           }
         },
         "pt-BR" : {
@@ -12747,7 +13883,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Καταχωρίζει μία ή μισή μέρα άδειας και σας λέει πόση απομένει."
+            "value" : "Καταχωρίζει μία ή μισή μέρα άδειας και σου λέει πόση απομένει."
           }
         },
         "en" : {
@@ -12980,7 +14116,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Semester"
+            "value" : "Ledighet"
           }
         },
         "th" : {
@@ -13026,13 +14162,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D-Day dovolené"
+            "value" : "Odpočet do dovolené"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ferie D-Day"
+            "value" : "Nedtælling til ferie"
           }
         },
         "de" : {
@@ -13050,13 +14186,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave D-Day"
+            "value" : "Time Off Countdown"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave D-Day"
+            "value" : "Time Off Countdown"
           }
         },
         "es" : {
@@ -13068,7 +14204,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lomaan lähtölaskenta"
+            "value" : "Lähtölaskenta lomaan"
           }
         },
         "fr" : {
@@ -13092,13 +14228,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "休暇D-Day"
+            "value" : "休暇カウントダウン"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ferie D-dag"
+            "value" : "Nedtelling til ferie"
           }
         },
         "nl" : {
@@ -13110,7 +14246,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D-Day urlopu"
+            "value" : "Odliczanie do urlopu"
           }
         },
         "pt-BR" : {
@@ -13122,13 +14258,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отпуск: D-Day"
+            "value" : "Дней до отпуска"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Semester D-dag"
+            "value" : "Nedräkning till ledighet"
           }
         },
         "th" : {
@@ -13181,7 +14317,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skal vi planlægge din næste fri?"
+            "value" : "Skal vi planlægge din næste ferie?"
           }
         },
         "de" : {
@@ -13193,7 +14329,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Να σχεδιάσουμε το επόμενο ρεπό σου;"
+            "value" : "Να σχεδιάσουμε την επόμενη άδειά σου;"
           }
         },
         "en" : {
@@ -13473,7 +14609,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozsah"
+            "value" : "Délka volna"
           }
         },
         "da" : {
@@ -13557,7 +14693,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wymiar urlopu"
+            "value" : "Długość urlopu"
           }
         },
         "pt-BR" : {
@@ -13605,7 +14741,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請假時長"
+            "value" : "休假長度"
           }
         }
       }
@@ -13681,7 +14817,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna ferie in programma"
+            "value" : "Niente ferie in programma"
           }
         },
         "ja" : {
@@ -13829,7 +14965,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna ferie"
+            "value" : "Niente ferie"
           }
         },
         "ja" : {
@@ -14038,7 +15174,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở ngày nghỉ"
+            "value" : "Mở mục nghỉ phép"
           }
         },
         "zh-Hans" : {

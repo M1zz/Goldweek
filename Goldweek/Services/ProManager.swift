@@ -753,7 +753,7 @@ enum ProPurchaseError: LocalizedError {
             }
         case .japanese:
             switch self {
-            case .productNotFound: return "製品が見つかりません。"
+            case .productNotFound: return "商品が見つかりません。"
             case .verificationFailed: return "購入の検証に失敗しました。"
             case .purchaseFailed: return "購入に失敗しました。"
             }

@@ -61,7 +61,7 @@ extension Strings {
         case .russian: return "Семейная дата"
         case .indonesian: return "Hari keluarga"
         case .thai: return "วันสำคัญของครอบครัว"
-        case .vietnamese: return "Ngày của gia đình"
+        case .vietnamese: return "Ngày kỷ niệm gia đình"
         case .arabic: return "مناسبة عائلية"
         }
     }
@@ -83,14 +83,14 @@ extension Strings {
         case .swedish: return "För familjen är det här helgdagar. De får ett hjärta i kalendern, en påminnelse två veckor innan om att ta ledigt, och förslag som innehåller dem visas först. Ditt semestersaldo påverkas inte."
         case .norwegian: return "For familien er dette helligdager. De får et hjerte i kalenderen, en påminnelse to uker før om å ta fri, og forslag som inneholder dem kommer først. Feriesaldoen endres ikke."
         case .danish: return "For familien er det helligdage. De får et hjerte i kalenderen, en påmindelse to uger før om at tage fri, og forslag med dem kommer først. Din feriesaldo ændres ikke."
-        case .finnish: return "Perheelle nämä ovat juhlapäiviä. Ne merkitään kalenteriin sydämellä, saat muistutuksen kaksi viikkoa ennen vapaan pyytämisestä, ja niitä sisältävät ehdotukset näytetään ensin. Lomasaldosi ei muutu."
+        case .finnish: return "Perheelle nämä ovat juhlapäiviä. Ne merkitään kalenteriin sydämellä, saat kaksi viikkoa aiemmin muistutuksen pyytää vapaata, ja niitä sisältävät ehdotukset näytetään ensin. Lomasaldosi ei muutu."
         case .polish: return "Dla rodziny to święta. Mają serduszko w kalendarzu, dwa tygodnie wcześniej dostaniesz przypomnienie o wzięciu wolnego, a propozycje z tymi dniami są na górze. Saldo urlopu się nie zmienia."
         case .czech: return "Pro rodinu jsou to svátky. V kalendáři mají srdíčko, dva týdny předem ti přijde připomínka, ať si vezmeš volno, a návrhy s těmito dny jsou první. Zůstatek dovolené se nemění."
         case .greek: return "Για την οικογένεια είναι γιορτές. Σημειώνονται με καρδιά στο ημερολόγιο, λαμβάνεις υπενθύμιση δύο εβδομάδες πριν για να πάρεις άδεια και οι προτάσεις που τις περιλαμβάνουν μπαίνουν πρώτες. Το υπόλοιπο άδειας δεν αλλάζει."
         case .turkish: return "Bu günler ailen için bayram gibidir. Takvimde kalple işaretlenir, iki hafta önce izin alman için hatırlatılır ve bu günleri içeren öneriler öne çıkar. İzin bakiyen değişmez."
         case .russian: return "Для семьи это праздники. В календаре они отмечены сердечком, за две недели придёт напоминание взять выходной, а варианты отдыха с этими днями будут первыми. Остаток отпуска не меняется."
-        case .indonesian: return "Bagi keluarga, hari-hari ini seperti hari libur. Ditandai hati di kalender, ada pengingat dua minggu sebelumnya untuk mengambil cuti, dan saran libur yang mencakupnya tampil lebih dulu. Saldo cuti tidak berubah."
-        case .thai: return "สำหรับครอบครัว วันเหล่านี้ก็เหมือนวันหยุด จะมีรูปหัวใจในปฏิทิน แจ้งเตือนล่วงหน้าสองสัปดาห์ให้ลา และคำแนะนำวันหยุดที่มีวันนี้จะขึ้นก่อน วันลาคงเหลือไม่เปลี่ยน"
+        case .indonesian: return "Bagi keluarga, hari-hari ini seperti hari libur. Ditandai hati di kalender, ada pengingat dua minggu sebelumnya untuk mengambil cuti, dan rekomendasi libur yang mencakupnya tampil lebih dulu. Perhitungan cuti tidak berubah."
+        case .thai: return "สำหรับครอบครัว วันเหล่านี้ก็เหมือนวันหยุด จะมีรูปหัวใจในปฏิทิน แจ้งเตือนล่วงหน้าสองสัปดาห์ให้ลา และคำแนะนำวันหยุดที่มีวันเหล่านี้จะขึ้นก่อน วันลาคงเหลือไม่เปลี่ยน"
         case .vietnamese: return "Với gia đình, đây là những ngày như ngày lễ. Chúng được đánh dấu trái tim trên lịch, bạn được nhắc trước hai tuần để xin nghỉ, và gợi ý kỳ nghỉ có những ngày này sẽ hiện trước. Số ngày phép không đổi."
         case .arabic: return "هذه الأيام بمثابة أعياد لعائلتك. تظهر بقلب على التقويم، ونذكّرك قبلها بأسبوعين لتحجز إجازتك، ونقدّم الاقتراحات التي تشملها. رصيد إجازتك لا يتغير."
         }
@@ -118,7 +118,7 @@ extension Strings {
         case .greek: return "Πρόσθεσε γενέθλια ή επέτειο γάμου"
         case .turkish: return "Bir doğum günü ya da evlilik yıl dönümü ekle"
         case .russian: return "Добавьте день рождения или годовщину свадьбы"
-        case .indonesian: return "Tambahkan ulang tahun atau hari pernikahan"
+        case .indonesian: return "Tambahkan ulang tahun atau ulang tahun pernikahan"
         case .thai: return "เพิ่มวันเกิดหรือวันครบรอบแต่งงาน"
         case .vietnamese: return "Thêm sinh nhật hoặc ngày cưới"
         case .arabic: return "أضف عيد ميلاد أو ذكرى زواج"
@@ -139,17 +139,17 @@ extension Strings {
         case .chineseTraditional: return "新增紀念日"
         case .dutch: return "Dag toevoegen"
         case .swedish: return "Lägg till dag"
-        case .norwegian: return "Legg til dag"
-        case .danish: return "Tilføj dag"
-        case .finnish: return "Lisää päivä"
+        case .norwegian: return "Legg til merkedag"
+        case .danish: return "Tilføj mærkedag"
+        case .finnish: return "Lisää merkkipäivä"
         case .polish: return "Dodaj datę"
         case .czech: return "Přidat výročí"
         case .greek: return "Προσθήκη γιορτής"
-        case .turkish: return "Gün ekle"
+        case .turkish: return "Aile günü ekle"
         case .russian: return "Добавить дату"
-        case .indonesian: return "Tambah hari"
+        case .indonesian: return "Tambah hari penting"
         case .thai: return "เพิ่มวันสำคัญ"
-        case .vietnamese: return "Thêm ngày"
+        case .vietnamese: return "Thêm ngày kỷ niệm"
         case .arabic: return "إضافة مناسبة"
         }
     }
@@ -168,17 +168,17 @@ extension Strings {
         case .chineseTraditional: return "編輯紀念日"
         case .dutch: return "Dag bewerken"
         case .swedish: return "Redigera dag"
-        case .norwegian: return "Rediger dag"
-        case .danish: return "Rediger dag"
-        case .finnish: return "Muokkaa päivää"
+        case .norwegian: return "Rediger merkedag"
+        case .danish: return "Rediger mærkedag"
+        case .finnish: return "Muokkaa merkkipäivää"
         case .polish: return "Edytuj datę"
         case .czech: return "Upravit výročí"
         case .greek: return "Επεξεργασία γιορτής"
-        case .turkish: return "Günü düzenle"
+        case .turkish: return "Aile gününü düzenle"
         case .russian: return "Изменить дату"
-        case .indonesian: return "Ubah hari"
+        case .indonesian: return "Ubah hari penting"
         case .thai: return "แก้ไขวันสำคัญ"
-        case .vietnamese: return "Sửa ngày"
+        case .vietnamese: return "Sửa ngày kỷ niệm"
         case .arabic: return "تعديل المناسبة"
         }
     }
@@ -197,17 +197,17 @@ extension Strings {
         case .chineseTraditional: return "刪除這個紀念日？"
         case .dutch: return "Deze dag verwijderen?"
         case .swedish: return "Radera den här dagen?"
-        case .norwegian: return "Slette denne dagen?"
-        case .danish: return "Slet denne dag?"
-        case .finnish: return "Poistetaanko tämä päivä?"
+        case .norwegian: return "Slette denne merkedagen?"
+        case .danish: return "Slet denne mærkedag?"
+        case .finnish: return "Poistetaanko tämä merkkipäivä?"
         case .polish: return "Usunąć tę datę?"
         case .czech: return "Smazat toto výročí?"
         case .greek: return "Διαγραφή αυτής της γιορτής;"
-        case .turkish: return "Bu gün silinsin mi?"
+        case .turkish: return "Bu aile günü silinsin mi?"
         case .russian: return "Удалить эту дату?"
-        case .indonesian: return "Hapus hari ini?"
+        case .indonesian: return "Hapus hari penting ini?"
         case .thai: return "ลบวันสำคัญนี้ไหม"
-        case .vietnamese: return "Xóa ngày này?"
+        case .vietnamese: return "Xóa ngày kỷ niệm này?"
         case .arabic: return "هل تريد حذف هذه المناسبة؟"
         }
     }
@@ -246,7 +246,7 @@ extension Strings {
         case .korean: return "누구의 날인가요"
         case .english: return "Whose day is it?"
         case .japanese: return "誰の日ですか"
-        case .chinese: return "是谁的日子"
+        case .chinese: return "是谁的纪念日？"
         case .german: return "Wessen Tag ist es?"
         case .french: return "De qui s’agit-il ?"
         case .spanish: return "¿De quién es el día?"
@@ -324,7 +324,7 @@ extension Strings {
         case .indonesian: return "Kalender lunar"
         case .thai: return "จันทรคติ"
         case .vietnamese: return "Âm lịch"
-        case .arabic: return "التقويم القمري"
+        case .arabic: return "التقويم القمري الصيني"
         }
     }
 
@@ -340,20 +340,20 @@ extension Strings {
         case .italian: return "Ogni anno segue la data lunare del giorno scelto. Utile per compleanni e commemorazioni secondo il calendario lunare."
         case .portuguese: return "A cada ano segue a data lunar do dia escolhido. Use para aniversários e homenagens pelo calendário lunar."
         case .chineseTraditional: return "每年依所選日期的農曆日子換算成國曆。適合農曆生日和忌日。"
-        case .dutch: return "Elk jaar volgt de maandatum van de gekozen dag. Handig voor verjaardagen en gedenkdagen volgens de maankalender."
+        case .dutch: return "Elk jaar wordt de maankalenderdatum van de gekozen dag omgerekend naar de gewone kalender. Handig voor verjaardagen en gedenkdagen volgens de maankalender."
         case .swedish: return "Varje år följer måndatumet för dagen du valde. Passar för födelsedagar och minnesdagar enligt månkalendern."
-        case .norwegian: return "Hvert år følger månedatoen for dagen du valgte. Passer for bursdager og minnedager etter månekalenderen."
-        case .danish: return "Hvert år følger månedatoen for den dag, du valgte. Passer til fødselsdage og mindedage efter månekalenderen."
+        case .norwegian: return "Hvert år brukes månedatoen for dagen du valgte. Passer for bursdager og minnedager etter månekalenderen."
+        case .danish: return "Hvert år følges månedatoen for den dag, du valgte. Passer til fødselsdage og mindedage efter månekalenderen."
         case .finnish: return "Joka vuosi seuraa valitun päivän kuukalenterin päivämäärää. Sopii kuukalenterin syntymäpäiviin ja muistopäiviin."
         case .polish: return "Co roku według daty księżycowej wybranego dnia. Do urodzin i rocznic liczonych według kalendarza księżycowego."
         case .czech: return "Každý rok se řídí lunárním datem zvoleného dne. Hodí se pro narozeniny a výročí podle lunárního kalendáře."
         case .greek: return "Κάθε χρόνο ακολουθεί τη σεληνιακή ημερομηνία της μέρας που διάλεξες. Για γενέθλια και μνημόσυνα με το σεληνιακό ημερολόγιο."
         case .turkish: return "Her yıl seçtiğin günün ay takvimindeki tarihine göre belirlenir. Ay takvimine göre doğum günleri ve anmalar için."
-        case .russian: return "Каждый год дата считается по лунному календарю выбранного дня. Для дней рождения и памятных дат по лунному календарю."
+        case .russian: return "Выбранный день переводится в лунную дату и каждый год отмечается по ней. Подходит для дней рождения и памятных дат по лунному календарю."
         case .indonesian: return "Setiap tahun mengikuti tanggal lunar dari hari yang dipilih. Cocok untuk ulang tahun dan peringatan menurut kalender lunar."
         case .thai: return "แต่ละปีจะตามวันจันทรคติของวันที่เลือก ใช้กับวันเกิดหรือวันทำบุญตามจันทรคติ"
         case .vietnamese: return "Mỗi năm sẽ theo ngày âm lịch của ngày đã chọn. Dùng cho sinh nhật âm lịch và ngày giỗ."
-        case .arabic: return "يتبع كل عام التاريخ القمري لليوم الذي اخترته. مناسب لأعياد الميلاد والذكريات التي تُحسب بالتقويم القمري."
+        case .arabic: return "يتبع كل عام التاريخ القمري الصيني لليوم الذي اخترته. مناسب لأعياد الميلاد والذكريات التي تُحسب بالتقويم القمري."
         }
     }
 
@@ -362,18 +362,18 @@ extension Strings {
         case .korean: return "처음 날짜(태어난 해·결혼한 해)를 넣으면 몇 번째인지도 세어 드려요."
         case .english: return "Enter the original date, with the birth or wedding year, to see which anniversary it is."
         case .japanese: return "最初の日付（生まれた年・結婚した年）を入れると、何回目かも数えます。"
-        case .chinese: return "填写最初的日期（出生年份、结婚年份），还会算出是第几个。"
+        case .chinese: return "填写最初的日期（出生年份、结婚年份），还会算出是第几年。"
         case .german: return "Mit dem ursprünglichen Datum (Geburts- oder Hochzeitsjahr) siehst du auch, der wievielte es ist."
         case .french: return "Indiquez la date d’origine (année de naissance ou de mariage) pour voir de quel anniversaire il s’agit."
         case .spanish: return "Pon la fecha original (año de nacimiento o de boda) para ver cuántos años se cumplen."
         case .italian: return "Inserisci la data originale (anno di nascita o di matrimonio) per sapere quanti anni sono."
         case .portuguese: return "Informe a data original (ano de nascimento ou de casamento) para ver quantos anos são."
-        case .chineseTraditional: return "填寫最初的日期（出生年份、結婚年份），還會算出是第幾個。"
+        case .chineseTraditional: return "填寫最初的日期（出生年份、結婚年份），還會算出是第幾年。"
         case .dutch: return "Vul de oorspronkelijke datum in (geboorte- of trouwjaar) om te zien het hoeveelste het is."
         case .swedish: return "Ange det ursprungliga datumet (födelse- eller bröllopsår) så ser du hur många år det blir."
         case .norwegian: return "Skriv inn den opprinnelige datoen (fødsels- eller bryllupsår) for å se hvor mange år det blir."
         case .danish: return "Angiv den oprindelige dato (fødsels- eller bryllupsår) for at se, hvor mange år det bliver."
-        case .finnish: return "Anna alkuperäinen päivä (syntymä- tai hääpäivän vuosi), niin näet monesko se on."
+        case .finnish: return "Anna alkuperäinen päivä vuosineen (syntymä- tai hääpäivä), niin näet, monesko se on."
         case .polish: return "Podaj pierwotną datę (rok urodzenia lub ślubu), a zobaczysz, która to rocznica."
         case .czech: return "Zadej původní datum (rok narození nebo svatby) a uvidíš, kolikáté výročí to je."
         case .greek: return "Βάλε την αρχική ημερομηνία (έτος γέννησης ή γάμου) για να δεις πόσα χρόνια κλείνουν."
@@ -398,12 +398,12 @@ extension Strings {
         case .italian: return "Facoltativo, altrimenti parentela e tipo"
         case .portuguese: return "Opcional; senão, parentesco e tipo"
         case .chineseTraditional: return "留空則顯示關係和類型"
-        case .dutch: return "Optioneel, anders relatie en soort"
+        case .dutch: return "Leeg? Dan zie je relatie en soort"
         case .swedish: return "Valfritt, annars relation och typ"
         case .norwegian: return "Valgfritt, ellers relasjon og type"
         case .danish: return "Valgfrit, ellers relation og type"
         case .finnish: return "Valinnainen, muuten suhde ja tyyppi"
-        case .polish: return "Opcjonalnie, inaczej relacja i rodzaj"
+        case .polish: return "Bez nazwy: relacja i rodzaj"
         case .czech: return "Volitelné, jinak vztah a druh"
         case .greek: return "Προαιρετικό, αλλιώς σχέση και είδος"
         case .turkish: return "İsteğe bağlı; boşsa yakınlık ve tür"
@@ -460,11 +460,11 @@ extension Strings {
         case .swedish: return "En påminnelse två veckor innan om att ta ledigt, och en till på morgonen samma dag. Är du redan ledig den dagen hoppas den första över."
         case .norwegian: return "En påminnelse to uker før om å ta fri, og en til samme morgen. Har du allerede fri den dagen, hoppes den første over."
         case .danish: return "En påmindelse to uger før om at tage fri, og en til samme morgen. Har du allerede fri den dag, springes den første over."
-        case .finnish: return "Muistutus kaksi viikkoa ennen vapaan pyytämisestä ja toinen päivän aamuna. Jos olet jo vapaalla, ensimmäinen jää pois."
+        case .finnish: return "Saat muistutuksen vapaan pyytämisestä kaksi viikkoa aiemmin ja toisen päivän aamuna. Jos olet jo vapaalla, ensimmäinen jää pois."
         case .polish: return "Przypomnienie dwa tygodnie wcześniej o wzięciu wolnego i drugie rano tego dnia. Jeśli już masz wolne, pierwszego nie będzie."
         case .czech: return "Připomínka dva týdny předem, ať si vezmeš volno, a další ráno v ten den. Pokud už máš volno, první se vynechá."
         case .greek: return "Υπενθύμιση δύο εβδομάδες πριν για να πάρεις άδεια και άλλη μία το πρωί της ημέρας. Αν έχεις ήδη ρεπό, η πρώτη παραλείπεται."
-        case .turkish: return "İki hafta önce izin alman için, o günün sabahı da bugün olduğunu hatırlatırız. O gün zaten izinliysen ilk hatırlatma gelmez."
+        case .turkish: return "İki hafta önce izin alman için, o günün sabahı da günün geldiğini hatırlatırız. O gün zaten izinliysen ya da tatilse ilk hatırlatma gelmez."
         case .russian: return "Напомним за две недели, чтобы взять выходной, и ещё раз утром в этот день. Если в этот день вы уже не работаете, первое напоминание не придёт."
         case .indonesian: return "Pengingat dua minggu sebelumnya untuk mengambil cuti, dan sekali lagi pada pagi harinya. Jika hari itu sudah libur, pengingat pertama dilewati."
         case .thai: return "แจ้งเตือนล่วงหน้าสองสัปดาห์ให้ลา และอีกครั้งในเช้าวันนั้น ถ้าวันนั้นหยุดอยู่แล้วจะไม่แจ้งเตือนล่วงหน้า"
@@ -506,16 +506,16 @@ extension Strings {
         switch LanguageManager.shared.currentLanguage {
         case .korean: return "휴가 있음"
         case .english: return "Off booked"
-        case .japanese: return "休み済み"
+        case .japanese: return "休暇あり"
         case .chinese: return "已请假"
-        case .german: return "Frei geplant"
+        case .german: return "Urlaub geplant"
         case .french: return "Congé posé"
         case .spanish: return "Día pedido"
-        case .italian: return "Ferie prese"
+        case .italian: return "Ferie previste"
         case .portuguese: return "Folga marcada"
         case .chineseTraditional: return "已請假"
         case .dutch: return "Vrij gepland"
-        case .swedish: return "Ledig bokad"
+        case .swedish: return "Ledighet bokad"
         case .norwegian: return "Fri planlagt"
         case .danish: return "Fri planlagt"
         case .finnish: return "Vapaa sovittu"
@@ -523,8 +523,8 @@ extension Strings {
         case .czech: return "Volno naplánováno"
         case .greek: return "Άδεια κλεισμένη"
         case .turkish: return "İzin alındı"
-        case .russian: return "Выходной есть"
-        case .indonesian: return "Sudah cuti"
+        case .russian: return "Отпуск запланирован"
+        case .indonesian: return "Cuti tercatat"
         case .thai: return "ลาแล้ว"
         case .vietnamese: return "Đã xin nghỉ"
         case .arabic: return "الإجازة محجوزة"
@@ -567,21 +567,21 @@ extension Strings {
         case .japanese: return "休みを取る"
         case .chinese: return "请假"
         case .german: return "Urlaub nehmen"
-        case .french: return "Poser congé"
+        case .french: return "Poser un congé"
         case .spanish: return "Pedir día"
-        case .italian: return "Chiedi ferie"
+        case .italian: return "Prendi ferie"
         case .portuguese: return "Pedir folga"
         case .chineseTraditional: return "請假"
         case .dutch: return "Vrij vragen"
         case .swedish: return "Ta ledigt"
         case .norwegian: return "Ta fri"
         case .danish: return "Tag fri"
-        case .finnish: return "Pyydä vapaa"
+        case .finnish: return "Kirjaa vapaa"
         case .polish: return "Weź wolne"
         case .czech: return "Vzít volno"
         case .greek: return "Πάρε άδεια"
         case .turkish: return "İzin al"
-        case .russian: return "Взять отгул"
+        case .russian: return "Взять выходной"
         case .indonesian: return "Ambil cuti"
         case .thai: return "ลางาน"
         case .vietnamese: return "Xin nghỉ"
@@ -641,7 +641,7 @@ extension Strings {
             case .greek: return "Επέτειος γάμου"
             case .turkish: return "Evlilik yıl dönümü"
             case .russian: return "Годовщина свадьбы"
-            case .indonesian: return "Hari pernikahan"
+            case .indonesian: return "Ulang tahun pernikahan"
             case .thai: return "วันครบรอบแต่งงาน"
             case .vietnamese: return "Kỷ niệm ngày cưới"
             case .arabic: return "ذكرى زواج"
@@ -653,7 +653,7 @@ extension Strings {
             case .japanese: return "命日"
             case .chinese: return "忌日"
             case .german: return "Todestag"
-            case .french: return "Jour de mémoire"
+            case .french: return "Anniversaire de décès"
             case .spanish: return "Aniversario luctuoso"
             case .italian: return "Anniversario della scomparsa"
             case .portuguese: return "Data de falecimento"
@@ -668,7 +668,7 @@ extension Strings {
             case .greek: return "Μνημόσυνο"
             case .turkish: return "Anma günü"
             case .russian: return "День памяти"
-            case .indonesian: return "Hari peringatan"
+            case .indonesian: return "Peringatan wafat"
             case .thai: return "วันรำลึก"
             case .vietnamese: return "Ngày giỗ"
             case .arabic: return "ذكرى وفاة"
@@ -709,26 +709,26 @@ extension Strings {
         let texts: [String]
         switch LanguageManager.shared.currentLanguage {
         case .korean: texts = ["\(n)번째 생일", "\(n)주년", "\(n)주기", "\(n)주년"]
-        case .english: texts = ["Turns \(n)", "\(n) years married", "\(n) years", "\(n) years"]
+        case .english: texts = ["Turns \(n)", "\(n) \(oneOther(n, "year", "years")) married", "\(n) \(oneOther(n, "year", "years"))", "\(n) \(oneOther(n, "year", "years"))"]
         case .japanese: texts = ["\(n)歳", "\(n)周年", "没後\(n)年", "\(n)周年"]
         case .chinese: texts = ["\(n)岁生日", "\(n)周年", "\(n)周年", "\(n)周年"]
         case .german: texts = ["wird \(n)", "\(n). Hochzeitstag", "\(n). Todestag", "\(n). Jahrestag"]
-        case .french: texts = ["\(n) ans", "\(n) ans de mariage", "\(n) ans", "\(n) ans"]
-        case .spanish: texts = ["Cumple \(n)", "\(n) años de casados", "\(n) años", "\(n) años"]
-        case .italian: texts = ["Compie \(n) anni", "\(n) anni di matrimonio", "\(n) anni", "\(n) anni"]
-        case .portuguese: texts = ["Faz \(n) anos", "\(n) anos de casados", "\(n) anos", "\(n) anos"]
+        case .french: texts = ["\(n) \(oneOther(n, "an", "ans"))", "\(n) \(oneOther(n, "an", "ans")) de mariage", "\(n) \(oneOther(n, "an", "ans"))", "\(n) \(oneOther(n, "an", "ans"))"]
+        case .spanish: texts = ["Cumple \(n)", "\(n) \(oneOther(n, "año", "años")) de casados", "\(n) \(oneOther(n, "año", "años"))", "\(n) \(oneOther(n, "año", "años"))"]
+        case .italian: texts = ["Compie \(n) \(oneOther(n, "anno", "anni"))", "\(n) \(oneOther(n, "anno", "anni")) di matrimonio", "\(n) \(oneOther(n, "anno", "anni"))", "\(n) \(oneOther(n, "anno", "anni"))"]
+        case .portuguese: texts = ["Faz \(n) \(oneOther(n, "ano", "anos"))", "\(n) \(oneOther(n, "ano", "anos")) de casados", "\(n) \(oneOther(n, "ano", "anos"))", "\(n) \(oneOther(n, "ano", "anos"))"]
         case .chineseTraditional: texts = ["\(n)歲生日", "\(n)週年", "\(n)週年", "\(n)週年"]
         case .dutch: texts = ["Wordt \(n)", "\(n) jaar getrouwd", "\(n) jaar", "\(n) jaar"]
         case .swedish: texts = ["Fyller \(n)", "\(n) år som gifta", "\(n) år", "\(n) år"]
         case .norwegian: texts = ["Fyller \(n)", "\(n) år som gift", "\(n) år", "\(n) år"]
         case .danish: texts = ["Fylder \(n)", "\(n) år som gift", "\(n) år", "\(n) år"]
-        case .finnish: texts = ["Täyttää \(n)", "\(n) vuotta naimisissa", "\(n) vuotta", "\(n) vuotta"]
+        case .finnish: texts = ["Täyttää \(n)", "\(n) \(oneOther(n, "vuosi", "vuotta")) naimisissa", "\(n) \(oneOther(n, "vuosi", "vuotta"))", "\(n) \(oneOther(n, "vuosi", "vuotta"))"]
         case .polish: texts = ["\(n). urodziny", "\(n). rocznica ślubu", "\(n). rocznica", "\(n). rocznica"]
         case .czech: texts = ["\(n). narozeniny", "\(n). výročí svatby", "\(n). výročí", "\(n). výročí"]
-        case .greek: texts = ["Κλείνει τα \(n)", "\(n) χρόνια γάμου", "\(n) χρόνια", "\(n) χρόνια"]
+        case .greek: texts = ["Κλείνει τα \(n)", "\(n) \(oneOther(n, "χρόνος", "χρόνια")) γάμου", "\(n) \(oneOther(n, "χρόνος", "χρόνια"))", "\(n) \(oneOther(n, "χρόνος", "χρόνια"))"]
         case .turkish: texts = ["\(n) yaşına giriyor", "\(n). evlilik yıl dönümü", "\(n). yıl", "\(n). yıl"]
         case .russian: texts = ["Исполняется \(n)", "\(n)-я годовщина свадьбы", "\(n)-я годовщина", "\(n)-я годовщина"]
-        case .indonesian: texts = ["Ulang tahun ke-\(n)", "Tahun ke-\(n) menikah", "Tahun ke-\(n)", "Tahun ke-\(n)"]
+        case .indonesian: texts = ["Ulang tahun ke-\(n)", "Ulang tahun pernikahan ke-\(n)", "Peringatan wafat ke-\(n)", "Peringatan ke-\(n)"]
         case .thai: texts = ["อายุครบ \(n) ปี", "แต่งงานครบ \(n) ปี", "ครบ \(n) ปี", "ครบรอบ \(n) ปี"]
         case .vietnamese: texts = ["Tròn \(n) tuổi", "\(n) năm ngày cưới", "Giỗ lần thứ \(n)", "\(n) năm"]
         case .arabic: texts = ["عيد الميلاد \(n)", "ذكرى الزواج \(n)", "الذكرى \(n)", "الذكرى \(n)"]
@@ -747,13 +747,13 @@ extension Strings {
         case .chinese: texts = ["送上你的祝福吧", "庆祝你们一起走过的时光", "和家人一起缅怀", "和家人一起度过吧"]
         case .german: texts = ["Schick deine Glückwünsche", "Feiert eure gemeinsame Zeit", "Gedenkt gemeinsam als Familie", "Verbring den Tag mit deiner Familie"]
         case .french: texts = ["Envoyez vos vœux", "Célébrez votre temps ensemble", "Souvenez-vous ensemble, en famille", "Passez la journée en famille"]
-        case .spanish: texts = ["Envía tus felicitaciones", "Celebrad el tiempo juntos", "Recordadlo juntos en familia", "Pásalo con tu familia"]
-        case .italian: texts = ["Manda i tuoi auguri", "Festeggiate il tempo insieme", "Ricordatelo insieme in famiglia", "Passalo con la tua famiglia"]
+        case .spanish: texts = ["Envía tus felicitaciones", "A celebrar el tiempo juntos", "Un día para recordar en familia", "Pásalo con tu familia"]
+        case .italian: texts = ["Manda i tuoi auguri", "Festeggia il tempo passato insieme", "Un ricordo da condividere in famiglia", "Passalo con la tua famiglia"]
         case .portuguese: texts = ["Mande seus parabéns", "Celebrem o tempo juntos", "Lembrem juntos, em família", "Passe o dia com a família"]
         case .chineseTraditional: texts = ["送上你的祝福吧", "慶祝你們一起走過的時光", "和家人一起緬懷", "和家人一起度過吧"]
         case .dutch: texts = ["Stuur je felicitaties", "Vier jullie tijd samen", "Sta er samen als familie bij stil", "Breng de dag door met je familie"]
         case .swedish: texts = ["Skicka en hälsning", "Fira er tid tillsammans", "Minns tillsammans som familj", "Tillbringa dagen med familjen"]
-        case .norwegian: texts = ["Send en hilsen", "Feir tiden dere har hatt sammen", "Minnes sammen som familie", "Tilbring dagen med familien"]
+        case .norwegian: texts = ["Send en hilsen", "Feir tiden dere har hatt sammen", "Minnes dagen sammen som familie", "Tilbring dagen med familien"]
         case .danish: texts = ["Send en hilsen", "Fejr jeres tid sammen", "Mindes sammen som familie", "Tilbring dagen med familien"]
         case .finnish: texts = ["Lähetä onnittelut", "Juhlikaa yhteistä aikaanne", "Muistakaa yhdessä perheenä", "Vietä päivä perheen kanssa"]
         case .polish: texts = ["Złóż życzenia", "Świętujcie wspólny czas", "Wspominajcie razem, w rodzinie", "Spędź ten dzień z rodziną"]
@@ -764,7 +764,7 @@ extension Strings {
         case .indonesian: texts = ["Sampaikan ucapan selamat", "Rayakan waktu bersama", "Kenang bersama keluarga", "Habiskan hari bersama keluarga"]
         case .thai: texts = ["อย่าลืมส่งคำอวยพร", "ฉลองเวลาที่อยู่ด้วยกัน", "รำลึกถึงพร้อมกันกับครอบครัว", "ใช้เวลากับครอบครัว"]
         case .vietnamese: texts = ["Gửi lời chúc mừng nhé", "Mừng quãng thời gian bên nhau", "Cùng gia đình tưởng nhớ", "Dành thời gian bên gia đình"]
-        case .arabic: texts = ["أرسل أجمل تهانيك", "احتفلا بأيامكما معًا", "استعيدوا ذكراه معًا", "اقضِ اليوم مع عائلتك"]
+        case .arabic: texts = ["أرسل أجمل تهانيك", "احتفلا بأيامكما معًا", "استعيدوا الذكرى معًا", "اقضِ اليوم مع عائلتك"]
         }
         guard let ordinal else { return texts[i] }
         return "\(anniversaryOrdinal(kind, ordinal)) · \(texts[i])"
@@ -795,7 +795,7 @@ extension Strings {
         case .indonesian: return "Kalender lunar: \(day)/\(month)\(isLeap ? " (bulan kabisat)" : "")"
         case .thai: return "จันทรคติ \(day)/\(month)\(isLeap ? " (อธิกมาส)" : "")"
         case .vietnamese: return "Âm lịch \(day)/\(month)\(isLeap ? " (nhuận)" : "")"
-        case .arabic: return "قمري: \(day)/\(month)\(isLeap ? " (شهر كبيس)" : "")"
+        case .arabic: return "قمري صيني: \(day)/\(month)\(isLeap ? " (شهر كبيس)" : "")"
         }
     }
 
@@ -808,7 +808,7 @@ extension Strings {
         case .german: return "Frei für: \(name)"
         case .french: return "Libre pour : \(name)"
         case .spanish: return "Libre para: \(name)"
-        case .italian: return "Libero per: \(name)"
+        case .italian: return "Insieme per: \(name)"
         case .portuguese: return "Folga para: \(name)"
         case .chineseTraditional: return "\(name)陪伴家人"
         case .dutch: return "Vrij voor: \(name)"
@@ -822,9 +822,9 @@ extension Strings {
         case .turkish: return "\(name) için izin"
         case .russian: return "Выходной: \(name)"
         case .indonesian: return "Libur untuk \(name)"
-        case .thai: return "หยุดวัน \(name)"
+        case .thai: return "หยุดอยู่ด้วยกัน: \(name)"
         case .vietnamese: return "Nghỉ dịp \(name)"
-        case .arabic: return "كن حاضرًا في \(name)"
+        case .arabic: return "إجازة مع العائلة في \(name)"
         }
     }
 
@@ -833,23 +833,23 @@ extension Strings {
         case .korean: return "연차 \(l)일로 \(t)일 연휴를 만들어, \(name)에 가족과 함께할 수 있어요."
         case .english: return "Use \(l) leave day\(l == 1 ? "" : "s") for \(t) days off and spend \(name) with your family."
         case .japanese: return "有給\(l)日で\(t)連休に。\(name)を家族と過ごせます。"
-        case .chinese: return "用\(l)天年假连休\(t)天，和家人一起过\(name)。"
+        case .chinese: return "请\(l)天年假，连休\(t)天，和家人一起过\(name)。"
         case .german: return "Mit \(l) Urlaubstag\(l == 1 ? "" : "en") hast du \(t) Tage frei und verbringst den Tag mit der Familie."
         case .french: return "Avec \(l) jour\(l == 1 ? "" : "s") de congé, \(t) jours de repos pour être en famille ce jour-là."
         case .spanish: return "Con \(l) día\(l == 1 ? "" : "s") de vacaciones tienes \(t) días libres para estar en familia ese día."
         case .italian: return "Con \(l) giorn\(l == 1 ? "o" : "i") di ferie hai \(t) giorni liberi per stare in famiglia quel giorno."
-        case .portuguese: return "Com \(l) dia\(l == 1 ? "" : "s") de folga você tem \(t) dias livres para estar com a família nesse dia."
+        case .portuguese: return "Com \(l) dia\(l == 1 ? "" : "s") de férias você tem \(t) dias livres para estar com a família nesse dia."
         case .chineseTraditional: return "用\(l)天特休連休\(t)天，和家人一起過\(name)。"
-        case .dutch: return "Met \(l) vrije dag\(l == 1 ? "" : "en") ben je \(t) dagen vrij om die dag bij je familie te zijn."
+        case .dutch: return "Met \(l) verlofdag\(l == 1 ? "" : "en") ben je \(t) dagen vrij om die dag bij je familie te zijn."
         case .swedish: return "Med \(l) semesterdag\(l == 1 ? "" : "ar") blir det \(t) lediga dagar med familjen."
         case .norwegian: return "Med \(l) feriedag\(l == 1 ? "" : "er") får du \(t) fridager med familien."
         case .danish: return "Med \(l) feriedag\(l == 1 ? "" : "e") får du \(t) fridage med familien."
         case .finnish: return "\(l) lomapäivällä saat \(t) vapaapäivää ja ehdit olla perheen kanssa sinä päivänä."
-        case .polish: return "Za \(l) dz. urlopu masz \(t) dni wolnego i spędzasz ten dzień z rodziną."
-        case .czech: return "Za \(l) d. dovolené máš \(t) dní volna a ten den strávíš s rodinou."
+        case .polish: return "Dzięki \(l) \(oneOther(l, "dniowi", "dniom")) urlopu masz \(t) dni wolnego i spędzasz ten dzień z rodziną."
+        case .czech: return "Za \(l) \(csPlural(l, "den", "dny", "dní")) dovolené máš \(t) \(csPlural(t, "den", "dny", "dní")) volna a ten den strávíš s rodinou."
         case .greek: return "Με \(l) ημέρ\(l == 1 ? "α" : "ες") άδειας έχεις \(t) μέρες ρεπό για να είσαι με την οικογένεια."
         case .turkish: return "\(l) gün izinle \(t) gün tatil yapıp o günü ailenle geçirebilirsin."
-        case .russian: return "\(l) дн. отпуска — и \(t) дн. отдыха, чтобы провести этот день с семьёй."
+        case .russian: return "\(l) \(ruPlural(l, "день", "дня", "дней")) отпуска — и \(t) \(ruPlural(t, "день", "дня", "дней")) отдыха, чтобы провести этот день с семьёй."
         case .indonesian: return "Dengan \(l) hari cuti, kamu libur \(t) hari dan bisa bersama keluarga di hari itu."
         case .thai: return "ลา \(l) วัน ได้หยุด \(t) วันติดกัน อยู่กับครอบครัวในวันนั้นได้"
         case .vietnamese: return "Nghỉ phép \(l) ngày để có \(t) ngày nghỉ liền, ở bên gia đình dịp \(name)."
@@ -860,25 +860,25 @@ extension Strings {
     public static func anniversaryLeadTitle(_ title: String, days: Int) -> String {
         switch LanguageManager.shared.currentLanguage {
         case .korean: return "\(title)까지 \(days)일 남았어요"
-        case .english: return "\(days) days until \(title)"
+        case .english: return "\(days) \(oneOther(days, "day", "days")) until \(title)"
         case .japanese: return "\(title)まであと\(days)日"
         case .chinese: return "距离\(title)还有\(days)天"
         case .german: return "Noch \(days) Tage: \(title)"
         case .french: return "Plus que \(days) jours : \(title)"
         case .spanish: return "Faltan \(days) días: \(title)"
-        case .italian: return "Mancano \(days) giorni: \(title)"
+        case .italian: return "\(oneOther(days, "Manca", "Mancano")) \(days) \(oneOther(days, "giorno", "giorni")): \(title)"
         case .portuguese: return "Faltam \(days) dias: \(title)"
         case .chineseTraditional: return "距離\(title)還有\(days)天"
-        case .dutch: return "Nog \(days) dagen: \(title)"
-        case .swedish: return "\(days) dagar kvar: \(title)"
+        case .dutch: return "Nog \(days) \(oneOther(days, "dag", "dagen")): \(title)"
+        case .swedish: return "\(days) \(oneOther(days, "dag", "dagar")) kvar: \(title)"
         case .norwegian: return "\(days) dager igjen: \(title)"
-        case .danish: return "\(days) dage til: \(title)"
-        case .finnish: return "\(days) päivää: \(title)"
-        case .polish: return "Za \(days) dni: \(title)"
-        case .czech: return "Za \(days) dní: \(title)"
+        case .danish: return "\(days) \(oneOther(days, "dag", "dage")) til: \(title)"
+        case .finnish: return "\(title): \(days) päivän päästä"
+        case .polish: return "Za \(days) \(plPlural(days, "dzień", "dni", "dni")): \(title)"
+        case .czech: return "Za \(days) \(csPlural(days, "den", "dny", "dní")): \(title)"
         case .greek: return "Σε \(days) μέρες: \(title)"
         case .turkish: return "\(title) için \(days) gün kaldı"
-        case .russian: return "Через \(days) дней: \(title)"
+        case .russian: return "Через \(days) \(ruPlural(days, "день", "дня", "дней")): \(title)"
         case .indonesian: return "\(days) hari lagi: \(title)"
         case .thai: return "อีก \(days) วัน: \(title)"
         case .vietnamese: return "Còn \(days) ngày: \(title)"

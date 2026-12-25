@@ -257,17 +257,17 @@ enum NotificationService {
         let title: String
         switch lang {
         case .korean:   title = a.level == .critical ? "지금 쉬어갈 때예요 🌿" : "슬슬 쉬어갈 때예요 🌿"
-        case .japanese: title = a.level == .critical ? "そろそろ休む時です 🌿" : "休憩を考える時期です 🌿"
+        case .japanese: title = a.level == .critical ? "そろそろ休む時です 🌿" : "少し休むことを考える時期です 🌿"
         case .chinese:  title = a.level == .critical ? "该休息一下了 🌿" : "是时候安排休息了 🌿"
         case .english:  title = a.level == .critical ? "Time to recharge 🌿" : "A break is due soon 🌿"
         case .swedish:  title = a.level == .critical ? "Dags att ladda batterierna 🌿" : "En paus närmar sig 🌿"
-        case .norwegian:  title = a.level == .critical ? "På tide å lade opp 🌿" : "En pause nærmer seg 🌿"
+        case .norwegian:  title = a.level == .critical ? "På tide å lade opp 🌿" : "Snart på tide med en pause 🌿"
         case .danish:  title = a.level == .critical ? "Tid til at lade op 🌿" : "En pause nærmer sig 🌿"
-        case .finnish:  title = a.level == .critical ? "Aika ladata akkuja 🌿" : "Tauko lähestyy 🌿"
+        case .finnish:  title = a.level == .critical ? "Aika ladata akkuja 🌿" : "Pian on tauon aika 🌿"
         case .polish:  title = a.level == .critical ? "Czas się zregenerować 🌿" : "Przerwa już niedługo 🌿"
         case .czech:  title = a.level == .critical ? "Čas dobít baterky 🌿" : "Brzy je čas na pauzu 🌿"
         case .greek:  title = a.level == .critical ? "Ώρα για επαναφόρτιση 🌿" : "Σύντομα έρχεται ένα διάλειμμα 🌿"
-        case .turkish:  title = a.level == .critical ? "Şarj olma zamanı 🌿" : "Yakında bir moladan yararlanma zamanı 🌿"
+        case .turkish:  title = a.level == .critical ? "Dinlenme zamanı 🌿" : "Dinlenme zamanı yaklaşıyor 🌿"
         case .russian:  title = a.level == .critical ? "Пора отдохнуть 🌿" : "Скоро пора отдохнуть 🌿"
         case .indonesian:  title = a.level == .critical ? "Waktunya isi ulang tenaga 🌿" : "Sebentar lagi waktunya istirahat 🌿"
         case .thai:  title = a.level == .critical ? "ถึงเวลาชาร์จพลังแล้ว 🌿" : "อีกไม่นานก็ถึงเวลาพักแล้ว 🌿"
@@ -311,35 +311,35 @@ enum NotificationService {
             }
         case .english:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "It's been \(s) days since your last break — past your usual \(cycle)-day cycle."
+                reasonText = "It's been \(s) \(oneOther(s, "day", "days")) since your last break — past your usual \(cycle)-day cycle."
             } else if let s = since {
-                reasonText = "It's been \(s) days since your last break."
+                reasonText = "It's been \(s) \(oneOther(s, "day", "days")) since your last break."
             } else {
                 reasonText = "No rest logged yet this year."
             }
         case .swedish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Det har gått \(s) dagar sedan din senaste paus — längre än din vanliga cykel på \(cycle) dagar."
+                reasonText = "Det har gått \(s) \(oneOther(s, "dag", "dagar")) sedan din senaste paus — längre än ditt vanliga intervall på \(cycle) \(oneOther(cycle, "dag", "dagar"))."
             } else if let s = since {
-                reasonText = "Det har gått \(s) dagar sedan din senaste paus."
+                reasonText = "Det har gått \(s) \(oneOther(s, "dag", "dagar")) sedan din senaste paus."
             } else {
-                reasonText = "Ingen vila är loggad ännu i år."
+                reasonText = "Ingen vila är registrerad än i år."
             }
         case .norwegian:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Det er \(s) dager siden sist du hadde fri – lenger enn din vanlige syklus på \(cycle) dager."
+                reasonText = "Det er \(s) dager siden sist du hadde fri – lenger enn de \(cycle) dagene som er vanlig for deg."
             } else if let s = since {
                 reasonText = "Det er \(s) dager siden sist du hadde fri."
             } else {
-                reasonText = "Ingen hvile registrert i år ennå."
+                reasonText = "Ingen pauser registrert i år ennå."
             }
         case .danish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Der er gået \(s) dage siden din sidste pause — længere end din sædvanlige cyklus på \(cycle) dage."
+                reasonText = "Der er gået \(s) \(oneOther(s, "dag", "dage")) siden din sidste pause — længere end din sædvanlige cyklus på \(cycle) \(oneOther(cycle, "dag", "dage"))."
             } else if let s = since {
-                reasonText = "Der er gået \(s) dage siden din sidste pause."
+                reasonText = "Der er gået \(s) \(oneOther(s, "dag", "dage")) siden din sidste pause."
             } else {
-                reasonText = "Ingen hvile registreret i år endnu."
+                reasonText = "Ingen pauser registreret i år endnu."
             }
         case .finnish:
             if let s = since, a.cycleIsPersonalized {
@@ -351,17 +351,17 @@ enum NotificationService {
             }
         case .polish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Minęło \(s) dni od ostatniej przerwy — więcej niż Twój zwykły cykl (\(cycle) dni)."
+                reasonText = "\(plPlural(s, "Minął", "Minęły", "Minęło")) \(s) \(plPlural(s, "dzień", "dni", "dni")) od ostatniej przerwy — więcej niż Twój zwykły cykl (dni: \(cycle))."
             } else if let s = since {
-                reasonText = "Minęło \(s) dni od ostatniej przerwy."
+                reasonText = "\(plPlural(s, "Minął", "Minęły", "Minęło")) \(s) \(plPlural(s, "dzień", "dni", "dni")) od ostatniej przerwy."
             } else {
                 reasonText = "W tym roku nie zapisano jeszcze żadnego odpoczynku."
             }
         case .czech:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Od poslední pauzy uplynulo dní: \(s) — víc než tvůj obvyklý cyklus (\(cycle) d)."
+                reasonText = "Poslední pauza byla před \(s) \(csPlural(s, "dnem", "dny", "dny")) — déle, než je tvůj obvyklý interval (\(cycle) \(csPlural(cycle, "den", "dny", "dní")))."
             } else if let s = since {
-                reasonText = "Od poslední pauzy uplynulo dní: \(s)."
+                reasonText = "Poslední pauza byla před \(s) \(csPlural(s, "dnem", "dny", "dny"))."
             } else {
                 reasonText = "Letos zatím nemáš zaznamenaný žádný odpočinek."
             }
@@ -375,7 +375,7 @@ enum NotificationService {
             }
         case .turkish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Son molandan bu yana \(s) gün geçti — normal \(cycle) günlük döngünü aştın."
+                reasonText = "Son molandan bu yana \(s) gün geçti — her zamanki \(cycle) günlük aranı aştın."
             } else if let s = since {
                 reasonText = "Son molandan bu yana \(s) gün geçti."
             } else {
@@ -423,11 +423,11 @@ enum NotificationService {
             }
         case .dutch:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Het is \(s) dagen geleden sinds je laatste vrije dagen — langer dan je gebruikelijke cyclus van \(cycle) dagen."
+                reasonText = "Je laatste vrije dagen waren \(s) \(oneOther(s, "dag", "dagen")) geleden — langer dan je gebruikelijke cyclus van \(cycle) \(oneOther(cycle, "dag", "dagen"))."
             } else if let s = since {
-                reasonText = "Het is \(s) dagen geleden sinds je laatste vrije dagen."
+                reasonText = "Je laatste vrije dagen waren \(s) \(oneOther(s, "dag", "dagen")) geleden."
             } else {
-                reasonText = "Dit jaar nog geen rust geregistreerd."
+                reasonText = "Je hebt dit jaar nog geen vrije dagen geregistreerd."
             }
         case .german:
             if let s = since, a.cycleIsPersonalized {
@@ -490,35 +490,35 @@ enum NotificationService {
                 let h = w.holidayName.isEmpty ? "" : "\(w.holidayName)に"
                 windowText = " \(daysFromNow(w.startDate, from: asOf, lang))後、\(h)有給\(w.leaveDaysNeeded)日で\(w.totalDaysOff)連休が作れます。"
             case .chinese:
-                let h = w.holidayName.isEmpty ? "" : "在\(w.holidayName)"
-                windowText = " \(daysFromNow(w.startDate, from: asOf, lang))后\(h)请\(w.leaveDaysNeeded)天年假即可获得\(w.totalDaysOff)天假期。"
+                let h = w.holidayName.isEmpty ? "" : "\(w.holidayName)前后"
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang))后，\(h)请\(w.leaveDaysNeeded)天年假，就能连休\(w.totalDaysOff)天。"
             case .english:
                 let h = w.holidayName.isEmpty ? "" : " around \(w.holidayName)"
-                windowText = " In \(daysFromNow(w.startDate, from: asOf, lang)),\(h) just \(w.leaveDaysNeeded) leave day(s) makes a \(w.totalDaysOff)-day break."
+                windowText = " In \(daysFromNow(w.startDate, from: asOf, lang)),\(h) you can get \(w.totalDaysOff) days off. Leave days needed: \(w.leaveDaysNeeded)."
             case .swedish:
                 let h = w.holidayName.isEmpty ? "" : " runt \(w.holidayName)"
-                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang)),\(h) ger bara \(w.leaveDaysNeeded) semesterdag(ar) dig \(w.totalDaysOff) dagars ledighet."
+                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang))\(h) kan du vara ledig i \(w.totalDaysOff) dagar med bara \(w.leaveDaysNeeded) \(oneOther(w.leaveDaysNeeded, "semesterdag", "semesterdagar"))."
             case .norwegian:
                 let h = w.holidayName.isEmpty ? "" : " rundt \(w.holidayName)"
-                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang)),\(h) gir bare \(w.leaveDaysNeeded) feriedag(er) deg \(w.totalDaysOff) dager fri."
+                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang))\(h) gir \(w.leaveDaysNeeded) \(oneOther(w.leaveDaysNeeded, "feriedag", "feriedager")) deg \(w.totalDaysOff) dager fri."
             case .danish:
                 let h = w.holidayName.isEmpty ? "" : " omkring \(w.holidayName)"
-                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang)),\(h) giver blot \(w.leaveDaysNeeded) feriedag(e) en pause på \(w.totalDaysOff) dage."
+                windowText = " Om \(daysFromNow(w.startDate, from: asOf, lang))\(h) kan du få \(w.totalDaysOff) dage fri. Feriedage, der skal bruges: \(w.leaveDaysNeeded)."
             case .finnish:
                 let h = w.holidayName.isEmpty ? "" : " (\(w.holidayName))"
-                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)) päästä\(h): \(w.leaveDaysNeeded) lomapäivällä saat \(w.totalDaysOff) päivän tauon."
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)) päästä\(h): \(w.leaveDaysNeeded) lomapäivällä saat \(w.totalDaysOff) päivän vapaan."
             case .polish:
-                let h = w.holidayName.isEmpty ? "" : " przy: \(w.holidayName),"
-                windowText = " Za \(daysFromNow(w.startDate, from: asOf, lang)),\(h) tylko \(w.leaveDaysNeeded) dni urlopu da Ci \(w.totalDaysOff) dni wolnego."
+                let h = w.holidayName.isEmpty ? "" : " (\(w.holidayName))"
+                windowText = " Za \(daysFromNow(w.startDate, from: asOf, lang))\(h): tylko \(w.leaveDaysNeeded) \(plPlural(w.leaveDaysNeeded, "dzień", "dni", "dni")) urlopu i masz \(w.totalDaysOff) \(plPlural(w.totalDaysOff, "dzień", "dni", "dni")) wolnego."
             case .czech:
                 let h = w.holidayName.isEmpty ? "" : " kolem svátku \(w.holidayName)"
-                windowText = " Za \(daysFromNow(w.startDate, from: asOf, lang)),\(h) ti stačí dovolená (dní: \(w.leaveDaysNeeded)) a máš volno v kuse (dní: \(w.totalDaysOff))."
+                windowText = " Za \(daysFromNow(w.startDate, from: asOf, lang))\(h) ti stačí \(w.leaveDaysNeeded) \(csPlural(w.leaveDaysNeeded, "den", "dny", "dní")) dovolené a máš \(w.totalDaysOff) \(csPlural(w.totalDaysOff, "den", "dny", "dní")) volna v kuse."
             case .greek:
                 let h = w.holidayName.isEmpty ? "" : " γύρω από \(w.holidayName)"
-                windowText = " Σε \(daysFromNow(w.startDate, from: asOf, lang)),\(h) με μόλις \(w.leaveDaysNeeded) ημέρα(ες) άδειας έχεις διάλειμμα \(w.totalDaysOff) ημερών."
+                windowText = " Σε \(daysFromNow(w.startDate, from: asOf, lang)),\(h) με μόλις \(w.leaveDaysNeeded) \(oneOther(w.leaveDaysNeeded, "ημέρα άδειας", "ημέρες άδειας")) έχεις διάλειμμα \(w.totalDaysOff) ημερών."
             case .turkish:
                 let h = w.holidayName.isEmpty ? "" : " \(w.holidayName) çevresinde"
-                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)),\(h) sadece \(w.leaveDaysNeeded) izin günüyle \(w.totalDaysOff) günlük bir mola yapabilirsin."
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)),\(h) sadece \(w.leaveDaysNeeded) izin günüyle \(w.totalDaysOff) günlük bir tatil yapabilirsin."
             case .russian:
                 let h = w.holidayName.isEmpty ? "" : " (\(w.holidayName))"
                 windowText = " Через \(daysFromNow(w.startDate, from: asOf, lang))\(h): всего \(w.leaveDaysNeeded) \(ruPlural(w.leaveDaysNeeded, "день", "дня", "дней")) отпуска — и \(w.totalDaysOff) \(ruPlural(w.totalDaysOff, "день", "дня", "дней")) отдыха."
@@ -530,22 +530,22 @@ enum NotificationService {
                 windowText = " อีก \(daysFromNow(w.startDate, from: asOf, lang))\(h) ลาเพียง \(w.leaveDaysNeeded) วันก็ได้หยุดยาว \(w.totalDaysOff) วัน"
             case .vietnamese:
                 let h = w.holidayName.isEmpty ? "" : " quanh dịp \(w.holidayName)"
-                windowText = " Trong \(daysFromNow(w.startDate, from: asOf, lang)),\(h) chỉ cần \(w.leaveDaysNeeded) ngày phép là được nghỉ \(w.totalDaysOff) ngày."
+                windowText = " \(daysFromNow(w.startDate, from: asOf, lang)) nữa,\(h) chỉ cần \(w.leaveDaysNeeded) ngày phép là được nghỉ \(w.totalDaysOff) ngày."
             case .arabic:
                 let h = w.holidayName.isEmpty ? "" : " مع \(w.holidayName)"
                 windowText = " بعد \(daysFromNow(w.startDate, from: asOf, lang))\(h) يكفيك \(arDays(w.leaveDaysNeeded)) من الإجازة لتستريح \(arDays(w.totalDaysOff, true))."
             case .dutch:
                 let h = w.holidayName.isEmpty ? "" : " rond \(w.holidayName)"
-                windowText = " Over \(daysFromNow(w.startDate, from: asOf, lang)):\(h) met slechts \(w.leaveDaysNeeded) verlofdag(en) heb je \(w.totalDaysOff) dagen vrij."
+                windowText = " Over \(daysFromNow(w.startDate, from: asOf, lang)) heb je\(h) \(w.totalDaysOff) dagen vrij met slechts \(w.leaveDaysNeeded) \(oneOther(w.leaveDaysNeeded, "verlofdag", "verlofdagen"))."
             case .german:
                 let h = w.holidayName.isEmpty ? "" : " rund um \(w.holidayName)"
-                windowText = " In \(daysFromNow(w.startDate, from: asOf, lang)),\(h) reichen nur \(w.leaveDaysNeeded) Urlaubstag(e) für \(w.totalDaysOff) Tage frei."
+                windowText = " In \(daysFromNow(w.startDate, from: asOf, lang))\(h): nur \(w.leaveDaysNeeded) \(oneOther(w.leaveDaysNeeded, "Urlaubstag", "Urlaubstage")) für \(w.totalDaysOff) freie Tage."
             case .french:
                 let h = w.holidayName.isEmpty ? "" : " autour de \(w.holidayName)"
-                windowText = " Dans \(daysFromNow(w.startDate, from: asOf, lang)),\(h) il suffit de \(w.leaveDaysNeeded) jour(s) de congé pour \(w.totalDaysOff) jours de repos."
+                windowText = " Dans \(daysFromNow(w.startDate, from: asOf, lang)),\(h) il suffit de \(w.leaveDaysNeeded) \(oneOther(w.leaveDaysNeeded, "jour", "jours")) de congé pour \(w.totalDaysOff) jours de repos."
             case .spanish:
                 let h = w.holidayName.isEmpty ? "" : " cerca de \(w.holidayName)"
-                windowText = " En \(daysFromNow(w.startDate, from: asOf, lang)),\(h) con solo \(w.leaveDaysNeeded == 1 ? "1 día" : "\(w.leaveDaysNeeded) días") de vacaciones tienes \(w.totalDaysOff) días de descanso."
+                windowText = " Dentro de \(daysFromNow(w.startDate, from: asOf, lang))\(h), con solo \(w.leaveDaysNeeded == 1 ? "1 día" : "\(w.leaveDaysNeeded) días") de vacaciones tienes \(w.totalDaysOff) días de descanso."
             case .italian:
                 let h = w.holidayName.isEmpty ? "" : " intorno a \(w.holidayName)"
                 windowText = " Tra \(daysFromNow(w.startDate, from: asOf, lang)),\(h) \(w.leaveDaysNeeded == 1 ? "basta 1 giorno" : "bastano \(w.leaveDaysNeeded) giorni") di ferie per \(w.totalDaysOff) giorni di riposo."
@@ -568,23 +568,23 @@ enum NotificationService {
         case .korean:   return "\(max(0, d))일"
         case .japanese: return "\(max(0, d))日"
         case .chinese:  return "\(max(0, d))天"
-        case .english:  return "\(max(0, d)) day(s)"
-        case .swedish:  return "\(max(0, d)) dag(ar)"
-        case .norwegian:  return "\(max(0, d)) dag(er)"
-        case .danish:  return "\(max(0, d)) dag(e)"
-        case .finnish:  return "\(max(0, d)) pv"
-        case .polish:  return "\(max(0, d)) dni"
-        case .czech:  return "\(max(0, d)) d"
-        case .greek:  return "\(max(0, d)) ημέρα(ες)"
+        case .english:  return "\(max(0, d)) \(oneOther(max(0, d), "day", "days"))"
+        case .swedish:  return "\(max(0, d)) \(oneOther(max(0, d), "dag", "dagar"))"
+        case .norwegian:  return "\(max(0, d)) \(oneOther(max(0, d), "dag", "dager"))"
+        case .danish:  return "\(max(0, d)) \(oneOther(max(0, d), "dag", "dage"))"
+        case .finnish:  return "\(max(0, d)) päivän"
+        case .polish:  return "\(max(0, d)) \(plPlural(max(0, d), "dzień", "dni", "dni"))"
+        case .czech:  return "\(max(0, d)) \(csPlural(max(0, d), "den", "dny", "dní"))"
+        case .greek:  return "\(max(0, d)) \(oneOther(max(0, d), "ημέρα", "ημέρες"))"
         case .turkish:  return "\(max(0, d)) gün"
         case .russian:  return "\(max(0, d)) \(ruPlural(max(0, d), "день", "дня", "дней"))"
         case .indonesian:  return "\(max(0, d)) hari"
         case .thai:  return "\(max(0, d)) วัน"
         case .vietnamese:  return "\(max(0, d)) ngày"
         case .arabic: return arDays(max(0, d), true)
-        case .dutch:  return "\(max(0, d)) dag(en)"
-        case .german: return "\(max(0, d)) Tag(e)"
-        case .french: return "\(max(0, d)) jour(s)"
+        case .dutch:  return "\(max(0, d)) \(oneOther(max(0, d), "dag", "dagen"))"
+        case .german: return "\(max(0, d)) \(oneOther(max(0, d), "Tag", "Tagen"))"
+        case .french: return "\(max(0, d)) \(oneOther(max(0, d), "jour", "jours"))"
         case .spanish: return d == 1 ? "1 día" : "\(max(0, d)) días"
         case .italian: return d == 1 ? "1 giorno" : "\(max(0, d)) giorni"
         case .portuguese: return d == 1 ? "1 dia" : "\(max(0, d)) dias"

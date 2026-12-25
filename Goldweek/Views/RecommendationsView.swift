@@ -1436,7 +1436,7 @@ struct MyRealTripPromoCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Strings.travelSuggestionsHeader)
                             .font(.headline)
-                        Text("\(dateRangeText) · \(recommendation.totalDaysOff)\(Strings.dayUnitSuffix)")
+                        Text("\(dateRangeText) · \(Strings.dayCount(Double(recommendation.totalDaysOff)))")
                             .font(.body)
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                     }
@@ -2615,9 +2615,9 @@ struct OptimalLeavePlannerCard: View {
 
             // 구성 범례
             HStack(spacing: 12) {
-                if leaveN > 0 { compChip(color: AppTheme.Colors.leave, text: "\(Strings.annualLeave) \(leaveN)\(Strings.dayUnitSuffix)") }
-                if holidayN > 0 { compChip(color: AppTheme.Colors.holiday, text: "\(Strings.holiday) \(holidayN)\(Strings.dayUnitSuffix)") }
-                if weekendN > 0 { compChip(color: Color(.systemGray3), text: "\(Strings.weekend) \(weekendN)\(Strings.dayUnitSuffix)") }
+                if leaveN > 0 { compChip(color: AppTheme.Colors.leave, text: "\(Strings.annualLeave) \(Strings.dayCount(Double(leaveN)))") }
+                if holidayN > 0 { compChip(color: AppTheme.Colors.holiday, text: "\(Strings.holiday) \(Strings.dayCount(Double(holidayN)))") }
+                if weekendN > 0 { compChip(color: Color(.systemGray3), text: "\(Strings.weekend) \(Strings.dayCount(Double(weekendN)))") }
                 Spacer(minLength: 0)
             }
 

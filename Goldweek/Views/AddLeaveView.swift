@@ -152,55 +152,55 @@ struct LeaveStatusHeader: View {
         if bonusLeave > 0 {
             switch lang {
             case .korean: return "\(Strings.basicLeave) \(formatD(remainingLeave))일, \(Strings.bonus) \(formatD(bonusLeave))일, \(Strings.totalAvailable) \(formatD(totalAvailable))일"
-            case .english: return "\(Strings.basicLeave) \(formatD(remainingLeave)) days, \(Strings.bonus) \(formatD(bonusLeave)) days, \(Strings.totalAvailable) \(formatD(totalAvailable)) days"
-            case .swedish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) dagar, \(Strings.bonus) \(formatD(bonusLeave)) dagar, \(Strings.totalAvailable) \(formatD(totalAvailable)) dagar"
-            case .norwegian: return "\(Strings.basicLeave) \(formatD(remainingLeave)) dager, \(Strings.bonus) \(formatD(bonusLeave)) dager, \(Strings.totalAvailable) \(formatD(totalAvailable)) dager"
-            case .danish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) dage, \(Strings.bonus) \(formatD(bonusLeave)) dage, \(Strings.totalAvailable) \(formatD(totalAvailable)) dage"
-            case .finnish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) päivää, \(Strings.bonus) \(formatD(bonusLeave)) päivää, \(Strings.totalAvailable) \(formatD(totalAvailable)) päivää"
-            case .polish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) dni, \(Strings.bonus) \(formatD(bonusLeave)) dni, \(Strings.totalAvailable) \(formatD(totalAvailable)) dni"
+            case .english: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(formatD(remainingLeave), "day", "days")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(formatD(bonusLeave), "day", "days")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "day", "days"))"
+            case .swedish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "dag", "dagar")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "dag", "dagar")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dag", "dagar"))"
+            case .norwegian: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "dag", "dager")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "dag", "dager")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dag", "dager"))"
+            case .danish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(formatD(remainingLeave), "dag", "dage")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(formatD(bonusLeave), "dag", "dage")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "dag", "dage"))"
+            case .finnish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(formatD(remainingLeave), "päivä", "päivää")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(formatD(bonusLeave), "päivä", "päivää")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "päivä", "päivää"))"
+            case .polish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(formatD(remainingLeave), "dzień", "dni")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(formatD(bonusLeave), "dzień", "dni")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "dzień", "dni"))"
             case .czech: return "\(Strings.basicLeave) \(formatD(remainingLeave)) d, \(Strings.bonus) \(formatD(bonusLeave)) d, \(Strings.totalAvailable) \(formatD(totalAvailable)) d"
-            case .greek: return "\(Strings.basicLeave) \(formatD(remainingLeave)) ημέρες, \(Strings.bonus) \(formatD(bonusLeave)) ημέρες, \(Strings.totalAvailable) \(formatD(totalAvailable)) ημέρες"
+            case .greek: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "ημέρα", "ημέρες")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "ημέρα", "ημέρες")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "ημέρα", "ημέρες"))"
             case .turkish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) gün, \(Strings.bonus) \(formatD(bonusLeave)) gün, \(Strings.totalAvailable) \(formatD(totalAvailable)) gün"
             case .russian: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(ruPlural(remainingLeave, "день", "дня", "дней")), \(Strings.bonus) \(formatD(bonusLeave)) \(ruPlural(bonusLeave, "день", "дня", "дней")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(ruPlural(totalAvailable, "день", "дня", "дней"))"
             case .indonesian: return "\(Strings.basicLeave) \(formatD(remainingLeave)) hari, \(Strings.bonus) \(formatD(bonusLeave)) hari, \(Strings.totalAvailable) \(formatD(totalAvailable)) hari"
             case .thai: return "\(Strings.basicLeave) \(formatD(remainingLeave)) วัน, \(Strings.bonus) \(formatD(bonusLeave)) วัน, \(Strings.totalAvailable) \(formatD(totalAvailable)) วัน"
             case .vietnamese: return "\(Strings.basicLeave) \(formatD(remainingLeave)) ngày, \(Strings.bonus) \(formatD(bonusLeave)) ngày, \(Strings.totalAvailable) \(formatD(totalAvailable)) ngày"
             case .arabic: return "\(Strings.basicLeave) \(arDays(formatD(remainingLeave)))، \(Strings.bonus) \(arDays(formatD(bonusLeave)))، \(Strings.totalAvailable) \(arDays(formatD(totalAvailable)))"
-            case .dutch: return "\(Strings.basicLeave) \(formatD(remainingLeave)) dagen, \(Strings.bonus) \(formatD(bonusLeave)) dagen, \(Strings.totalAvailable) \(formatD(totalAvailable)) dagen"
+            case .dutch: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "dag", "dagen")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "dag", "dagen")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dag", "dagen"))"
             case .japanese: return "\(Strings.basicLeave) \(formatD(remainingLeave))日、\(Strings.bonus) \(formatD(bonusLeave))日、\(Strings.totalAvailable) \(formatD(totalAvailable))日"
             case .chinese: return "\(Strings.basicLeave) \(formatD(remainingLeave))天，\(Strings.bonus) \(formatD(bonusLeave))天，\(Strings.totalAvailable) \(formatD(totalAvailable))天"
-            case .german: return "\(Strings.basicLeave) \(formatD(remainingLeave)) Tage, \(Strings.bonus) \(formatD(bonusLeave)) Tage, \(Strings.totalAvailable) \(formatD(totalAvailable)) Tage"
-            case .french: return "\(Strings.basicLeave) \(formatD(remainingLeave)) jours, \(Strings.bonus) \(formatD(bonusLeave)) jours, \(Strings.totalAvailable) \(formatD(totalAvailable)) jours"
-            case .spanish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) días, \(Strings.bonus) \(formatD(bonusLeave)) días, \(Strings.totalAvailable) \(formatD(totalAvailable)) días"
-            case .italian: return "\(Strings.basicLeave) \(formatD(remainingLeave)) giorni, \(Strings.bonus) \(formatD(bonusLeave)) giorni, \(Strings.totalAvailable) \(formatD(totalAvailable)) giorni"
-            case .portuguese: return "\(Strings.basicLeave) \(formatD(remainingLeave)) dias, \(Strings.bonus) \(formatD(bonusLeave)) dias, \(Strings.totalAvailable) \(formatD(totalAvailable)) dias"
+            case .german: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "Tag", "Tage")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "Tag", "Tage")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "Tag", "Tage"))"
+            case .french: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(remainingLeave < 2 ? "jour" : "jours"), \(Strings.bonus) \(formatD(bonusLeave)) \(bonusLeave < 2 ? "jour" : "jours"), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(totalAvailable < 2 ? "jour" : "jours")"
+            case .spanish: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "día", "días")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "día", "días")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "día", "días"))"
+            case .italian: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "giorno", "giorni")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "giorno", "giorni")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "giorno", "giorni"))"
+            case .portuguese: return "\(Strings.basicLeave) \(formatD(remainingLeave)) \(oneOther(remainingLeave, "dia", "dias")), \(Strings.bonus) \(formatD(bonusLeave)) \(oneOther(bonusLeave, "dia", "dias")), \(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dia", "dias"))"
             case .chineseTraditional: return "\(Strings.basicLeave) \(formatD(remainingLeave)) 天，\(Strings.bonus) \(formatD(bonusLeave)) 天，\(Strings.totalAvailable) \(formatD(totalAvailable)) 天"
             }
         } else {
             switch lang {
             case .korean: return "\(Strings.totalAvailable) \(formatD(totalAvailable))일"
-            case .english: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) days"
-            case .swedish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) dagar"
-            case .norwegian: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) dager"
-            case .danish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) dage"
-            case .finnish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) päivää"
-            case .polish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) dni"
+            case .english: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "day", "days"))"
+            case .swedish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dag", "dagar"))"
+            case .norwegian: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dag", "dager"))"
+            case .danish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "dag", "dage"))"
+            case .finnish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "päivä", "päivää"))"
+            case .polish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(formatD(totalAvailable), "dzień", "dni"))"
             case .czech: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) d"
-            case .greek: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) ημέρες"
+            case .greek: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "ημέρα", "ημέρες"))"
             case .turkish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) gün"
             case .russian: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(ruPlural(totalAvailable, "день", "дня", "дней"))"
             case .indonesian: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) hari"
             case .thai: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) วัน"
             case .vietnamese: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) ngày"
             case .arabic: return "\(Strings.totalAvailable) \(arDays(formatD(totalAvailable)))"
-            case .dutch: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) dagen"
+            case .dutch: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dag", "dagen"))"
             case .japanese: return "\(Strings.totalAvailable) \(formatD(totalAvailable))日"
             case .chinese: return "\(Strings.totalAvailable) \(formatD(totalAvailable))天"
-            case .german: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) Tage"
-            case .french: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) jours"
-            case .spanish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) días"
-            case .italian: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) giorni"
-            case .portuguese: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) dias"
+            case .german: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "Tag", "Tage"))"
+            case .french: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(totalAvailable < 2 ? "jour" : "jours")"
+            case .spanish: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "día", "días"))"
+            case .italian: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "giorno", "giorni"))"
+            case .portuguese: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) \(oneOther(totalAvailable, "dia", "dias"))"
             case .chineseTraditional: return "\(Strings.totalAvailable) \(formatD(totalAvailable)) 天"
             }
         }
@@ -539,7 +539,7 @@ struct LeaveRegistrationView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text(len == .hours ? Strings.leaveLengthName(len)
-                                                     : "\(Strings.leaveLengthName(len)), \(len == .quarter ? "0.25" : len == .half ? "0.5" : "1")\(Strings.dayUnitSuffix)"))
+                                                     : "\(Strings.leaveLengthName(len)), \(Strings.dayCount(len == .quarter ? 0.25 : len == .half ? 0.5 : 1))"))
                             .accessibilityAddTraits(length == len ? .isSelected : [])
                         }
                     }
@@ -686,7 +686,7 @@ struct LeaveRegistrationView: View {
                 HStack {
                     Text(Strings.daysUsed)
                     Spacer()
-                    Text("\(String(format: leaveDays == Double(Int(leaveDays)) ? "%.0f" : "%.2g", leaveDays))\(Strings.dayUnitSuffix)")
+                    Text(Strings.dayCount(leaveDays))
                         .foregroundStyle(.blue)
                         .fontWeight(.semibold)
                 }
@@ -1268,7 +1268,7 @@ struct EditBonusLeaveSheet: View {
                     HStack {
                         Text(Strings.daysToAdd)
                         Spacer()
-                        Text("\(String(format: editedDays == Double(Int(editedDays)) ? "%.0f" : "%.2g", editedDays))\(Strings.dayUnitSuffix)")
+                        Text(Strings.dayCount(editedDays))
                             .fontWeight(.semibold)
                             .foregroundStyle(.blue)
                         Stepper(value: $editedDays, in: min(max(bonus.usedDays, 0.25), 365)...365, step: 0.25) {

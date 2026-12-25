@@ -797,7 +797,7 @@ enum BackupError: LocalizedError {
             case .encryptionFailed: return "백업 암호화에 실패했습니다."
             case .decryptionFailed: return "백업 복호화에 실패했습니다. 다른 기기의 백업일 수 있습니다."
             case .integrityVerificationFailed: return "백업 파일 무결성 검증에 실패했습니다."
-            case .backupRotationFailed: return "백업 파일 로테이션에 실패했습니다."
+            case .backupRotationFailed: return "이전 백업 파일을 정리하지 못했습니다. 다시 시도해 주세요."
             case .checksumMismatch: return "백업 파일이 손상되었습니다. (체크섬 불일치)"
             }
         case .english:
@@ -857,7 +857,7 @@ enum BackupError: LocalizedError {
             case .encryptionFailed: return "Varmuuskopion salaus epäonnistui."
             case .decryptionFailed: return "Varmuuskopion salauksen purku epäonnistui. Se voi olla toisen laitteen varmuuskopio."
             case .integrityVerificationFailed: return "Varmuuskopion eheyden tarkistus epäonnistui."
-            case .backupRotationFailed: return "Varmuuskopiotiedostojen kierrätys epäonnistui."
+            case .backupRotationFailed: return "Varmuuskopiotiedostojen kierto epäonnistui."
             case .checksumMismatch: return "Varmuuskopiotiedosto on vioittunut. (Tarkistussumma ei täsmää)"
             }
         case .polish:

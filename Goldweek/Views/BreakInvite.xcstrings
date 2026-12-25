@@ -30,7 +30,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Urlaubsplan von jemandem"
+            "value" : "Urlaubsplan von Freunden"
           }
         },
         "el" : {
@@ -510,7 +510,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave"
+            "value" : "Annual leave"
           }
         },
         "es" : {
@@ -848,7 +848,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Festivo"
+            "value" : "Festività"
           }
         },
         "ja" : {
@@ -896,7 +896,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "วันหยุดราชการ"
+            "value" : "วันหยุดนักขัตฤกษ์"
           }
         },
         "tr" : {
@@ -914,7 +914,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "法定节假日"
+            "value" : "节假日"
           }
         },
         "zh-Hant" : {
@@ -1026,7 +1026,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ile dni urlopu potrzebowałbym ja?"
+            "value" : "Ile dni urlopu ja na to potrzebuję?"
           }
         },
         "pt-BR" : {
@@ -1096,7 +1096,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte dny, kdy pracujete"
+            "value" : "Vyber dny, kdy pracuješ"
           }
         },
         "da" : {
@@ -1114,7 +1114,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλέξτε τις μέρες που δουλεύετε"
+            "value" : "Επίλεξε τις μέρες που δουλεύεις"
           }
         },
         "en" : {
@@ -1256,7 +1256,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mine feriedage"
+            "value" : "Feriedage, jeg skal bruge"
           }
         },
         "de" : {
@@ -1322,7 +1322,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mine feriedager"
+            "value" : "Feriedager jeg trenger"
           }
         },
         "nl" : {
@@ -1352,7 +1352,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mina semesterdagar"
+            "value" : "Semesterdagar jag behöver"
           }
         },
         "th" : {
@@ -1434,7 +1434,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Holidays follow the sender's country."
+            "value" : "Bank holidays follow the sender's country."
           }
         },
         "es" : {
@@ -1464,7 +1464,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I festivi sono quelli del paese di chi l’ha inviato."
+            "value" : "Le festività sono quelle del paese di chi l’ha inviato."
           }
         },
         "ja" : {
@@ -1512,7 +1512,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "วันหยุดราชการอิงตามประเทศของผู้ส่ง"
+            "value" : "วันหยุดนักขัตฤกษ์อิงตามประเทศของผู้ส่ง"
           }
         },
         "tr" : {
@@ -1600,7 +1600,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hae appi"
+            "value" : "Hae sovellus"
           }
         },
         "fr" : {
@@ -1612,7 +1612,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dapatkan app"
+            "value" : "Dapatkan aplikasi"
           }
         },
         "it" : {
@@ -1706,31 +1706,31 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم تصلك إجازة"
+            "value" : "لم تصلك أي خطة إجازة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Žádné volno nepřišlo"
+            "value" : "Nepřišel žádný plán volna"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen ferie modtaget"
+            "value" : "Ingen ferieplan modtaget"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Urlaub erhalten"
+            "value" : "Keinen Urlaubsplan empfangen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν λάβατε διακοπές"
+            "value" : "Δεν βρέθηκε πλάνο διακοπών"
           }
         },
         "en" : {
@@ -1748,7 +1748,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No has recibido ninguna escapada"
+            "value" : "No has recibido ningún plan de vacaciones"
           }
         },
         "fi" : {
@@ -1760,7 +1760,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun congé reçu"
+            "value" : "Aucun plan de congés reçu"
           }
         },
         "id" : {
@@ -1772,7 +1772,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna vacanza ricevuta"
+            "value" : "Nessun ponte ricevuto"
           }
         },
         "ja" : {
@@ -1784,7 +1784,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen ferie mottatt"
+            "value" : "Ingen ferieplan mottatt"
           }
         },
         "nl" : {
@@ -1796,19 +1796,19 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie otrzymano urlopu"
+            "value" : "Nie otrzymano planu urlopu"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhuma folga recebida"
+            "value" : "Nenhum plano de folga recebido"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отпуск не получен"
+            "value" : "План отпуска не получен"
           }
         },
         "sv" : {
@@ -1866,7 +1866,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete odkaz od kamaráda znovu."
+            "value" : "Otevři znovu odkaz od kamaráda."
           }
         },
         "da" : {
@@ -1884,7 +1884,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίξτε ξανά τον σύνδεσμο που σας έστειλαν."
+            "value" : "Άνοιξε ξανά τον σύνδεσμο που σου έστειλαν."
           }
         },
         "en" : {

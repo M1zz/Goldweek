@@ -317,7 +317,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goldweek needs calendar access to find leave-like events you can import and to sync your registered leaves to your calendar."
+            "value": "Goldweek needs calendar access to find events that look like time off so you can import them, and to sync the leave you add to your calendar."
           }
         },
         "ja": {
@@ -389,7 +389,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goldweek trenger kalendertilgang for å finne ferielignende hendelser du kan importere, og for å synkronisere registrert ferie til kalenderen din."
+            "value": "Goldweek trenger kalendertilgang for å finne hendelser som ser ut som ferie, så du kan importere dem, og for å synkronisere registrert ferie til kalenderen din."
           }
         },
         "da": {
@@ -455,7 +455,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Goldweek needs calendar access to find leave-like events you can import and to sync your registered leaves to your calendar."
+            "value": "Goldweek needs calendar access to find events that look like time off so you can import them, and to sync the leave you add to your calendar."
           }
         },
         "ar": {
@@ -479,7 +479,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camera access is needed to photograph your leave request history and register your leaves automatically."
+            "value": "Camera access is needed to photograph your leave request history and add your leave automatically."
           }
         },
         "ja": {
@@ -611,7 +611,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camera access is needed to photograph your leave request history and register your leaves automatically."
+            "value": "Camera access is needed to photograph your leave request history and add your leave automatically."
           }
         },
         "ar": {
