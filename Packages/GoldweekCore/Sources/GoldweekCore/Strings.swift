@@ -4327,6 +4327,36 @@ public enum Strings {
         }
     }
 
+    /// 설정 ▸ 도움말 · 지원 — 무엇이 어디로 가는지, 사용 기록 보내기 스위치(LeeoDataPromiseView)
+    public static var dataPromise: String {
+        switch lang {
+        case .korean: return "내 데이터는 어디에"
+        case .english: return "Where My Data Lives"
+        case .swedish: return "Var mina data finns"
+        case .norwegian: return "Hvor dataene mine er"
+        case .danish: return "Hvor mine data er"
+        case .finnish: return "Missä tietoni ovat"
+        case .polish: return "Gdzie są moje dane"
+        case .czech: return "Kde jsou moje data"
+        case .greek: return "Πού είναι τα δεδομένα μου"
+        case .turkish: return "Verilerim nerede"
+        case .russian: return "Где мои данные"
+        case .indonesian: return "Di mana data saya"
+        case .thai: return "ข้อมูลของฉันอยู่ที่ไหน"
+        case .vietnamese: return "Dữ liệu của tôi ở đâu"
+        case .arabic: return "أين تُحفظ بياناتي"
+        case .dutch: return "Waar mijn gegevens staan"
+        case .japanese: return "わたしのデータはどこに"
+        case .chinese: return "我的数据在哪里"
+        case .german: return "Wo meine Daten sind"
+        case .french: return "Où sont mes données"
+        case .spanish: return "Dónde están mis datos"
+        case .italian: return "Dove sono i miei dati"
+        case .portuguese: return "Onde ficam meus dados"
+        case .chineseTraditional: return "我的資料在哪裡"
+        }
+    }
+
     public static var helpTutorial: String {
         switch lang {
         case .korean: return "사용법 다시 보기"

@@ -1308,6 +1308,10 @@ struct SettingsView: View {
             NavigationLink(destination: RoadmapScreen()) {
                 Label(RoadmapL10n.entry, systemImage: "map")
             }
+            // 내 데이터는 어디에 — 사용 기록 보내기를 끄는 스위치가 여기 있다 (LeeoKit)
+            NavigationLink(destination: LeeoDataPromiseView<GoldweekSpec>()) {
+                Label(Strings.dataPromise, systemImage: "lock.shield")
+            }
 
             Button {
                 if let id = GoldweekSpec.appStoreID {
