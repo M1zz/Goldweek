@@ -1835,6 +1835,22 @@ public enum Strings {
         }
     }
 
+    /// 숫자 옆에 따로 세우는 단위. 1일이면 단수로 쓴다("1 day").
+    public static func dayUnit(_ value: Double) -> String {
+        guard value == 1 else { return dayUnitSuffix }
+        switch lang {
+        case .english: return " day"
+        case .swedish, .norwegian, .danish, .dutch: return " dag"
+        case .german: return " Tag"
+        case .spanish: return " día"
+        case .italian: return " giorno"
+        case .portuguese: return " dia"
+        case .greek: return " ημέρα"
+        case .polish: return " dzień"
+        default: return dayUnitSuffix
+        }
+    }
+
     public static var dayUnitSuffix: String {
         switch lang {
         case .korean: return "일"
@@ -8237,7 +8253,13 @@ public enum Strings {
 
     // Accessibility
     public static func accessibilityDayLabel(day: Int, isToday: Bool, isHoliday: Bool, isLeave: Bool, leaveCount: Int = 0, isSelected: Bool) -> String {
-        var parts: [String] = ["\(day)\(dayUnitSuffix)"]
+        // 날짜(며칠)이지 일수가 아니다 — "15 days" · "15天" 으로 읽히면 안 된다
+        var parts: [String]
+        switch lang {
+        case .korean: parts = ["\(day)일"]
+        case .japanese, .chinese, .chineseTraditional: parts = ["\(day)日"]
+        default: parts = ["\(day)"]
+        }
         if isToday { parts.append(today) }
         if isHoliday { parts.append(holiday) }
         if leaveCount > 1 { parts.append(leaveEntryCount(leaveCount)) } else if isLeave { parts.append(annualLeave) }
@@ -15218,11 +15240,11 @@ public enum Strings {
         switch lang {
         case .korean: return "\(name)에서 \(daysText)\(dayUnitSuffix) 차감"
         case .english: return "Deduct \(daysText)\(oneOther(daysText, " day", dayUnitSuffix)) from \(name)"
-        case .swedish: return "Dra \(daysText)\(dayUnitSuffix) från \(name)"
-        case .norwegian: return "Trekk \(daysText)\(dayUnitSuffix) fra \(name)"
+        case .swedish: return "Dra \(daysText)\(oneOther(daysText, " dag", dayUnitSuffix)) från \(name)"
+        case .norwegian: return "Trekk \(daysText)\(oneOther(daysText, " dag", dayUnitSuffix)) fra \(name)"
         case .danish: return "Træk \(daysText)\(oneOther(daysText, " dag", dayUnitSuffix)) fra \(name)"
         case .finnish: return "Vähennys: \(daysText)\(dayUnitSuffix) · \(name)"
-        case .polish: return "Odlicz \(daysText)\(dayUnitSuffix) z: \(name)"
+        case .polish: return "Odlicz \(daysText)\(oneOther(daysText, " dzień", dayUnitSuffix)) z: \(name)"
         case .czech: return "Odečíst \(daysText)\(dayUnitSuffix) z: \(name)"
         case .greek: return "Αφαίρεση \(daysText)\(oneOther(daysText, " ημέρα", dayUnitSuffix)) από «\(name)»"
         case .turkish: return "\(name) bonusundan düş: \(daysText)\(dayUnitSuffix)"

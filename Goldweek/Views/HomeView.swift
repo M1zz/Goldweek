@@ -110,7 +110,10 @@ struct HomeView: View {
 
         // 3. 황금연휴 시즌 (4월 20일~5월, 9월 20일~10월) + 예정 없음
         let day = cal.component(.day, from: now)
-        let isGoldenSeason = (month == 4 && day >= 20) || month == 5 || (month == 9 && day >= 20) || month == 10
+        // 가을 배너는 추석(중추절)이 공휴일인 나라에서만
+        let hasMidAutumn = [.korea, .china, .taiwan, .hongKong].contains(profile.country)
+        let isGoldenSeason = (month == 4 && day >= 20) || month == 5
+            || (hasMidAutumn && ((month == 9 && day >= 20) || month == 10))
         if isGoldenSeason, !hasPlanned, remaining >= 1 {
             let seasonName = month <= 5 ? Strings.goldenSeasonName : Strings.chuseokSeasonName
             return ("🌸", Strings.proBannerSeasonOpportunity(seasonName))
@@ -1292,7 +1295,7 @@ struct LeaveStatusCard: View {
 
     /// "/ 20일" — 숫자와 단위가 갈리지 않게 한 덩어리로
     private var heroTotal: some View {
-        Text(verbatim: showsPlannedTotal ? Strings.dayUnitSuffix : "/ \(Strings.dayCount(totalLeave))".unbroken)
+        Text(verbatim: showsPlannedTotal ? Strings.dayUnit(actualUsed + plannedLeave) : "/ \(Strings.dayCount(totalLeave))".unbroken)
             .font(.title3.weight(.semibold))
             .foregroundStyle(AppTheme.Colors.inkSoft)
             .fixedSize()
@@ -1722,7 +1725,7 @@ struct ShareableLeavePlanView: View {
                 Text(formatLeave(remaining))
                     .font(.system(size: 44, weight: .black, design: .rounded))
                     .foregroundStyle(AppTheme.Colors.heroNumber)
-                Text(Strings.dayUnitSuffix)
+                Text(Strings.dayUnit(remaining))
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(secondaryText)
                 Text(Strings.remaining)

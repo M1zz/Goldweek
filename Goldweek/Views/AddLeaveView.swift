@@ -1147,7 +1147,7 @@ struct AddBonusLeaveSheet: View {
                             .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
                             .frame(width: 60)
-                        Text(Strings.dayUnitSuffix)
+                        Text(Strings.dayUnit(bonusDays))
                     }
 
                     // 빠른 선택
@@ -1455,7 +1455,7 @@ struct BonusLeaveRow: View {
                         .fontWeight(.medium)
                     Text(inHours
                          ? "\(Strings.durationText(minutes: BonusLeave.minutes(forDays: bonus.remainingDays)))/\(Strings.durationText(minutes: BonusLeave.minutes(forDays: bonus.days)))"
-                         : "\(String(format: "%.1f", bonus.remainingDays))/\(String(format: "%.1f", bonus.days))\(Strings.dayUnitSuffix)")
+                         : "\(String(format: "%.1f", bonus.remainingDays))/\(String(format: "%.1f", bonus.days))\(Strings.dayUnit(bonus.days))")
                         .font(.body)
                         .foregroundStyle(AppTheme.Colors.bonus)
                 }

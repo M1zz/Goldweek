@@ -293,7 +293,7 @@ struct RemainingLeaveInfo: View {
                     Text("\(String(format: "%.1f", available))")
                         .font(.system(.largeTitle, weight: .bold))
                         .foregroundStyle(AppTheme.Colors.goldText)
-                    Text(Strings.dayUnitSuffix)
+                    Text(Strings.dayUnit(available))
                         .font(.title3)
                         .foregroundStyle(AppTheme.Colors.inkSoft)
                 }

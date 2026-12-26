@@ -819,7 +819,7 @@ struct EditLeaveSheet: View {
                     HStack {
                         Text(Strings.daysUsed)
                         Spacer()
-                        Text("\(newLeaveDays == newLeaveDays.rounded() || length != .hours ? String(format: "%.1f", newLeaveDays) : String(format: "%.2f", newLeaveDays))\(Strings.dayUnitSuffix)")
+                        Text("\(newLeaveDays == newLeaveDays.rounded() || length != .hours ? String(format: "%.1f", newLeaveDays) : String(format: "%.2f", newLeaveDays))\(Strings.dayUnit(newLeaveDays))")
                             .foregroundStyle(.blue)
                             .fontWeight(.semibold)
                     }

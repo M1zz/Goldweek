@@ -430,7 +430,7 @@ extension GoldweekSpec {
                     th: "หลังอัปเดต เมื่อเปิดแอปครั้งแรกจะบอกว่ามีอะไรใหม่บ้าง",
                     vi: "Sau khi cập nhật, lần mở đầu tiên sẽ cho bạn biết có gì mới.",
                     ar: "بعد كل تحديث نعرّفك بالجديد عند أول فتح للتطبيق.").text),
-        .init(id: "gift", status: .planned,
+        .init(id: "gift", status: .shipped("2.4.4"),
               title: RoadmapL10n(
                     ko: "Pro 선물하기",
                     en: "Gift Pro",

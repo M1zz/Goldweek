@@ -382,6 +382,7 @@ struct GoldweekShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: NextBreakPlanIntent(),
             phrases: [
+                "Help me plan my next break with \(.applicationName)",
                 "Plan my next long weekend in \(.applicationName)",
                 "How much leave for the next break in \(.applicationName)",
                 "Next long break in \(.applicationName)"
@@ -392,6 +393,7 @@ struct GoldweekShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: LogLeaveIntent(),
             phrases: [
+                "Add a day of leave to \(.applicationName)",
                 "Log \(\.$length) in \(.applicationName)",
                 "Log a day off in \(.applicationName)",
                 "Take a day off in \(.applicationName)"
@@ -402,6 +404,7 @@ struct GoldweekShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: RemainingLeaveIntent(),
             phrases: [
+                "How many days of leave are left in \(.applicationName)",
                 "How much leave do I have left in \(.applicationName)",
                 "\(.applicationName) remaining leave"
             ],
@@ -411,6 +414,7 @@ struct GoldweekShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: NextHolidayIntent(),
             phrases: [
+                "What’s the next holiday in \(.applicationName)",
                 "Next holiday in \(.applicationName)",
                 "When is the next holiday with \(.applicationName)"
             ],

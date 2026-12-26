@@ -588,7 +588,7 @@ struct SetupPage: View {
                             .foregroundStyle(AppTheme.Colors.bonus)
                             .contentTransition(.numericText())
                             .animation(.snappy, value: totalLeave)
-                        Text(Strings.dayUnitSuffix)
+                        Text(Strings.dayUnit(Double(Int(totalLeave))))
                             .font(.title2.weight(.semibold))
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                         Spacer()
