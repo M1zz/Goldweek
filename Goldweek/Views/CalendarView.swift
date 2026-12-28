@@ -1481,7 +1481,7 @@ struct CalendarRecommendationSection: View {
             }
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.plusProductID)
+            PaywallView(initialProductID: ProManager.plusProductID, reason: "recommendationLimitCalendar")
         }
     }
 }

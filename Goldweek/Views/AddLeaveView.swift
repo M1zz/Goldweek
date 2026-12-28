@@ -1044,7 +1044,7 @@ struct BonusLeaveView: View {
             EditBonusLeaveSheet(bonus: bonus)
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.yearlyProductID)
+            PaywallView(initialProductID: ProManager.yearlyProductID, reason: "bonusLeave")
         }
         .alert(Strings.deleteBonusLeaveTitle, isPresented: $showingDeleteConfirm) {
             Button(Strings.cancel, role: .cancel) { pendingDeleteOffsets = nil }

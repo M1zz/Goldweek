@@ -153,7 +153,7 @@ struct HolidayManagementView: View {
             SchoolCalendarImportSheet()
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.yearlyProductID)
+            PaywallView(initialProductID: ProManager.yearlyProductID, reason: "schoolCalendar")
         }
         .sheet(item: $breakToEdit) { item in
             SchoolBreakEditSheet(defaultYear: selectedYear, existing: item) { name, start, end, kind in

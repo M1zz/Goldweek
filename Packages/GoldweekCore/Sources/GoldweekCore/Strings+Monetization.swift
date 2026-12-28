@@ -132,66 +132,6 @@ extension Strings {
         }
     }
 
-    /// 구매 버튼
-    public static var startPro: String {
-        switch moneyLang {
-        case .korean: return "Pro 시작하기"
-        case .english: return "Start Pro"
-        case .swedish: return "Starta Pro"
-        case .norwegian: return "Start Pro"
-        case .danish: return "Start Pro"
-        case .finnish: return "Aloita Pro"
-        case .polish: return "Włącz Pro"
-        case .czech: return "Začít s Pro"
-        case .greek: return "Ξεκίνα με το Pro"
-        case .turkish: return "Pro'yu başlat"
-        case .russian: return "Перейти на Pro"
-        case .indonesian: return "Mulai Pro"
-        case .thai: return "เริ่มใช้ Pro"
-        case .vietnamese: return "Bắt đầu dùng Pro"
-        case .arabic: return "ابدأ مع برو"
-        case .dutch: return "Begin met Pro"
-        case .japanese: return "Proをはじめる"
-        case .chinese: return "开始使用 Pro"
-        case .german: return "Pro starten"
-        case .french: return "Passer à Pro"
-        case .spanish: return "Empezar con Pro"
-        case .italian: return "Inizia con Pro"
-        case .portuguese: return "Obter o Pro"
-        case .chineseTraditional: return "開始使用 Pro"
-        }
-    }
-
-    /// 자동 갱신 구독 고지 — App Store 심사 필수 문구. 구매 버튼 바로 아래에 둔다.
-    public static var subscriptionDisclosure: String {
-        switch moneyLang {
-        case .korean: return "연간 구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 가격으로 자동 갱신돼요. 결제는 Apple 계정으로 청구되고, 설정 > Apple 계정 > 구독에서 언제든 해지할 수 있어요. 평생 구매는 한 번만 결제해요."
-        case .english: return "The yearly plan renews automatically at the same price unless you turn it off at least 24 hours before the period ends. Payment is charged to your Apple Account. Manage or cancel anytime in Settings > Apple Account > Subscriptions. Lifetime is a single payment."
-        case .swedish: return "Årsplanen förnyas automatiskt till samma pris om du inte stänger av den minst 24 timmar innan perioden tar slut. Betalningen dras från ditt Apple-konto. Hantera eller avsluta när som helst i Inställningar > Apple-konto > Prenumerationer. Livstidslicensen är en engångsbetalning."
-        case .norwegian: return "Årsabonnementet fornyes automatisk til samme pris med mindre du slår det av minst 24 timer før perioden er over. Beløpet belastes Apple-kontoen din. Administrer eller avslutt når som helst i Innstillinger > Apple-konto > Abonnementer. «For alltid» betales bare én gang."
-        case .danish: return "Årsabonnementet fornyes automatisk til samme pris, medmindre du slår det fra mindst 24 timer før perioden udløber. Betalingen trækkes fra din Apple-konto. Administrer eller opsig når som helst under Indstillinger > Apple-konto > Abonnementer. Køb for altid betales én gang."
-        case .finnish: return "Vuositilaus uusiutuu automaattisesti samaan hintaan, ellei sitä peru viimeistään 24 tuntia ennen kauden päättymistä. Maksu veloitetaan Apple-tililtäsi. Voit hallita tai perua tilauksen milloin tahansa: Asetukset > Apple-tili > Tilaukset. Elinikäinen maksetaan kerran."
-        case .polish: return "Plan roczny odnawia się automatycznie w tej samej cenie, chyba że wyłączysz go co najmniej 24 godziny przed końcem okresu. Opłata zostanie pobrana z konta Apple. Zarządzaj subskrypcją lub anuluj ją w dowolnej chwili w Ustawienia > Konto Apple > Subskrypcje. Plan na zawsze to jednorazowa płatność."
-        case .czech: return "Roční předplatné se automaticky obnoví za stejnou cenu, pokud ho nevypneš nejpozději 24 hodin před koncem období. Platba se strhne z tvého účtu Apple. Spravovat nebo zrušit ho můžeš kdykoli v Nastavení > Účet Apple > Předplatné. Možnost Navždy zaplatíš jen jednou."
-        case .greek: return "Το ετήσιο πρόγραμμα ανανεώνεται αυτόματα στην ίδια τιμή, εκτός αν το απενεργοποιήσεις τουλάχιστον 24 ώρες πριν λήξει η περίοδος. Η χρέωση γίνεται στον λογαριασμό Apple σου. Μπορείς να το ακυρώσεις όποτε θέλεις στις Ρυθμίσεις > Λογαριασμός Apple > Συνδρομές. Η αγορά εφ’ όρου ζωής πληρώνεται μία φορά."
-        case .turkish: return "Yıllık plan, dönem bitmeden en az 24 saat önce kapatmazsan aynı fiyatla otomatik olarak yenilenir. Ödeme Apple Hesabından alınır. Ayarlar > Apple Hesabı > Abonelikler bölümünden dilediğin zaman yönetebilir veya iptal edebilirsin. Ömür boyu seçeneği tek seferlik ödemedir."
-        case .russian: return "Годовая подписка продлевается автоматически по той же цене, если не отключить её как минимум за 24 часа до конца периода. Оплата списывается с вашего аккаунта Apple. Управлять подпиской или отменить её можно в любой момент: Настройки > Аккаунт Apple > Подписки. Вариант «Навсегда» оплачивается один раз."
-        case .indonesian: return "Paket tahunan diperpanjang otomatis dengan harga yang sama kecuali kamu mematikannya paling lambat 24 jam sebelum periode berakhir. Pembayaran ditagihkan ke Akun Apple kamu. Kelola atau batalkan kapan saja di Pengaturan > Akun Apple > Langganan. Paket Selamanya cukup dibayar sekali."
-        case .thai: return "แผนรายปีจะต่ออายุอัตโนมัติในราคาเดิม เว้นแต่คุณจะปิดก่อนสิ้นสุดรอบอย่างน้อย 24 ชั่วโมง ระบบจะเรียกเก็บเงินจากบัญชี Apple ของคุณ จัดการหรือยกเลิกได้ทุกเมื่อที่ การตั้งค่า > บัญชี Apple > การสมัครรับ ส่วนแบบตลอดชีพจ่ายครั้งเดียว"
-        case .vietnamese: return "Gói năm tự động gia hạn với cùng mức giá trừ khi bạn tắt ít nhất 24 giờ trước khi kỳ hạn kết thúc. Tiền được trừ vào Tài khoản Apple của bạn. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong Cài đặt > Tài khoản Apple > Đăng ký. Gói trọn đời chỉ trả một lần."
-        case .arabic: return "يتجدد الاشتراك السنوي تلقائيًا بالسعر نفسه ما لم توقفه قبل نهاية المدة بـ 24 ساعة على الأقل. يُحتسب المبلغ على حساب Apple، ويمكنك الإيقاف في أي وقت من الإعدادات > حساب Apple > الاشتراكات. شراء مدى الحياة يُدفع مرة واحدة فقط."
-        case .dutch: return "Het jaarabonnement wordt automatisch verlengd tegen dezelfde prijs, tenzij je het minstens 24 uur voor het einde van de periode uitzet. De betaling gaat via je Apple Account. Beheer of zeg op wanneer je wilt via Instellingen > Apple Account > Abonnementen. ‘Voor altijd’ betaal je maar één keer."
-        case .japanese: return "年額プランは、期間終了の24時間前までに解約しない限り同じ料金で自動更新されます。お支払いはApple Accountに請求されます。設定 > Apple Account > サブスクリプション からいつでも管理・解約できます。買い切りは一度のお支払いです。"
-        case .chinese: return "年度订阅会以相同价格自动续订，除非你在本期结束前至少 24 小时关闭。费用将从你的 Apple账户扣除。你可以随时在“设置 > Apple账户 > 订阅”中管理或取消。永久版只需付款一次。"
-        case .german: return "Das Jahresabo verlängert sich automatisch zum gleichen Preis, wenn du es nicht spätestens 24 Stunden vor Ablauf kündigst. Die Zahlung erfolgt über deinen Apple Account. Verwalten oder kündigen kannst du jederzeit unter Einstellungen > Apple Account > Abonnements. Beim Einmalkauf zahlst du nur einmal."
-        case .french: return "L’abonnement annuel se renouvelle automatiquement au même prix, sauf si vous le désactivez au moins 24 heures avant la fin de la période. Le paiement est débité de votre compte Apple. Gérez-le ou résiliez-le à tout moment dans Réglages > Compte Apple > Abonnements. L’option À vie se paie une seule fois."
-        case .spanish: return "El plan anual se renueva automáticamente al mismo precio, salvo que lo desactives al menos 24 horas antes de que termine el periodo. El cobro se hace en tu cuenta de Apple. Puedes gestionarlo o cancelarlo cuando quieras en Ajustes > Cuenta de Apple > Suscripciones. La compra de por vida se paga una sola vez."
-        case .italian: return "Il piano annuale si rinnova automaticamente allo stesso prezzo, a meno che tu non lo disattivi almeno 24 ore prima della fine del periodo. Il pagamento viene addebitato sul tuo Apple Account. Puoi gestirlo o annullarlo quando vuoi in Impostazioni > Apple Account > Abbonamenti. La licenza a vita si paga una volta sola."
-        case .portuguese: return "O plano anual é renovado automaticamente pelo mesmo preço, a menos que você o desative pelo menos 24 horas antes do fim do período. A cobrança é feita na sua Conta Apple. Gerencie ou cancele quando quiser em Ajustes > Conta Apple > Assinaturas. O Vitalício é pago uma única vez."
-        case .chineseTraditional: return "年度訂閱會以相同價格自動續訂，除非你在本期結束前至少 24 小時關閉。費用將從你的 Apple 帳號扣款。你可以隨時在「設定 > Apple 帳號 > 訂閱項目」中管理或取消。終身版只需付款一次。"
-        }
-    }
-
     /// 설정 — 구독 관리 버튼
     public static var manageSubscription: String {
         switch moneyLang {
