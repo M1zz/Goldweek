@@ -349,7 +349,7 @@ struct FamilyTogetherEntry: View {
             }
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.yearlyProductID)
+            PaywallView(initialProductID: ProManager.yearlyProductID, reason: "familyTogether")
         }
     }
 

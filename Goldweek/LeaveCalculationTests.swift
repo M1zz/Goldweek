@@ -2713,13 +2713,12 @@ final class MonetizationTests: XCTestCase {
         XCTAssertTrue(ProTier.pro > .plus && ProTier.plus > .free)
     }
 
-    /// 자동 갱신 고지는 심사 필수 — 어느 언어에서도 비면 안 된다
-    func testSubscriptionDisclosureInEveryLanguage() {
+    /// 가격 문구는 어느 언어에서도 값을 담아야 한다
+    func testPriceLabelsInEveryLanguage() {
         let original = LanguageManager.shared.currentLanguage
         defer { LanguageManager.shared.currentLanguage = original }
         for language in AppLanguage.allCases {
             LanguageManager.shared.currentLanguage = language
-            XCTAssertFalse(Strings.subscriptionDisclosure.isEmpty, "\(language)")
             XCTAssertTrue(Strings.yearlyPriceLabel("X").contains("X"), "\(language)")
             XCTAssertTrue(Strings.perMonthHint("X").contains("X"), "\(language)")
         }

@@ -270,7 +270,7 @@ struct YearPicker: View {
         }
         .padding(.horizontal)
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.plusProductID)
+            PaywallView(initialProductID: ProManager.plusProductID, reason: "otherYears")
         }
     }
 }
@@ -405,7 +405,7 @@ struct RecommendationList: View {
             }
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.plusProductID)
+            PaywallView(initialProductID: ProManager.plusProductID, reason: "recommendationLimit")
         }
     }
 }
@@ -2386,7 +2386,7 @@ struct OptimalLeavePlannerCard: View {
         .padding(14)
         .cardSurface(accent: AppTheme.Colors.bonus)
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.plusProductID)
+            PaywallView(initialProductID: ProManager.plusProductID, reason: "optimalPlanner")
         }
         .task(id: "\(year)-\(availableLeaveDays)") {
             await computeIfPro()

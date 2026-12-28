@@ -55,6 +55,8 @@ struct SettingsView: View {
     @State private var backupAlertMessage = ""
     @State private var showingRestoreConfirm = false
     @State private var showingPaywall = false
+    /// 설정 안 어느 줄이 페이월을 열었는가 (통계용)
+    @State private var paywallReason = "settings"
     /// 페이월이 앞세울 칸. 기능을 누른 자리가 정한다. 없으면 맨 위부터.
     @State private var paywallProductID: String?
     /// 구독 졸업(구독을 프로 평생으로) 화면
@@ -230,7 +232,7 @@ struct SettingsView: View {
                         subscriptionRows
                     } else {
                         // 설정의 다른 줄처럼 화면으로 넘어간다 — 단추가 시트를 띄우면 이 줄만 다르게 움직인다
-                        NavigationLink(destination: PaywallView(embedded: true)) {
+                        NavigationLink(destination: PaywallView(embedded: true, reason: "settings")) {
                             HStack(spacing: 12) {
                                 Image(systemName: "star.circle.fill")
                                     .font(.title2)
@@ -251,7 +253,7 @@ struct SettingsView: View {
                         .accessibilityInputLabels([Text(Strings.planUpgrade), Text("Pro")])
                     }
                     // 내 회원 카드 — 열린 기능과 '요금제 보기' 까지. 산 사람에게만 선다.
-                    LeeoMemberCardRow<GoldweekSpec>(ProManager.shared.tier.plan) { PaywallView() }
+                    LeeoMemberCardRow<GoldweekSpec>(ProManager.shared.tier.plan) { PaywallView(reason: "memberCard") }
                     // 응원 · 선물도 같은 칸. 간단히 보기에서도, 무료 사용자에게도 선다.
                     if let tipJar = ProExtras.shared.tipJar {
                         TipRow(tipJar: tipJar)
@@ -364,7 +366,7 @@ struct SettingsView: View {
             EditBonusLeaveSheet(bonus: bonus)
         }
         .sheet(isPresented: $showingPaywall, onDismiss: { paywallProductID = nil }) {
-            PaywallView(initialProductID: paywallProductID)
+            PaywallView(initialProductID: paywallProductID, reason: paywallReason)
         }
         .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
         .sheet(isPresented: $showingGraduation) { GraduationSheet() }
@@ -447,6 +449,7 @@ struct SettingsView: View {
             }
             Button {
                 paywallProductID = ProManager.proProductID
+                paywallReason = "upgradeToPro"
                 showingPaywall = true
             } label: {
                 Label(Strings.switchToLifetimeEntry, systemImage: "infinity")
@@ -965,6 +968,7 @@ struct SettingsView: View {
                         showingBonusLeaveSheet = true
                     } else {
                         paywallProductID = ProManager.yearlyProductID
+                        paywallReason = "bonusLeave"
                         showingPaywall = true
                     }
                 } label: {
@@ -1165,6 +1169,7 @@ struct SettingsView: View {
                 } else {
                     Button {
                         paywallProductID = ProManager.yearlyProductID
+                        paywallReason = "calendarAutoDetect"
                         showingPaywall = true
                     } label: {
                         HStack {
@@ -1398,6 +1403,7 @@ struct SettingsView: View {
         }
         guard ProManager.shared.isPro else {
             paywallProductID = ProManager.plusProductID
+            paywallReason = "calendarExport"
             showingPaywall = true
             return
         }

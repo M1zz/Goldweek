@@ -17,6 +17,11 @@
 | `leave_deleted` | type | 휴가 삭제 | 후회/이탈 신호 |
 | `paywall_view` / `paywall_purchase` | source / success, product_id | 결제 퍼널 | 수익화 |
 
+`paywall_view` 의 슬라이스는 페이월을 연 자리다(2026-12-28): `recommendationLimit` · `recommendationLimitCalendar`(무료 추천 한도),
+`otherYears`(다른 해 추천), `optimalPlanner`, `bonusLeave`, `leaveKindAllowance`, `schoolCalendar`, `familyTogether`,
+`calendarAutoDetect`, `calendarExport`, `upgradeToPro`(플러스 구독자가 프로로), `settings`, `memberCard`, `benefits`, `banner`, `storeLink`, `direct`.
+퍼널은 앞머리(`paywall_view`)로 세므로 슬라이스가 붙어도 그대로 센다.
+
 > `recommendation_shown`은 재렌더링으로 중복 발화될 수 있다.
 > 집계 시 반드시 **(user_id, event_date) 단위로 dedupe**하거나 세션으로 묶을 것.
 

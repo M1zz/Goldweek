@@ -695,18 +695,10 @@ struct ProShowcasePage: View {
     @State private var animateFeatures = false
     /// 움직임 줄이기 — 튀어 오르거나 밀려 들어오지 않고 그 자리에서 서서히 나타난다
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isPurchasing = false
-    @State private var selectedProductID = ProManager.yearlyProductID
-    @State private var alertMessage: String?
 
-    private func primaryButton(_ title: String, showsProgress: Bool = false, action: @escaping () -> Void) -> some View {
+    private func primaryButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: 8) {
-                if showsProgress {
-                    ProgressView().tint(.white)
-                }
-                Text(title)
-            }
+            Text(title)
             .font(.headline)
             .foregroundStyle(AppTheme.Colors.onBrand)
             .frame(maxWidth: .infinity)
@@ -720,36 +712,6 @@ struct ProShowcasePage: View {
             )
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .shadow(color: AppTheme.Colors.bonus.opacity(0.3), radius: 12, y: 6)
-        }
-    }
-
-    /// 결제 시트를 띄운다. 끝나면 이 페이지에 Pro 상태가 보이고 "시작하기"로 넘어간다.
-    private func purchase() {
-        isPurchasing = true
-        Task {
-            defer { isPurchasing = false }
-            do {
-                try await proManager.purchase(selectedProductID)
-                if proManager.isPro {
-                    UsageReportingService.record(event: "onboarding_purchase:success")
-                    HapticFeedback.success()
-                }
-            } catch {
-                if let skError = error as? StoreKitError, case .userCancelled = skError { return }
-                alertMessage = error.localizedDescription
-            }
-        }
-    }
-
-    private func restore() {
-        isPurchasing = true
-        Task {
-            defer { isPurchasing = false }
-            switch await proManager.restorePurchases() {
-            case .restored: HapticFeedback.success()
-            case .nothingToRestore: alertMessage = Strings.restorePurchasesNone
-            case .failed(let reason): alertMessage = Strings.restorePurchasesFailed(reason)
-            }
         }
     }
 
@@ -825,7 +787,7 @@ struct ProShowcasePage: View {
                 }
                 .padding(.horizontal, 24)
 
-                // 이미 Pro면(오퍼 코드를 먼저 리딤한 경우 등) 그 사실을 보여 주고, 아니면 가격
+                // 이미 Pro면(오퍼 코드를 먼저 리딤한 경우 등) 그 사실을 보여 준다
                 if proManager.isPro {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.seal.fill")
@@ -840,66 +802,17 @@ struct ProShowcasePage: View {
                     .background(AppTheme.Colors.success.opacity(0.12))
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .padding(.horizontal, 24)
-                } else if proManager.hasAnyPrice {
-                    ProPlanPicker(selectedID: $selectedProductID)
-                        .padding(.horizontal, 24)
                 }
 
-                // CTA — 구매 버튼과 시작 버튼을 분리한다. 예전엔 가격 아래 큰 버튼이 "시작하기"라
-                // 결제를 기대한 사람에게 아무 일도 안 일어나는 것처럼 보였다.
-                VStack(spacing: 10) {
-                    if proManager.isPro {
-                        primaryButton(Strings.getStarted, action: onComplete)
-                    } else {
-                        primaryButton(
-                            isPurchasing ? Strings.purchasing : Strings.startPro,
-                            showsProgress: isPurchasing,
-                            action: purchase
-                        )
-                        .disabled(isPurchasing || !proManager.hasAnyPrice)
-
-                        Button(action: onComplete) {
-                            Text(Strings.continueWithFree)
-                                .font(.body.weight(.semibold))
-                                .foregroundStyle(AppTheme.Colors.brand)
-                                .frame(maxWidth: .infinity)
-                                .frame(minHeight: 48)
-                                .background(Color(.systemBackground))
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(.systemGray4), lineWidth: 1))
-                        }
-                        .disabled(isPurchasing)
-
-                        Button(action: restore) {
-                            Text(Strings.restorePurchase)
-                                .font(.body)
-                                .foregroundStyle(AppTheme.Colors.inkSoft)
-                                .padding(.vertical, 6)
-                        }
-                        .disabled(isPurchasing)
-
-                        // 자동 갱신 구독 고지 — 구매 버튼과 같은 화면에 있어야 한다 (심사)
-                        Text(Strings.subscriptionDisclosure)
-                            .font(.body)
-                            .foregroundStyle(AppTheme.Colors.inkSoft)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                // 여기서는 무엇이 유료인지만 알린다. 구매는 추천을 써 본 뒤의 자리(추천 한도 · 잠긴 기능 · 설정)에서 한다.
+                // 써 보기도 전에 값을 묻지 않는다 (2026-12-28).
+                primaryButton(Strings.getStarted, action: onComplete)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 16)
             }
         }
         // 앱 밖에서 리딤한 코드도 여기서 바로 반영되게 한 번 더 확인한다
         .task { await proManager.checkEntitlement() }
-        .alert(Strings.alert, isPresented: Binding(
-            get: { alertMessage != nil },
-            set: { if !$0 { alertMessage = nil } }
-        )) {
-            Button(Strings.confirm, role: .cancel) { }
-        } message: {
-            Text(alertMessage ?? "")
-        }
         .onAppear {
             withAnimation { animateFeatures = true }
         }

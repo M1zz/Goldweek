@@ -43,13 +43,17 @@ struct PaywallView: View {
     private let initialTerm: Term
     /// 설정에서 화면으로 넘어와 열렸다 — 내비게이션 · 닫기 단추는 바깥 것을 쓴다(클립키보드와 같다)
     private let embedded: Bool
+    /// 어느 문턱에서 열렸는가. 통계에 `paywall_view:<자리>` 로 남는다(→ docs/analytics-impact.md).
+    private let reason: String
 
     /// 월 · 연 · 평생. 위에서 아래로 놓는 순서.
     enum Term: CaseIterable { case monthly, yearly, lifetime }
 
     /// - Parameter initialProductID: 처음 고를 칸과 길을 정하는 상품 (기본: 프로 연간). 스크린샷 모드에서도 쓴다.
-    init(initialProductID: String? = nil, embedded: Bool = false) {
+    /// - Parameter reason: 연 자리 이름(영문 한 단어). 넘기지 않으면 `direct`.
+    init(initialProductID: String? = nil, embedded: Bool = false, reason: String = "direct") {
         self.embedded = embedded
+        self.reason = reason
         let id = initialProductID ?? ScreenshotMode.paywallProductID ?? ProManager.yearlyProductID
         let tier = ProManager.tier(of: id)
         _tier = State(initialValue: tier == .free ? .pro : tier)
@@ -75,7 +79,7 @@ struct PaywallView: View {
             }
         }
         .onAppear {
-            UsageReportingService.record(event: "paywall_view")
+            UsageReportingService.record(event: "paywall_view:\(reason)")
             // 이미 가진 칸을 열었으면 그 위 칸으로
             if !purchasableTiers.contains(tier), let first = purchasableTiers.last { tier = first }
         }
@@ -659,86 +663,6 @@ struct GraduationSheet: View {
     }
 }
 
-// MARK: - 요금제 고르기
-
-/// 연간 구독 / 평생 구매 카드 두 장. 불러온 상품만 보인다
-/// (App Store Connect에 연간 상품이 아직 없으면 평생 카드 하나만 남는다).
-struct ProPlanPicker: View {
-    @Binding var selectedID: String
-    private let proManager = ProManager.shared
-
-    var body: some View {
-        VStack(spacing: 10) {
-            if let yearly = proManager.yearlyProduct {
-                card(id: yearly.id,
-                     title: Strings.planYearly,
-                     price: Strings.yearlyPriceLabel(yearly.displayPrice),
-                     caption: Strings.perMonthHint(Self.monthlyPrice(of: yearly)))
-            }
-            if let lifetime = proManager.lifetimeProduct {
-                card(id: lifetime.id,
-                     title: Strings.planLifetime,
-                     price: lifetime.displayPrice,
-                     caption: Strings.oneTimePurchase)
-            }
-        }
-        .onAppear(perform: fixSelection)
-        .onChange(of: proManager.products.count) { _, _ in fixSelection() }
-    }
-
-    /// 고른 상품이 목록에 없으면(연간 상품 미등록 등) 있는 것으로 옮긴다
-    private func fixSelection() {
-        guard !proManager.products.contains(where: { $0.id == selectedID }),
-              let first = proManager.products.first else { return }
-        selectedID = first.id
-    }
-
-    private func card(id: String, title: String, price: String, caption: String) -> some View {
-        let isSelected = selectedID == id
-        return Button {
-            selectedID = id
-            HapticFeedback.selection()
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? Color.accentColor : Color(.systemGray3))
-                    .voDecorative()
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.headline)
-                    Text(caption)
-                        .font(.body)
-                        .foregroundStyle(AppTheme.Colors.inkSoft)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 8)
-                Text(price)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(isSelected ? Color.accentColor : .primary)
-                    .multilineTextAlignment(.trailing)
-            }
-            .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(isSelected ? Color.accentColor.opacity(0.08) : Color(.systemBackground))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(isSelected ? Color.accentColor : Color(.systemGray4), lineWidth: isSelected ? 2 : 1)
-            )
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    /// 연간 가격 ÷ 12 — 그 나라 통화 형식 그대로
-    static func monthlyPrice(of product: Product) -> String {
-        (product.price / 12).formatted(product.priceFormatStyle)
-    }
-}
-
 // MARK: - Pro Banner Component
 
 struct ProBannerView: View {
@@ -806,7 +730,7 @@ struct ProBannerView: View {
             onShow?()
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView()
+            PaywallView(reason: "banner")
         }
     }
 }

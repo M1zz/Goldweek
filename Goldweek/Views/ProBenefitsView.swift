@@ -55,7 +55,7 @@ struct ProBenefitsView: View {
         .navigationTitle(Strings.benefitsTitle)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $paywallTier) { tier in
-            PaywallView(initialProductID: PaywallView.defaultProductID(for: tier))
+            PaywallView(initialProductID: PaywallView.defaultProductID(for: tier), reason: "benefits")
         }
         .task { await ShareSyncService.shared.refreshSharedSchedules() }
     }

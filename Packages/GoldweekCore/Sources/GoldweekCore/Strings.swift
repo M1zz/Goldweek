@@ -11576,34 +11576,6 @@ public enum Strings {
         }
     }
     
-    public static var oneTimePurchase: String {
-        switch lang {
-        case .korean: return "1회 구매, 평생 사용"
-        case .english: return "One-time purchase, lifetime access"
-        case .swedish: return "Engångsköp, åtkomst för alltid"
-        case .norwegian: return "Engangskjøp, tilgang for alltid"
-        case .danish: return "Engangskøb, adgang for altid"
-        case .finnish: return "Kertaosto, elinikäinen käyttö"
-        case .polish: return "Jednorazowy zakup, dostęp na zawsze"
-        case .czech: return "Jednorázový nákup, přístup navždy"
-        case .greek: return "Εφάπαξ αγορά, πρόσβαση εφ’ όρου ζωής"
-        case .turkish: return "Tek seferlik satın alma, ömür boyu erişim"
-        case .russian: return "Разовая покупка — навсегда"
-        case .indonesian: return "Sekali beli, akses selamanya"
-        case .thai: return "ซื้อครั้งเดียว ใช้ได้ตลอดไป"
-        case .vietnamese: return "Mua một lần, dùng trọn đời"
-        case .arabic: return "شراء لمرة واحدة، واستخدام مدى الحياة"
-        case .dutch: return "Eén keer kopen, voor altijd gebruiken"
-        case .japanese: return "一度の購入でずっと使えます"
-        case .chinese: return "一次购买，永久使用"
-        case .german: return "Einmal zahlen, für immer nutzen"
-        case .french: return "Achat unique, accès à vie"
-        case .spanish: return "Pago único, acceso de por vida"
-        case .italian: return "Acquisto unico, accesso a vita"
-        case .portuguese: return "Compra única, acesso vitalício"
-        case .chineseTraditional: return "一次購買，終身使用"
-        }
-    }
     
     public static var purchasing: String {
         switch lang {
@@ -16043,36 +16015,6 @@ public enum Strings {
         }
     }
 
-    /// 온보딩 — 결제 없이 시작
-    public static var continueWithFree: String {
-        switch lang {
-        case .korean: return "무료 버전으로 계속"
-        case .english: return "Continue with Free Version"
-        case .swedish: return "Fortsätt med gratisversionen"
-        case .norwegian: return "Fortsett med gratisversjonen"
-        case .danish: return "Fortsæt med gratisversionen"
-        case .finnish: return "Jatka ilmaisella versiolla"
-        case .polish: return "Kontynuuj w wersji darmowej"
-        case .czech: return "Pokračovat ve verzi zdarma"
-        case .greek: return "Συνέχεια με τη δωρεάν έκδοση"
-        case .turkish: return "Ücretsiz Sürümle Devam Et"
-        case .russian: return "Продолжить бесплатно"
-        case .indonesian: return "Lanjut dengan Versi Gratis"
-        case .thai: return "ใช้เวอร์ชันฟรีต่อ"
-        case .vietnamese: return "Tiếp tục với bản miễn phí"
-        case .arabic: return "المتابعة بالنسخة المجانية"
-        case .dutch: return "Doorgaan met gratis versie"
-        case .japanese: return "無料版で続ける"
-        case .chinese: return "继续使用免费版"
-        case .german: return "Mit der kostenlosen Version fortfahren"
-        case .french: return "Continuer avec la version gratuite"
-        case .spanish: return "Continuar con la versión gratuita"
-        case .italian: return "Continua con la versione gratuita"
-        case .portuguese: return "Continuar com a versão gratuita"
-        case .chineseTraditional: return "繼續使用免費版"
-        }
-    }
-
     /// 연차 계산 기준 — 설정·온보딩
     public static var leaveCountingFooter: String {
         switch lang {
@@ -18783,32 +18725,33 @@ public enum Strings {
         }
     }
 
+    /// 추천 목록 아래 한 줄: 돈을 내지 않고 계속 쓰는 길(넣은 것을 지우면 칸이 돌아온다)을 먼저 말한다.
     public static var proUnlockHint: String {
         switch lang {
-        case .korean: return "Pro로 업그레이드하면 모든 추천을 일정에 추가할 수 있어요"
-        case .english: return "Upgrade to Pro to add all recommendations to your schedule"
-        case .swedish: return "Uppgradera till Pro för att lägga till alla förslag i ditt schema"
-        case .norwegian: return "Oppgrader til Pro for å legge alle anbefalinger til planen din"
-        case .danish: return "Opgrader til Pro for at føje alle anbefalinger til din plan"
-        case .finnish: return "Päivitä Pro-versioon lisätäksesi kaikki ehdotukset aikatauluusi"
-        case .polish: return "Przejdź na Pro, aby dodać wszystkie propozycje do planu"
-        case .czech: return "Upgraduj na Pro a přidej všechna doporučení do plánu"
-        case .greek: return "Αναβάθμισε σε Pro για να προσθέσεις όλες τις προτάσεις στο πρόγραμμά σου"
-        case .turkish: return "Tüm önerileri planına eklemek için Pro'ya yükselt"
-        case .russian: return "Перейдите на Pro, чтобы добавлять в план все рекомендации"
-        case .indonesian: return "Upgrade ke Pro untuk menambahkan semua rekomendasi ke jadwalmu"
-        case .thai: return "อัปเกรดเป็น Pro เพื่อเพิ่มคำแนะนำทั้งหมดลงตาราง"
-        case .vietnamese: return "Nâng cấp lên Pro để thêm mọi gợi ý vào lịch của bạn"
-        case .arabic: return "انتقل إلى برو لتضيف كل الاقتراحات إلى جدولك"
-        case .dutch: return "Upgrade naar Pro om alle aanbevelingen aan je planning toe te voegen"
-        case .japanese: return "Proにアップグレードしてすべてのおすすめを追加できます"
-        case .chinese: return "升级Pro版即可添加所有推荐到日程"
-        case .german: return "Mit Pro kannst du alle Empfehlungen zu deinem Plan hinzufügen"
-        case .french: return "Passez à Pro pour ajouter toutes les suggestions à votre planning"
-        case .spanish: return "Pásate a Pro para añadir todas las recomendaciones a tu agenda"
-        case .italian: return "Passa a Pro per aggiungere tutti i suggerimenti alla tua agenda"
-        case .portuguese: return "Faça upgrade para o Pro para adicionar todas as sugestões à sua agenda"
-        case .chineseTraditional: return "升級 Pro 即可將所有推薦加入行程"
+        case .korean: return "넣어 둔 추천을 지우면 그 자리에 다른 추천을 넣을 수 있어요. 플러스면 모든 추천을 넣어요."
+        case .english: return "Remove a recommendation you added to free up its slot, or upgrade to Plus to add them all."
+        case .swedish: return "Ta bort ett förslag du lagt till så blir platsen ledig, eller uppgradera till Plus för att lägga till alla."
+        case .norwegian: return "Fjern en anbefaling du har lagt til for å frigjøre plassen, eller oppgrader til Plus for å legge til alle."
+        case .danish: return "Fjern en anbefaling, du har tilføjet, for at frigøre pladsen, eller opgrader til Plus for at tilføje dem alle."
+        case .finnish: return "Poista lisäämäsi ehdotus, niin paikka vapautuu, tai päivitä Plus-versioon ja lisää kaikki."
+        case .polish: return "Usuń dodaną propozycję, aby zwolnić miejsce, albo przejdź na Plus i dodaj wszystkie."
+        case .czech: return "Odeber přidané doporučení a místo se uvolní, nebo přejdi na Plus a přidej všechna."
+        case .greek: return "Αφαίρεσε μια πρόταση που πρόσθεσες για να ελευθερωθεί η θέση της ή αναβάθμισε σε Plus για να τις προσθέσεις όλες."
+        case .turkish: return "Eklediğin bir öneriyi kaldırırsan yeri boşalır. Hepsini eklemek için Plus'a yükselt."
+        case .russian: return "Удалите добавленную рекомендацию, чтобы освободить место, или перейдите на Plus и добавляйте все."
+        case .indonesian: return "Hapus rekomendasi yang sudah ditambahkan untuk mengosongkan slotnya, atau upgrade ke Plus untuk menambahkan semuanya."
+        case .thai: return "ลบคำแนะนำที่เพิ่มไว้เพื่อให้มีที่ว่าง หรืออัปเกรดเป็น Plus เพื่อเพิ่มได้ทั้งหมด"
+        case .vietnamese: return "Xóa một gợi ý đã thêm để có lại chỗ trống, hoặc nâng cấp lên Plus để thêm tất cả."
+        case .arabic: return "احذف اقتراحًا أضفته ليتوفر مكانه، أو انتقل إلى بلس لتضيف كل الاقتراحات."
+        case .dutch: return "Verwijder een toegevoegde aanbeveling om de plek vrij te maken, of upgrade naar Plus om ze allemaal toe te voegen."
+        case .japanese: return "追加したおすすめを削除すると、その枠にほかのおすすめを追加できます。プラスならすべて追加できます。"
+        case .chinese: return "删除已添加的推荐即可空出名额，升级 Plus 可添加全部推荐。"
+        case .german: return "Entferne eine hinzugefügte Empfehlung, um den Platz freizugeben, oder füge mit Plus alle hinzu."
+        case .french: return "Retirez une suggestion ajoutée pour libérer sa place, ou passez à Plus pour toutes les ajouter."
+        case .spanish: return "Quita una recomendación añadida para liberar su hueco, o pásate a Plus para añadirlas todas."
+        case .italian: return "Rimuovi un suggerimento aggiunto per liberare il posto, oppure passa a Plus per aggiungerli tutti."
+        case .portuguese: return "Remova uma sugestão adicionada para liberar a vaga ou faça upgrade para o Plus e adicione todas."
+        case .chineseTraditional: return "刪除已加入的推薦即可空出名額，升級 Plus 可加入全部推薦。"
         }
     }
 

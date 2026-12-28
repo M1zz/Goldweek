@@ -229,7 +229,7 @@ struct LeaveKindEditor: View {
                 allowanceSection
             }
             .sheet(isPresented: $showingPaywall) {
-                PaywallView(initialProductID: ProManager.yearlyProductID)
+                PaywallView(initialProductID: ProManager.yearlyProductID, reason: "leaveKindAllowance")
             }
             .navigationTitle(kind?.name ?? Strings.addLeaveKind)
             .navigationBarTitleDisplayMode(.inline)
