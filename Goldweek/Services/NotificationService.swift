@@ -287,7 +287,7 @@ enum NotificationService {
         switch lang {
         case .korean:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "마지막 휴식 후 \(s)일 — 평소 주기 \(cycle)일을 넘겼어요."
+                reasonText = "마지막 휴식 후 \(s)일, 평소 주기 \(cycle)일을 넘겼어요."
             } else if let s = since {
                 reasonText = "마지막 휴식 후 \(s)일이 지났어요."
             } else {
@@ -295,7 +295,7 @@ enum NotificationService {
             }
         case .japanese:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "前回の休みから\(s)日 — いつもの周期\(cycle)日を超えました。"
+                reasonText = "前回の休みから\(s)日、いつもの周期\(cycle)日を超えました。"
             } else if let s = since {
                 reasonText = "前回の休みから\(s)日が経ちました。"
             } else {
@@ -303,7 +303,7 @@ enum NotificationService {
             }
         case .chinese:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "距上次休息已\(s)天 — 超过了你通常的\(cycle)天周期。"
+                reasonText = "距上次休息已\(s)天，超过了你通常的\(cycle)天周期。"
             } else if let s = since {
                 reasonText = "距上次休息已过\(s)天。"
             } else {
@@ -311,7 +311,7 @@ enum NotificationService {
             }
         case .english:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "It's been \(s) \(oneOther(s, "day", "days")) since your last break — past your usual \(cycle)-day cycle."
+                reasonText = "It's been \(s) \(oneOther(s, "day", "days")) since your last break, past your usual \(cycle)-day cycle."
             } else if let s = since {
                 reasonText = "It's been \(s) \(oneOther(s, "day", "days")) since your last break."
             } else {
@@ -319,7 +319,7 @@ enum NotificationService {
             }
         case .swedish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Det har gått \(s) \(oneOther(s, "dag", "dagar")) sedan din senaste paus — längre än ditt vanliga intervall på \(cycle) \(oneOther(cycle, "dag", "dagar"))."
+                reasonText = "Det har gått \(s) \(oneOther(s, "dag", "dagar")) sedan din senaste paus, längre än ditt vanliga intervall på \(cycle) \(oneOther(cycle, "dag", "dagar"))."
             } else if let s = since {
                 reasonText = "Det har gått \(s) \(oneOther(s, "dag", "dagar")) sedan din senaste paus."
             } else {
@@ -327,7 +327,7 @@ enum NotificationService {
             }
         case .norwegian:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Det er \(s) dager siden sist du hadde fri – lenger enn de \(cycle) dagene som er vanlig for deg."
+                reasonText = "Det er \(s) dager siden sist du hadde fri, lenger enn de \(cycle) dagene som er vanlig for deg."
             } else if let s = since {
                 reasonText = "Det er \(s) dager siden sist du hadde fri."
             } else {
@@ -335,7 +335,7 @@ enum NotificationService {
             }
         case .danish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Der er gået \(s) \(oneOther(s, "dag", "dage")) siden din sidste pause — længere end din sædvanlige cyklus på \(cycle) \(oneOther(cycle, "dag", "dage"))."
+                reasonText = "Der er gået \(s) \(oneOther(s, "dag", "dage")) siden din sidste pause, længere end din sædvanlige cyklus på \(cycle) \(oneOther(cycle, "dag", "dage"))."
             } else if let s = since {
                 reasonText = "Der er gået \(s) \(oneOther(s, "dag", "dage")) siden din sidste pause."
             } else {
@@ -343,7 +343,7 @@ enum NotificationService {
             }
         case .finnish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Viime tauostasi on \(s) päivää — yli tavallisen \(cycle) päivän jakson."
+                reasonText = "Viime tauostasi on \(s) päivää, yli tavallisen \(cycle) päivän jakson."
             } else if let s = since {
                 reasonText = "Viime tauostasi on \(s) päivää."
             } else {
@@ -351,7 +351,7 @@ enum NotificationService {
             }
         case .polish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "\(plPlural(s, "Minął", "Minęły", "Minęło")) \(s) \(plPlural(s, "dzień", "dni", "dni")) od ostatniej przerwy — więcej niż Twój zwykły cykl (dni: \(cycle))."
+                reasonText = "\(plPlural(s, "Minął", "Minęły", "Minęło")) \(s) \(plPlural(s, "dzień", "dni", "dni")) od ostatniej przerwy, więcej niż Twój zwykły cykl (dni: \(cycle))."
             } else if let s = since {
                 reasonText = "\(plPlural(s, "Minął", "Minęły", "Minęło")) \(s) \(plPlural(s, "dzień", "dni", "dni")) od ostatniej przerwy."
             } else {
@@ -359,7 +359,7 @@ enum NotificationService {
             }
         case .czech:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Poslední pauza byla před \(s) \(csPlural(s, "dnem", "dny", "dny")) — déle, než je tvůj obvyklý interval (\(cycle) \(csPlural(cycle, "den", "dny", "dní")))."
+                reasonText = "Poslední pauza byla před \(s) \(csPlural(s, "dnem", "dny", "dny")), déle, než je tvůj obvyklý interval (\(cycle) \(csPlural(cycle, "den", "dny", "dní")))."
             } else if let s = since {
                 reasonText = "Poslední pauza byla před \(s) \(csPlural(s, "dnem", "dny", "dny"))."
             } else {
@@ -375,7 +375,7 @@ enum NotificationService {
             }
         case .turkish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Son molandan bu yana \(s) gün geçti — her zamanki \(cycle) günlük aranı aştın."
+                reasonText = "Son molandan bu yana \(s) gün geçti, her zamanki \(cycle) günlük aranı aştın."
             } else if let s = since {
                 reasonText = "Son molandan bu yana \(s) gün geçti."
             } else {
@@ -383,7 +383,7 @@ enum NotificationService {
             }
         case .russian:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Вы не отдыхали уже \(s) \(ruPlural(s, "день", "дня", "дней")) — это дольше вашего обычного цикла (\(cycle) \(ruPlural(cycle, "день", "дня", "дней")))."
+                reasonText = "Вы не отдыхали уже \(s) \(ruPlural(s, "день", "дня", "дней")), это дольше вашего обычного цикла (\(cycle) \(ruPlural(cycle, "день", "дня", "дней")))."
             } else if let s = since {
                 reasonText = "Вы не отдыхали уже \(s) \(ruPlural(s, "день", "дня", "дней"))."
             } else {
@@ -391,7 +391,7 @@ enum NotificationService {
             }
         case .indonesian:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Sudah \(s) hari sejak liburan terakhirmu — melewati siklus biasamu yang \(cycle) hari."
+                reasonText = "Sudah \(s) hari sejak liburan terakhirmu, melewati siklus biasamu yang \(cycle) hari."
             } else if let s = since {
                 reasonText = "Sudah \(s) hari sejak liburan terakhirmu."
             } else {
@@ -423,7 +423,7 @@ enum NotificationService {
             }
         case .dutch:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Je laatste vrije dagen waren \(s) \(oneOther(s, "dag", "dagen")) geleden — langer dan je gebruikelijke cyclus van \(cycle) \(oneOther(cycle, "dag", "dagen"))."
+                reasonText = "Je laatste vrije dagen waren \(s) \(oneOther(s, "dag", "dagen")) geleden, langer dan je gebruikelijke cyclus van \(cycle) \(oneOther(cycle, "dag", "dagen"))."
             } else if let s = since {
                 reasonText = "Je laatste vrije dagen waren \(s) \(oneOther(s, "dag", "dagen")) geleden."
             } else {
@@ -431,7 +431,7 @@ enum NotificationService {
             }
         case .german:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Seit deiner letzten Pause sind \(s) Tage vergangen — mehr als dein üblicher \(cycle)-Tage-Rhythmus."
+                reasonText = "Seit deiner letzten Pause sind \(s) Tage vergangen, mehr als dein üblicher \(cycle)-Tage-Rhythmus."
             } else if let s = since {
                 reasonText = "Seit deiner letzten Pause sind \(s) Tage vergangen."
             } else {
@@ -439,7 +439,7 @@ enum NotificationService {
             }
         case .french:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Cela fait \(s) jours depuis votre dernière pause — au-delà de votre cycle habituel de \(cycle) jours."
+                reasonText = "Cela fait \(s) jours depuis votre dernière pause, au-delà de votre cycle habituel de \(cycle) jours."
             } else if let s = since {
                 reasonText = "Cela fait \(s) jours depuis votre dernière pause."
             } else {
@@ -447,7 +447,7 @@ enum NotificationService {
             }
         case .spanish:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Han pasado \(s) días desde tu último descanso — más que tu ciclo habitual de \(cycle) días."
+                reasonText = "Han pasado \(s) días desde tu último descanso, más que tu ciclo habitual de \(cycle) días."
             } else if let s = since {
                 reasonText = "Han pasado \(s) días desde tu último descanso."
             } else {
@@ -455,7 +455,7 @@ enum NotificationService {
             }
         case .italian:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Sono passati \(s) giorni dalla tua ultima pausa — oltre il tuo ciclo abituale di \(cycle) giorni."
+                reasonText = "Sono passati \(s) giorni dalla tua ultima pausa, oltre il tuo ciclo abituale di \(cycle) giorni."
             } else if let s = since {
                 reasonText = "Sono passati \(s) giorni dalla tua ultima pausa."
             } else {
@@ -463,7 +463,7 @@ enum NotificationService {
             }
         case .portuguese:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "Já se passaram \(s) dias desde sua última pausa — mais do que seu ciclo habitual de \(cycle) dias."
+                reasonText = "Já se passaram \(s) dias desde sua última pausa, mais do que seu ciclo habitual de \(cycle) dias."
             } else if let s = since {
                 reasonText = "Já se passaram \(s) dias desde sua última pausa."
             } else {
@@ -471,7 +471,7 @@ enum NotificationService {
             }
         case .chineseTraditional:
             if let s = since, a.cycleIsPersonalized {
-                reasonText = "距離上次休息已經 \(s) 天 — 超過你平常 \(cycle) 天的週期了。"
+                reasonText = "距離上次休息已經 \(s) 天，超過你平常 \(cycle) 天的週期了。"
             } else if let s = since {
                 reasonText = "距離上次休息已經過了 \(s) 天。"
             } else {
@@ -521,7 +521,7 @@ enum NotificationService {
                 windowText = " \(daysFromNow(w.startDate, from: asOf, lang)),\(h) sadece \(w.leaveDaysNeeded) izin günüyle \(w.totalDaysOff) günlük bir tatil yapabilirsin."
             case .russian:
                 let h = w.holidayName.isEmpty ? "" : " (\(w.holidayName))"
-                windowText = " Через \(daysFromNow(w.startDate, from: asOf, lang))\(h): всего \(w.leaveDaysNeeded) \(ruPlural(w.leaveDaysNeeded, "день", "дня", "дней")) отпуска — и \(w.totalDaysOff) \(ruPlural(w.totalDaysOff, "день", "дня", "дней")) отдыха."
+                windowText = " Через \(daysFromNow(w.startDate, from: asOf, lang))\(h): всего \(w.leaveDaysNeeded) \(ruPlural(w.leaveDaysNeeded, "день", "дня", "дней")) отпуска, и \(w.totalDaysOff) \(ruPlural(w.totalDaysOff, "день", "дня", "дней")) отдыха."
             case .indonesian:
                 let h = w.holidayName.isEmpty ? "" : " sekitar \(w.holidayName)"
                 windowText = " Dalam \(daysFromNow(w.startDate, from: asOf, lang)),\(h) cukup \(w.leaveDaysNeeded) hari cuti untuk libur \(w.totalDaysOff) hari."

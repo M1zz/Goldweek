@@ -890,7 +890,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Возьмите дней отпуска: %2$@ (%1$@) — и отдыхайте дней: %3$lld."
+            "value" : "Возьмите дней отпуска: %2$@ (%1$@), и отдыхайте дней: %3$lld."
           }
         },
         "sv" : {
@@ -4927,7 +4927,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das ist schon ein freier Tag – dafür brauchst du keinen Urlaub."
+            "value" : "Das ist schon ein freier Tag, dafür brauchst du keinen Urlaub."
           }
         },
         "el" : {
@@ -5011,7 +5011,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это и так выходной — отпуск брать не нужно."
+            "value" : "Это и так выходной, отпуск брать не нужно."
           }
         },
         "sv" : {
@@ -7965,7 +7965,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Следующий праздник — %2$@, %1$@, через %#@days@."
+            "value" : "Следующий праздник: %2$@, %1$@, через %#@days@."
           },
           "substitutions" : {
             "days" : {
@@ -11339,19 +11339,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nelze zapsat – zbývající dny dovolené: jen %@."
+            "value" : "Nelze zapsat: zbývající dny dovolené: jen %@."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kunne ikke registreres – du har kun %@ feriedage tilbage."
+            "value" : "Kunne ikke registreres, du har kun %@ feriedage tilbage."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht eingetragen – verbleibende Urlaubstage: nur %@."
+            "value" : "Nicht eingetragen: verbleibende Urlaubstage: nur %@."
           }
         },
         "el" : {
@@ -11363,13 +11363,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't log it — you only have %@ leave days left."
+            "value" : "Couldn't log it. You only have %@ leave days left."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't log it — you only have %@ leave days left."
+            "value" : "Couldn't log it. You only have %@ leave days left."
           }
         },
         "es" : {
@@ -11423,7 +11423,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie zapisano – zostało tylko dni urlopu: %@."
+            "value" : "Nie zapisano: zostało tylko dni urlopu: %@."
           }
         },
         "pt-BR" : {
@@ -11435,13 +11435,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось записать: осталось дней отпуска — %@."
+            "value" : "Не удалось записать, осталось дней отпуска: %@."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kunde inte registreras – semesterdagar kvar: %@."
+            "value" : "Kunde inte registreras: semesterdagar kvar: %@."
           }
         },
         "th" : {

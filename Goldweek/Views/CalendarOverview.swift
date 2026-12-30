@@ -177,7 +177,7 @@ struct MiniMonthView: View {
         VStack(alignment: .leading, spacing: 4) {
             // 연도는 위 제목이 말한다 — 달 이름만
             Text(Strings.monthShort(calendar.component(.month, from: month)))
-                .font(large ? .headline : .subheadline.bold())
+                .font(large ? .headline : .body.bold())
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 1), count: 7), spacing: 2) {

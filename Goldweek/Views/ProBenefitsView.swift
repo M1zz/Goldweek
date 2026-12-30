@@ -75,7 +75,7 @@ struct ProBenefitsView: View {
                     Text(recommendationExtra > 0
                          ? Strings.benefitsSummaryExtra(recommendationExtra)
                          : Strings.benefitsAllUnlocked(tier))
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(AppTheme.Colors.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -95,7 +95,7 @@ struct ProBenefitsView: View {
                 // 넘어선 만큼만 짚는다. 한도 안이면 아무것도 달지 않는다.
                 if recommendationExtra > 0 {
                     Text(verbatim: "+\(recommendationExtra)")
-                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .font(.body.weight(.semibold).monospacedDigit())
                         .foregroundStyle(AppTheme.Colors.onBrand)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
