@@ -1219,9 +1219,7 @@ struct SettingsView: View {
                         Text(Strings.backupToICloud)
                             .foregroundStyle(.primary)
                         Spacer()
-                        if isBackingUp {
-                            ProgressView()
-                        }
+                        LeeoPhaseIcon(isBackingUp ? .loading : .idle)
                     }
                 }
                 .disabled(isBackingUp)
@@ -1236,9 +1234,7 @@ struct SettingsView: View {
                         Text(Strings.restoreFromICloud)
                             .foregroundStyle(.primary)
                         Spacer()
-                        if isRestoring {
-                            ProgressView()
-                        }
+                        LeeoPhaseIcon(isRestoring ? .loading : .idle)
                     }
                 }
                 .disabled(isRestoring)

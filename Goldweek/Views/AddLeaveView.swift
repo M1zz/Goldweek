@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 import GoldweekCore
 
@@ -689,6 +690,7 @@ struct LeaveRegistrationView: View {
                     Text(Strings.dayCount(leaveDays))
                         .foregroundStyle(.blue)
                         .fontWeight(.semibold)
+                        .leeoRolling(leaveDays)
                 }
 
                 // 내년 휴가를 미리 잡는 중이면 어느 해 연차에서 빠지는지 알린다
@@ -769,16 +771,16 @@ struct LeaveRegistrationView: View {
                 Button(action: addLeave) {
                     HStack {
                         Spacer()
-                        if isSaving {
-                            ProgressView()
-                                .tint(.white)
-                        } else {
-                            Image(systemName: "plus.circle.fill")
+                        LeeoPhaseIcon(isSaving ? .loading : .idle, idle: "plus.circle.fill")
+                            .tint(.white)
+                        if !isSaving {
                             Text(registerButtonLabel)
                                 .fontWeight(.semibold)
                         }
                         Spacer()
                     }
+                    // 넣을 수 없는 이유가 새로 생기면 단추를 살짝 흔든다
+                    .leeoShake(trigger: addDisabledReason, when: addDisabledReason != nil)
                 }
                 .disabled(!canAddLeave || isSaving)
                 .foregroundStyle(canAddLeave ? .white : .gray)
@@ -1271,6 +1273,7 @@ struct EditBonusLeaveSheet: View {
                         Text(Strings.dayCount(editedDays))
                             .fontWeight(.semibold)
                             .foregroundStyle(.blue)
+                            .leeoRolling(editedDays)
                         Stepper(value: $editedDays, in: min(max(bonus.usedDays, 0.25), 365)...365, step: 0.25) {
                             Text(Strings.daysToAdd)
                         }

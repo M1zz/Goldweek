@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 import GoldweekCore
 
@@ -506,10 +507,12 @@ struct StatCard: View {
             Text(value)
                 .font(.title3.bold())
                 .foregroundStyle(color)
+                .leeoRolling(value)
 
             Text(Strings.casesCount(count))
                 .font(.body)
                 .foregroundStyle(AppTheme.Colors.inkSoft)
+                .leeoRolling(count)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
