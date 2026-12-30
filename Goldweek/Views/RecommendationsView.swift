@@ -1543,10 +1543,14 @@ struct LeaveActivityRecommendations: View {
                                 suggestion: entry.0,
                                 reasonKey: entry.1
                             )
+                            .leeoPeekItem()
                         }
                     }
+                    .scrollTargetLayout()
                     .padding(.vertical, 2)
                 }
+                // 화면 밖 암시: 가장자리에 걸친 다음 여행지가 옅게 보이고 카드마다 멈춘다
+                .leeoPeek(0)
             }
 
             liveSection

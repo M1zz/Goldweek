@@ -343,6 +343,8 @@ struct CalendarView: View {
                     }
                     }
 
+                    // 옆으로 돌리기: 보기 범위를 바꾸면 달력이 그 차례 쪽에서 들어온다
+                    VStack(spacing: 20) {
                     if span != .one {
                         PeriodNavigator(currentMonth: $currentMonth, span: span)
                         CalendarOverviewGrid(currentMonth: currentMonth, span: span, country: profile.country,
@@ -411,6 +413,8 @@ struct CalendarView: View {
                         }
                     )
                     }
+                    }
+                    .leeoPan(spanRaw)
 
                     // 추천 휴가 — 캘린더의 노란 표시를 목록으로 풀어 준다.
                     //
