@@ -1448,6 +1448,14 @@ struct CalendarRecommendationSection: View {
             if case .allowedNearLimit(let remaining) = decision {
                 FreeLimitNotice(remaining: remaining + 1)
             }
+            // 무료 칸을 다 썼다 — 돈을 내지 않고 계속 쓰는 길(넣은 것을 지우면 칸이 돌아온다)을 먼저 말한다
+            if decision.needsPaywall {
+                Label(Strings.proUnlockHint, systemImage: "info.circle")
+                    .font(.body)
+                    .foregroundStyle(AppTheme.Colors.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 4)
+            }
 
             ForEach(recommendations) { recommendation in
                 let requiresPro = !addedIDs.contains(recommendation.id) && decision.needsPaywall
