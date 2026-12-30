@@ -499,6 +499,26 @@ enum BonusLeaveReconciler {
 }
 
 
+extension LeaveBreak {
+    /// 최적 플랜의 연휴 하나를 일정에 넣을 때 만들 기록. 추천 넣기와 같게 **연차 내는 날만**, 이어진 날은 한 기록으로 묶는다.
+    func plannedRecords(calendar: Calendar = .app) -> [LeaveRecord] {
+        var segments: [(start: Date, end: Date)] = []
+        for day in leaveDates.map({ calendar.startOfDay(for: $0) }).sorted() {
+            if let prev = segments.last,
+               let next = calendar.date(byAdding: .day, value: 1, to: prev.end),
+               calendar.isDate(next, inSameDayAs: day) {
+                segments[segments.count - 1].end = day
+            } else {
+                segments.append((day, day))
+            }
+        }
+        return segments.map {
+            LeaveRecord(startDate: $0.start, endDate: $0.end, type: .annual, status: .planned,
+                        note: holidaysIncluded.joined(separator: " · "), isRecommended: true)
+        }
+    }
+}
+
 extension LeaveRecommendation {
     /// 이 추천을 일정에 넣을 때 만들 기록 — 주말·공휴일을 뺀 연차 내는 날만.
     func plannedRecords(country: Country, calendar: Calendar = .app) -> [LeaveRecord] {

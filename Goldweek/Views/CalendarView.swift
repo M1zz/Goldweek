@@ -427,6 +427,18 @@ struct CalendarView: View {
                         )
                         .id("recommendations")
                     }
+
+                    // 한 해 최적 휴가 플랜(플러스부터) — 가까운 추천 몇 개 아래에 한 해 전체를 둔다.
+                    // 무료는 잠긴 소개 카드. 처음 쓰는 화면(`AppSurface.isSimple`)에서는 여행 카드처럼 나중에 보인다.
+                    if AppSurface.shared.shows(.everything) {
+                        OptimalLeavePlannerCard(
+                            profile: profile,
+                            year: calendar.component(.year, from: currentMonth),
+                            availableLeaveDays: Int(availableLeave),
+                            existingLeaveRecords: leaveRecords
+                        )
+                        .id("planner")
+                    }
                 }
                 .padding()
             }

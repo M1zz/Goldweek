@@ -10,140 +10,6 @@ import SwiftData
 import LeeoKit
 import GoldweekCore
 
-// MARK: - 연도 선택기
-struct YearPicker: View {
-    @Binding var selectedYear: Int
-    
-    @State private var showingPaywall = false
-    private let proManager = ProManager.shared
-    private let currentYear = Calendar.app.component(.year, from: Date())
-
-    var body: some View {
-        HStack {
-            Button(action: {
-                if proManager.isPro || selectedYear > currentYear {
-                    selectedYear -= 1
-                } else {
-                    showingPaywall = true
-                }
-            }) {
-                Image(systemName: proManager.isPro ? "chevron.backward.circle.fill" : "lock.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(proManager.isPro ? .blue : .gray)
-            }
-            .disabled(selectedYear <= currentYear && proManager.isPro)
-            .accessibilityLabel(Text(Strings.previousYear))
-
-            Spacer()
-
-            VStack(spacing: 4) {
-                Text(Strings.yearRecommendation(year: selectedYear))
-                    .font(.title2.bold())
-
-                if !proManager.isPro && selectedYear != currentYear {
-                    HStack(spacing: 4) {
-                        Image(systemName: "crown.fill")
-                            .font(.body)
-                            .foregroundColor(AppTheme.Colors.crown)
-                            .voDecorative()
-                        Text(Strings.currentYearOnly)
-                            .font(.body)
-                            .foregroundStyle(AppTheme.Colors.inkSoft)
-                    }
-                }
-            }
-            .voHeader()
-
-            Spacer()
-
-            Button(action: {
-                if proManager.isPro {
-                    selectedYear += 1
-                } else {
-                    showingPaywall = true
-                }
-            }) {
-                Image(systemName: proManager.isPro ? "chevron.forward.circle.fill" : "lock.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(proManager.isPro ? .blue : .gray)
-            }
-            .disabled(selectedYear >= currentYear + 1 && proManager.isPro)
-            .accessibilityLabel(Text(Strings.nextYear))
-        }
-        .padding(.horizontal)
-        .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.plusProductID, reason: "otherYears")
-        }
-    }
-}
-
-// MARK: - 남은 연차 정보
-struct RemainingLeaveInfo: View {
-    let available: Double
-    let total: Double
-    let committed: Double
-    var hasBonus: Bool = false
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(Strings.availableLeave)
-                    .font(.body)
-                    .foregroundStyle(AppTheme.Colors.inkSoft)
-
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text("\(String(format: "%.1f", available))")
-                        .font(.system(.largeTitle, weight: .bold))
-                        .foregroundStyle(AppTheme.Colors.goldText)
-                    Text(Strings.dayUnit(available))
-                        .font(.title3)
-                        .foregroundStyle(AppTheme.Colors.inkSoft)
-                }
-            }
-
-            Spacer()
-
-            CircularProgressView(
-                progress: total > 0 ? committed / total : 0,
-                lineWidth: 8
-            )
-            .frame(width: 60, height: 60)
-            .voDecorative()
-        }
-        .padding()
-        .cardSurface()
-        .voCard(VoiceOverLabel.leaveBalance(total: total, used: committed, remaining: available))
-    }
-}
-
-// MARK: - 원형 프로그레스
-struct CircularProgressView: View {
-    let progress: Double
-    let lineWidth: CGFloat
-
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(Color.gray.opacity(0.2), lineWidth: lineWidth)
-
-            Circle()
-                .trim(from: 0, to: min(progress, 1))
-                .stroke(
-                    LinearGradient(
-                        colors: [.blue, .cyan],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-                )
-                .rotationEffect(.degrees(-90))
-
-            Text("\(Int(progress * 100))%")
-                .font(.body.bold())
-        }
-    }
-}
-
 // MARK: - 무료 한도 미리 알림
 
 /// 추천 목록 위 한 줄 — 무료로 넣을 수 있는 칸이 얼마 남지 않았다(`RecommendationGate`).
@@ -157,131 +23,6 @@ struct FreeLimitNotice: View {
             .foregroundStyle(AppTheme.Colors.inkSoft)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
-    }
-}
-
-// MARK: - 연차 없이 쉬는 날 섹션
-struct UpcomingHolidaysSection: View {
-    let holidays: [LeaveRecommendation]
-    let country: Country
-
-    private let dateFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "M/d"
-        return f
-    }()
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "gift.fill")
-                            .foregroundStyle(AppTheme.Colors.ember)
-                        Text(Strings.upcomingHolidaysSection)
-                            .font(.headline)
-                    }
-                    Text(Strings.upcomingHolidaysSectionSubtitle)
-                        .font(.body)
-                        .foregroundStyle(AppTheme.Colors.inkSoft)
-                }
-                Spacer()
-            }
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(holidays) { holiday in
-                        HolidayInfoCard(holiday: holiday, formatter: dateFormatter, country: country)
-                    }
-                }
-                .padding(.horizontal, 2)
-                .padding(.bottom, 4)
-            }
-        }
-        .padding()
-        .cardSurface()
-    }
-}
-
-struct HolidayInfoCard: View {
-    let holiday: LeaveRecommendation
-    let formatter: DateFormatter
-    let country: Country
-
-    private let calendar = Calendar.app
-    private let holidayService = HolidayService()
-
-    /// 카드의 시작일~종료일 사이의 모든 날짜
-    var datesInRange: [Date] {
-        var dates: [Date] = []
-        var current = holiday.startDate
-        while current <= holiday.endDate {
-            dates.append(current)
-            current = calendar.date(byAdding: .day, value: 1, to: current)!
-        }
-        return dates
-    }
-
-    /// 해당 연도의 공휴일 (요일 동그라미 색상 판정용)
-    var publicHolidays: [Holiday] {
-        let years = Set([holiday.startDate, holiday.endDate].map { calendar.component(.year, from: $0) })
-        return years.flatMap { holidayService.getHolidays(for: $0, country: country) }
-    }
-
-    /// 추천 카드와 동일한 색상 규칙: 주말(토/일) 우선 파랑 → 평일 공휴일은 빨강 → 평일
-    func dayType(for date: Date) -> DayType {
-        // 중국 调休 보충 근무일은 토·일이어도 평일로 칠한다
-        if HolidayService.isRestWeekend(date, country: country, calendar: calendar) {
-            return calendar.component(.weekday, from: date) == 7 ? .saturday : .sunday
-        }
-        let isHoliday = publicHolidays.contains { calendar.isDate($0.date, inSameDayAs: date) }
-        if isHoliday { return .holiday }
-        return .workday
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(holiday.title)
-                .font(.body.bold())
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text("\(formatter.string(from: holiday.startDate)) – \(formatter.string(from: holiday.endDate))")
-                .font(.body)
-                .foregroundStyle(AppTheme.Colors.inkSoft)
-
-            // 요일 동그라미 미리보기 — 추천 카드와 동일한 시각 언어
-            HStack(spacing: 3) {
-                ForEach(Array(datesInRange.prefix(6).enumerated()), id: \.offset) { _, date in
-                    DatePreviewCell(date: date, dayType: dayType(for: date))
-                }
-            }
-
-            HStack(spacing: 4) {
-                Image(systemName: "sun.max.fill")
-                    .font(.body)
-                    .foregroundStyle(AppTheme.Colors.ember)
-                Text(Strings.daysOff(holiday.totalDaysOff))
-                    .font(.body.bold())
-                    .foregroundStyle(AppTheme.Colors.ember)
-            }
-
-            Text(Strings.noLeaveRequired)
-                .font(.body)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(AppTheme.Colors.ember.opacity(0.12))
-                .foregroundStyle(AppTheme.Colors.ember)
-                .clipShape(Capsule())
-        }
-        .padding(12)
-        .frame(width: 200)
-        .background(AppTheme.Colors.ember.opacity(0.06))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(AppTheme.Colors.ember.opacity(0.2), lineWidth: 1)
-        )
     }
 }
 
@@ -366,7 +107,7 @@ struct DetailedRecommendationCard: View {
                         Image(systemName: "crown.fill")
                             .foregroundStyle(AppTheme.Colors.crown)
                             .voDecorative()
-                        Text(Strings.addWithPro)
+                        Text(Strings.addWithPlus)
                             .fontWeight(.semibold)
                     } else {
                         Image(systemName: isAdded ? "checkmark.circle.fill" : "plus.circle.fill")
@@ -382,7 +123,7 @@ struct DetailedRecommendationCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             }
             .disabled(isAdded && !requiresPro)
-            .accessibilityLabel(Text(requiresPro ? Strings.addWithPro : (isAdded ? Strings.addedToScheduleAction : Strings.addToScheduleAction)))
+            .accessibilityLabel(Text(requiresPro ? Strings.addWithPlus : (isAdded ? Strings.addedToScheduleAction : Strings.addToScheduleAction)))
         }
         .padding()
         .cardSurface()
@@ -594,173 +335,6 @@ struct MiniLegend: View {
             Circle()
                 .fill(color)
                 .frame(width: 6, height: 6)
-            Text(text)
-                .foregroundStyle(AppTheme.Colors.inkSoft)
-        }
-    }
-}
-
-// MARK: - 빈 추천 뷰
-struct EmptyRecommendationView: View {
-    var body: some View {
-        VStack(spacing: 16) {
-            // 비어 있는 자리 — 떠나고 싶어지는 창밖 풍경 (CC0, docs/engineering/photo-credits.md)
-            Color.clear
-                .frame(height: 160)
-                .overlay {
-                    Image("EmptyTripWindow")
-                        .resizable()
-                        .scaledToFill()
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .voDecorative()
-
-            Text(Strings.noRecommendations)
-                .font(.headline)
-
-            Text(Strings.noRecommendationsHint)
-                .font(.body)
-                .foregroundStyle(AppTheme.Colors.inkSoft)
-                .multilineTextAlignment(.center)
-        }
-        .padding(.top, 24)
-    }
-}
-
-// MARK: - 추천 일정 달력 미리보기
-struct RecommendationCalendarPreview: View {
-    let recommendations: [LeaveRecommendation]
-    let selectedYear: Int
-
-    private let calendar = Calendar.app
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Image(systemName: "calendar.badge.clock")
-                    .foregroundStyle(.blue)
-                Text(Strings.previewCalendar)
-                    .font(.headline)
-                Spacer()
-                Text(Strings.itemCountUnit(recommendations.count))
-                    .font(.body)
-                    .foregroundStyle(AppTheme.Colors.inkSoft)
-            }
-
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 6), spacing: 8) {
-                ForEach(0..<12, id: \.self) { monthIndex in
-                    MonthPreviewCell(
-                        month: monthIndex + 1,
-                        monthName: Strings.monthShort(monthIndex + 1),
-                        recommendations: recommendationsForMonth(monthIndex + 1),
-                        year: selectedYear
-                    )
-                }
-            }
-
-            HStack(spacing: 16) {
-                LegendDot(color: AppTheme.Colors.ember, text: Strings.goldenWeekLegend)
-                LegendDot(color: AppTheme.Colors.leaf, text: Strings.bridgeDayLegend)
-                LegendDot(color: .blue, text: Strings.consecutiveLeaveLegend)
-            }
-            .font(.body)
-            .frame(maxWidth: .infinity)
-        }
-        .padding()
-        .cardSurface()
-    }
-
-    private func recommendationsForMonth(_ month: Int) -> [LeaveRecommendation] {
-        recommendations.filter {
-            calendar.component(.month, from: $0.startDate) == month
-        }
-    }
-}
-
-// MARK: - 월별 미리보기 셀
-struct MonthPreviewCell: View {
-    let month: Int
-    let monthName: String
-    let recommendations: [LeaveRecommendation]
-    let year: Int
-
-    private let calendar = Calendar.app
-
-    var isPastMonth: Bool {
-        let now = Date()
-        let currentYear = calendar.component(.year, from: now)
-        let currentMonth = calendar.component(.month, from: now)
-
-        if year < currentYear { return true }
-        if year == currentYear && month < currentMonth { return true }
-        return false
-    }
-
-    var body: some View {
-        VStack(spacing: 2) {
-            Text(monthName)
-                .font(.body)
-                .fontWeight(.medium)
-                .foregroundStyle(isPastMonth ? .secondary : .primary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)   // 6열 그리드라 칸이 좁다 — 넘치면 줄을 바꾼다
-
-            ZStack {
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(isPastMonth ? Color(.systemGray5) : Color(.systemGray6))
-                    .frame(height: 32)
-
-                if !recommendations.isEmpty {
-                    HStack(spacing: 2) {
-                        ForEach(Array(recommendations.prefix(3).enumerated()), id: \.offset) { _, rec in
-                            Circle()
-                                .fill(colorForRecommendation(rec))
-                                .frame(width: 6, height: 6)
-                        }
-                        if recommendations.count > 3 {
-                            Text("+")
-                                .font(.body)
-                                .foregroundStyle(AppTheme.Colors.inkSoft)
-                        }
-                    }
-                }
-            }
-
-            if !recommendations.isEmpty && !isPastMonth {
-                Text(Strings.itemCountUnit(recommendations.count))
-                    .font(.body)
-                    .foregroundStyle(.blue)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                Text(" ")
-                    .font(.body)
-            }
-        }
-        .opacity(isPastMonth ? 0.5 : 1)
-    }
-
-    private func colorForRecommendation(_ rec: LeaveRecommendation) -> Color {
-        if rec.tags.contains(Strings.goldenWeek) || rec.title.contains(Strings.goldenWeek) || rec.title.contains("Golden") || rec.title.contains("황금") {
-            return AppTheme.Colors.ember
-        } else if rec.tags.contains(Strings.bridgeDay) || rec.title.contains(Strings.bridgeDay) || rec.title.contains("Bridge") || rec.title.contains("징검다리") {
-            return AppTheme.Colors.leaf
-        } else {
-            return .blue
-        }
-    }
-}
-
-// MARK: - 범례 점
-struct LegendDot: View {
-    let color: Color
-    let text: String
-
-    var body: some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(color)
-                .frame(width: 8, height: 8)
             Text(text)
                 .foregroundStyle(AppTheme.Colors.inkSoft)
         }
@@ -2072,9 +1646,9 @@ struct LeaveActivityRecommendations: View {
     }
 }
 
-// MARK: - 최적 연간 휴가 플래너 (Pro 기능)
-// LeavePlanner 알고리즘으로 1년치 최적 연차 배치를 계산해 보여준다.
-// Free: 락된 미리보기 + Pro CTA. Pro: 전체 결과 + 일괄 등록.
+// MARK: - 최적 연간 휴가 플래너 (플러스부터)
+// LeavePlanner 알고리즘으로 1년치 최적 연차 배치를 계산해 보여준다. 캘린더 탭의 추천 목록 아래에 놓인다.
+// 무료: 잠긴 소개 + 플러스 안내. 플러스 이상(`ProManager.isPro`): 전체 결과 + 일괄 등록.
 
 struct OptimalLeavePlannerCard: View {
     @Bindable var profile: UserProfile
@@ -2087,12 +1661,11 @@ struct OptimalLeavePlannerCard: View {
     @State private var isComputing = false
     @State private var showingPaywall = false
     @State private var didBatchAdd = false
-    /// 기본은 접힘. Pro 결과가 길어서 추천 탭을 잠식하지 않도록.
+    @State private var showingAddError = false
+    /// 기본은 접힘. 결과가 길어서 캘린더 탭을 잠식하지 않도록.
     @State private var isExpanded = false
 
     private var proManager: ProManager { ProManager.shared }
-
-    private let holidayService = HolidayService()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -2120,6 +1693,11 @@ struct OptimalLeavePlannerCard: View {
         .cardSurface(accent: AppTheme.Colors.bonus)
         .sheet(isPresented: $showingPaywall) {
             PaywallView(initialProductID: ProManager.plusProductID, reason: "optimalPlanner")
+        }
+        .alert(Strings.alert, isPresented: $showingAddError) {
+            Button(Strings.confirm, role: .cancel) { }
+        } message: {
+            Text(Strings.saveFailed)
         }
         .task(id: "\(year)-\(availableLeaveDays)") {
             await computeIfPro()
@@ -2388,8 +1966,8 @@ struct OptimalLeavePlannerCard: View {
         isComputing = true
         defer { isComputing = false }
 
-        let holidays = holidayService.getHolidays(for: year, country: profile.country)
-        let holidayDates = holidays.map { $0.date }
+        // 캘린더 · 연차 차감과 같은 쉬는 날(국가 공휴일 − 숨김 + 내 공휴일 + 내 방학)
+        let holidayDates = DayOffCalendar.shared.holidays(for: year, country: profile.country).map { $0.date }
 
         // 이미 등록된 휴가 날짜는 제외 (중복 방지)
         let cal = Calendar.app
@@ -2429,45 +2007,19 @@ struct OptimalLeavePlannerCard: View {
     }
 
     private func batchAdd(plan: OptimalLeavePlan) {
-        let cal = Calendar.app
-        var addedAny = false
-        for brk in plan.breaks {
-            // 각 연휴마다 1개 LeaveRecord (연속된 leaveDates를 합쳐서)
-            // 단순화: leaveDates를 sorted 후 연속 구간으로 분할
-            let sortedDates = brk.leaveDates.sorted()
-            var segments: [[Date]] = []
-            var current: [Date] = []
-            for d in sortedDates {
-                if let last = current.last,
-                   let next = cal.date(byAdding: .day, value: 1, to: last),
-                   cal.isDate(next, inSameDayAs: d) {
-                    current.append(d)
-                } else {
-                    if !current.isEmpty { segments.append(current) }
-                    current = [d]
-                }
-            }
-            if !current.isEmpty { segments.append(current) }
-
-            for seg in segments {
-                guard let first = seg.first, let last = seg.last else { continue }
-                let record = LeaveRecord(
-                    startDate: first,
-                    endDate: last,
-                    type: .annual,
-                    status: .planned,
-                    note: "",
-                    isRecommended: true
-                )
-                modelContext.insert(record)
-                addedAny = true
-            }
-        }
-        if addedAny {
-            try? modelContext.save()
+        let added = plan.breaks.flatMap { $0.plannedRecords(calendar: .app) }
+        added.forEach { modelContext.insert($0) }
+        guard !added.isEmpty else { return }
+        do {
+            try modelContext.save()
             HapticFeedback.success()
             didBatchAdd = true
             ReviewMoments.shared.trigger(.optimalPlanAdded, delay: 1.5)
+        } catch {
+            // 캘린더의 추천 넣기와 같게: 저장이 안 되면 넣은 것을 되돌리고 알린다
+            added.forEach { modelContext.delete($0) }
+            HapticFeedback.error()
+            showingAddError = true
         }
     }
 }
