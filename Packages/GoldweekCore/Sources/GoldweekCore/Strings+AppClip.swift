@@ -62,7 +62,7 @@ extension Strings {
         case .czech: return "Co říkáš na tohle volno? Klepni a uvidíš ho v kalendáři bez aplikace a spočítáš si, kolik dní dovolené bys potřeboval."
         case .greek: return "Τι λες γι’ αυτές τις διακοπές; Πάτα για να τις δεις σε ημερολόγιο χωρίς εφαρμογή και να υπολογίσεις πόσες μέρες άδειας θα χρειαστείς."
         case .turkish: return "Bu tatile ne dersin? Dokun, uygulama olmadan takvimde gör ve sana kaç gün izin gerektiğini hesapla."
-        case .russian: return "Как тебе такой отпуск? Нажми — увидишь его в календаре без приложения и посчитаешь, сколько дней отпуска нужно тебе."
+        case .russian: return "Как тебе такой отпуск? Нажми, и увидишь его в календаре без приложения и посчитаешь, сколько дней отпуска нужно тебе."
         case .indonesian: return "Gimana menurutmu libur panjang ini? Ketuk untuk melihatnya di kalender tanpa aplikasi dan hitung berapa hari cuti yang kamu perlukan."
         case .thai: return "วันหยุดยาวนี้เป็นไง? แตะดูในปฏิทินได้โดยไม่ต้องมีแอป และคำนวณว่าคุณต้องลากี่วัน"
         case .vietnamese: return "Kỳ nghỉ này thế nào? Chạm để xem trên lịch mà không cần ứng dụng và tính xem bạn cần bao nhiêu ngày phép."

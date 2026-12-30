@@ -698,7 +698,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(Strings.culturalFestivalName(festival))
                             Text(Strings.culturalFestivalExamples(festival))
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
@@ -1605,7 +1605,7 @@ struct TipRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Strings.tipEntry)
                         Text(Strings.tipEntrySubtitle)
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                         LeeoSupporterBadge(tipJar: tipJar)
                             .padding(.top, 4)

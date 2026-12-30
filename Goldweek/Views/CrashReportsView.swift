@@ -138,7 +138,7 @@ struct CrashReportsView: View {
                     // 콜스택은 길어서 접어둔다 — 필요할 때만 펼쳐 본다.
                     DisclosureGroup {
                         Text(verbatim: report.stack)
-                            .font(.system(.caption2, design: .monospaced))
+                            .font(.system(.body, design: .monospaced))
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                             .textSelection(.enabled)
                     } label: {

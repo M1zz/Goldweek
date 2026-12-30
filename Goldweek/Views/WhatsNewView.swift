@@ -152,7 +152,7 @@ struct WhatsNewView: View {
                 Text(item.title)
                     .font(.headline)
                 Text(item.detail)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
