@@ -762,12 +762,8 @@ struct MyRealTripPromoCard: View {
                 // 본문 — 항공/숙박/투어 3개 섹션 또는 정적 큐레이션 fallback
                 Group {
                     if isLoading {
-                        HStack {
-                            Spacer()
-                            ProgressView()
-                                .padding(.vertical, 24)
-                            Spacer()
-                        }
+                        LeeoSkeletonRows(count: 2)
+                            .padding(.vertical, 8)
                     } else {
                         let hasAnyLive = (liveFlights?.isEmpty == false)
                             || (liveAccommodations?.isEmpty == false)

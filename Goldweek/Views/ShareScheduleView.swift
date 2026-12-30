@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 import CloudKit
 import GoldweekCore
@@ -88,9 +89,7 @@ struct ShareScheduleView: View {
                         HStack {
                             Label(Strings.shareSyncNow, systemImage: "arrow.triangle.2.circlepath")
                             Spacer()
-                            if service.isWorking {
-                                ProgressView()
-                            }
+                            LeeoPhaseIcon(service.isWorking ? .loading : .idle)
                         }
                     }
                     .disabled(service.isWorking)
@@ -108,9 +107,7 @@ struct ShareScheduleView: View {
                         HStack {
                             Label(Strings.shareStartButton, systemImage: "person.2.badge.plus")
                             Spacer()
-                            if service.isWorking {
-                                ProgressView()
-                            }
+                            LeeoPhaseIcon(service.isWorking ? .loading : .idle)
                         }
                     }
                     .disabled(service.isWorking || !service.accountAvailable)

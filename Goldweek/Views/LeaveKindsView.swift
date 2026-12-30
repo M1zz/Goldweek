@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 import GoldweekCore
 
@@ -326,7 +327,7 @@ struct LeaveKindEditor: View {
                         HStack {
                             Text(Strings.allowanceUnitDays)
                             Spacer()
-                            Text(Strings.dayCount(allowanceDays)).monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
+                            Text(Strings.dayCount(allowanceDays)).leeoRolling(allowanceDays).foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }
@@ -367,7 +368,7 @@ struct LeaveKindEditor: View {
                         HStack {
                             Text(Strings.allowanceStartBalance(Strings.yearLabel(carryStartYear)))
                             Spacer()
-                            Text(Strings.dayCount(startBalanceDays)).monospacedDigit().foregroundStyle(AppTheme.Colors.inkSoft)
+                            Text(Strings.dayCount(startBalanceDays)).leeoRolling(startBalanceDays).foregroundStyle(AppTheme.Colors.inkSoft)
                         }
                     }
                 }

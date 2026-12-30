@@ -1288,7 +1288,7 @@ struct LeaveStatusCard: View {
     private var heroNumber: some View {
         Text(formatLeave(showsPlannedTotal ? actualUsed + plannedLeave : effectiveRemaining))
             .font(.system(size: heroSize, weight: .heavy, design: .rounded))
-            .monospacedDigit()
+            .leeoRolling(showsPlannedTotal ? actualUsed + plannedLeave : effectiveRemaining)
             .foregroundStyle(isLeisure ? Color.purple : AppTheme.Colors.heroNumber)
             .fixedSize()
     }
@@ -1552,6 +1552,7 @@ struct LeaveStatusCard: View {
                         ))
                         .font(.body.weight(.semibold))
                         .foregroundStyle(AppTheme.Colors.bonus)
+                        .leeoRolling(usedBonusLeave)
                     }
                     // 사용 진행률 바
                     ProgressView(value: min(usedBonusLeave, grantedBonusLeave), total: grantedBonusLeave)
@@ -1652,11 +1653,13 @@ struct SharePlanPreviewSheet: View {
                             .padding(.horizontal)
                             .padding(.top, 8)
                             .accessibilityLabel(Text(Strings.sharePreviewHint))
+                            .transition(.leeoBlur)
                     } else {
                         ProgressView()
                             .padding(.top, 60)
                     }
                 }
+                .animation(.easeOut(duration: 0.45), value: image != nil)
 
                 if let image {
                     LeeoShareCardLink(image: Image(uiImage: image), title: Strings.shareCardTitle,
