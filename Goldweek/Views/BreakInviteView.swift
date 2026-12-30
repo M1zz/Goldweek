@@ -26,7 +26,7 @@ struct BreakInviteView: View {
         VStack(spacing: 20) {
             VStack(spacing: 6) {
                 text("친구의 연휴 계획")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(.secondary)
                 if let title = invite.title {
                     Text(verbatim: title).font(.title2.bold())
@@ -70,7 +70,7 @@ struct BreakInviteView: View {
             HStack(spacing: 6) {
                 ForEach(weekdayOrder, id: \.self) { weekday in
                     Text(verbatim: calendar.veryShortStandaloneWeekdaySymbols[weekday - 1])
-                        .font(.caption.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
                 }
@@ -106,7 +106,7 @@ struct BreakInviteView: View {
         case .outside: .clear
         }
         return Text(verbatim: "\(day)")
-            .font(.callout.weight(kind == .outside ? .regular : .bold))
+            .font(.body.weight(kind == .outside ? .regular : .bold))
             .monospacedDigit()
             .foregroundStyle(kind == .outside ? AnyShapeStyle(.tertiary) : AnyShapeStyle(kind == .leave ? Self.navy : .white))
             .frame(maxWidth: .infinity, minHeight: 36)
@@ -130,7 +130,7 @@ struct BreakInviteView: View {
             dot(.blue.opacity(0.75), "주말")
             dot(.red.opacity(0.75), "공휴일")
         }
-        .font(.caption)
+        .font(.body)
         .foregroundStyle(.secondary)
     }
 
@@ -146,7 +146,7 @@ struct BreakInviteView: View {
     private var friendCheck: some View {
         VStack(spacing: 14) {
             text("나라면 연차가 며칠 들까?").font(.headline)
-            text("일하는 요일을 골라 주세요").font(.subheadline).foregroundStyle(.secondary)
+            text("일하는 요일을 골라 주세요").font(.body).foregroundStyle(.secondary)
             HStack(spacing: 6) {
                 ForEach(weekdayOrder, id: \.self) { weekday in
                     let isOn = workdays.contains(weekday)
@@ -154,7 +154,7 @@ struct BreakInviteView: View {
                         if isOn { workdays.remove(weekday) } else { workdays.insert(weekday) }
                     } label: {
                         Text(verbatim: calendar.shortStandaloneWeekdaySymbols[weekday - 1])
-                            .font(.footnote.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
                             .frame(maxWidth: .infinity, minHeight: 40)
@@ -170,7 +170,7 @@ struct BreakInviteView: View {
                 .contentTransition(.numericText())
                 .animation(.snappy, value: workdays)
             text("공휴일은 보낸 사람 나라 기준이에요.")
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(.secondary)
         }
         .multilineTextAlignment(.center)
@@ -187,7 +187,7 @@ struct BreakInviteView: View {
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(tint)
-            text(key).font(.footnote).foregroundStyle(.secondary)
+            text(key).font(.body).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)

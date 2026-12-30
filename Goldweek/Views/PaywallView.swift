@@ -117,7 +117,7 @@ struct PaywallView: View {
                 if purchasableTiers.contains(tier) {
                     if let renewal = renewalTerms(product(term)) {
                         Text(renewal)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
@@ -176,7 +176,7 @@ struct PaywallView: View {
                         Text(Strings.trimName(t)).fontWeight(.bold)
                         if t == .pro {
                             Text(Strings.trimPopular)
-                                .font(.caption2.weight(.bold))
+                                .font(.body.weight(.bold))
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(Color.accentColor.opacity(selected ? 0.18 : 0.12), in: Capsule())
                                 .foregroundStyle(Color.accentColor)
@@ -282,7 +282,7 @@ struct PaywallView: View {
                 if term == .lifetime, LeeoLadderSchedule.showsLifetimeNotice() {
                     Label(Strings.lifetimeDealNotice(LeeoLadderSchedule.lifetimePriceChange.formatted(Date.FormatStyle(locale: Locale(identifier: Strings.localeIdentifier), calendar: .app).month(.wide).day())),
                           systemImage: "calendar.badge.clock")
-                        .font(.footnote.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(AppTheme.Colors.inkSoft)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
@@ -311,7 +311,7 @@ struct PaywallView: View {
                     }
                     if let caption = caption(t) {
                         Text(caption)
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -325,7 +325,7 @@ struct PaywallView: View {
                     // 할인이 붙은 연간이면 월간으로 열두 달 낼 값을 그어 보인다 — 얼마나 아끼는지 한눈에
                     if saving(t) != nil, let monthly = product(.monthly) {
                         Text((monthly.price * 12).formatted(monthly.priceFormatStyle))
-                            .font(.footnote)
+                            .font(.body)
                             .strikethrough()
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                             .monospacedDigit()
@@ -407,7 +407,7 @@ struct PaywallView: View {
     /// 연간 이름 옆에 서는 할인 배지
     private func savingBadge(_ percent: Int) -> some View {
         Text(Strings.yearlySaving(percent))
-            .font(.footnote.weight(.heavy))
+            .font(.body.weight(.heavy))
             .foregroundStyle(AppTheme.Colors.onBrand)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
@@ -480,7 +480,7 @@ struct PaywallView: View {
             .padding(.top, 8)
         } label: {
             Text(Strings.compareTitle)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .tint(.secondary)
@@ -556,28 +556,28 @@ struct PaywallView: View {
 
     /// 복원 · 오퍼 코드 · 약관 · 개인정보. 늘 같은 자리에 있다. 한 줄에 안 들어가면 두 줄로.
     private var footerLinks: some View {
-        let store = HStack(spacing: 14) {
-            Button(Strings.restorePurchase, action: restorePurchases)
-                .disabled(proManager.isLoading)
-            // 받은 오퍼 코드(할인 · 선물)를 앱 안에서 바로 쓴다
-            Button(Strings.redeemOfferCode) {
-                UsageReportingService.record(event: "offer_code_open:paywall")
-                showingOfferCode = true
+        let restore = Button(Strings.restorePurchase, action: restorePurchases)
+            .disabled(proManager.isLoading)
+        // 받은 오퍼 코드(할인 · 선물)를 앱 안에서 바로 쓴다
+        let redeem = Button(Strings.redeemOfferCode) {
+            UsageReportingService.record(event: "offer_code_open:paywall")
+            showingOfferCode = true
+        }
+        let terms = Link(Strings.termsOfService, destination: Self.termsURL)
+        let privacy = Link(Strings.privacyPolicy, destination: GoldweekSpec.legal.privacyURL)
+        // 글자를 줄이지 않는다. 한 줄 → 두 줄 → 한 줄에 하나씩.
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 14) { restore; redeem; terms; privacy }
+            VStack(spacing: 8) {
+                HStack(spacing: 14) { restore; redeem }
+                HStack(spacing: 14) { terms; privacy }
             }
+            VStack(spacing: 10) { restore; redeem; terms; privacy }
         }
-        let legal = HStack(spacing: 14) {
-            Link(Strings.termsOfService, destination: Self.termsURL)
-            Link(Strings.privacyPolicy, destination: GoldweekSpec.legal.privacyURL)
-        }
-        return ViewThatFits {
-            HStack(spacing: 14) { store; legal }
-            VStack(spacing: 6) { store; legal }
-        }
-        .font(.caption)
+        .font(.body)
         .foregroundStyle(AppTheme.Colors.inkSoft)
         .buttonStyle(.plain)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
+        .multilineTextAlignment(.center)
     }
 
     private static let termsURL = GoldweekSpec.legal.termsURL

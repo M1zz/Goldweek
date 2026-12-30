@@ -1306,7 +1306,7 @@ struct LeaveStatusCard: View {
         HStack(spacing: 5) {
             Circle().fill(color).frame(width: 8, height: 8).voDecorative()
             Text(verbatim: "\(label) \(Strings.dayCount(days))".unbroken)
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(AppTheme.Colors.inkSoft)
         }
         .fixedSize()
@@ -1435,7 +1435,7 @@ struct LeaveStatusCard: View {
             // 주인공 — 남은 연차 숫자 하나. 보너스 포함 여부는 설정 화면에서 제어한다.
             VStack(alignment: .leading, spacing: 2) {
                 Text(heroLabel)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(AppTheme.Colors.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
                 // 한 줄에 못 들어가면(아주 큰 글자) 숫자 아래로 내린다 — 글자를 줄이지 않는다
@@ -2616,7 +2616,7 @@ struct BurnoutPaceCard: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Strings.homeNextLeave)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(AppTheme.Colors.inkSoft)
                     Group {
                         if let when, let date {
@@ -2637,7 +2637,7 @@ struct BurnoutPaceCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     if assessment.cycleIsPersonalized {
                         Text(Strings.homeUsualRestEvery(assessment.personalCycleDays))
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(AppTheme.Colors.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                     }

@@ -94,7 +94,7 @@ struct DetailedRecommendationCard: View {
             if let invite = ClipInvite(recommendation: recommendation, country: country) {
                 ShareLink(item: invite.url, message: Text(Strings.shareBreakMessage)) {
                     Label(Strings.shareBreakWithFriend, systemImage: "paperplane.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
