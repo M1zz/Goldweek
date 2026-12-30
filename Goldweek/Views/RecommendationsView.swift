@@ -2,211 +2,13 @@
 //  RecommendationsView.swift
 //  Goldweek
 //
-//  휴가 추천 화면
+//  휴가 추천 카드와 여행 큐레이션 부품 (추천 목록은 캘린더 탭이 그린다)
 //
 
 import SwiftUI
 import SwiftData
 import LeeoKit
 import GoldweekCore
-
-struct RecommendationsView: View {
-    @Bindable var profile: UserProfile
-    @Environment(\.modelContext) private var modelContext
-    @Query private var allLeaveRecords: [LeaveRecord]
-    @Query private var allBonusLeaves: [BonusLeave]
-
-    @State private var recommendations: [LeaveRecommendation] = []
-    @State private var selectedYear: Int
-    @State private var isLoading = true
-    @State private var addedRecommendations: Set<UUID> = []
-    @State private var showingAddError = false
-    /// 한 해의 황금연휴 전체 보기 (지난 휴가 포함). 사용자 요청 — 회고용/계획용 양쪽 활용.
-    @State private var showAllYear = false
-
-    private let recommendationEngine = RecommendationEngine()
-
-    init(profile: UserProfile) {
-        self.profile = profile
-        _selectedYear = State(initialValue: Calendar.app.component(.year, from: Date()))
-    }
-
-    /// 사용 확정 연차 — 홈·설정과 **같은 계산기**를 쓴다.
-    private var committedLeave: Double { usage.annualCommitted }
-
-    /// 지난해에서 넘어온 연차를 포함한 올해 현황
-    private var usage: LeaveUsageCalculator.Summary {
-        LeaveUsageCalculator.currentSummary(records: Array(allLeaveRecords), startMonth: profile.yearStart,
-                                            annualGrant: profile.totalAnnualLeave)
-    }
-
-    private var activeBonusLeave: Double {
-        let now = Date()
-        return allBonusLeaves
-            .filter { !$0.isUsed && ($0.expirationDate == nil || $0.expirationDate! > now) }
-            .reduce(0) { $0 + $1.remainingDays }
-    }
-
-    /// 사용 가능 연차 = 설정·현황과 동일한 계산
-    private var availableLeave: Double {
-        usage.remaining(annualGrant: profile.totalAnnualLeave, includingBonus: false) + activeBonusLeave
-    }
-
-    private var freeHolidays: [LeaveRecommendation] {
-        recommendations.filter { $0.requiredLeaveDays == 0 }
-    }
-
-    private var actionableRecommendations: [LeaveRecommendation] {
-        recommendations.filter { $0.requiredLeaveDays > 0 }
-    }
-
-    /// MRT 여행 큐레이션 노출 조건: 한국어 + 한국 거주 + 직장인 (마이리얼트립은 한국 시장 위주)
-    private var showsMRTSuggestions: Bool {
-        LanguageManager.shared.currentLanguage == .korean
-            && profile.country == .korea
-            && profile.userType == .employee
-    }
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    // 연도 선택
-                    YearPicker(selectedYear: $selectedYear)
-                        .onChange(of: selectedYear) { _, _ in
-                            loadRecommendations()
-                        }
-
-                    // 한 해 전체 보기 토글 — 지난 황금연휴까지 회고/계획 양면 활용
-                    Toggle(isOn: $showAllYear) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "calendar.circle")
-                                .foregroundStyle(.blue)
-                            Text(Strings.showAllYearToggle)
-                                .font(.body)
-                        }
-                    }
-                    .toggleStyle(.switch)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(Color(.secondarySystemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .onChange(of: showAllYear) { _, _ in
-                        loadRecommendations()
-                    }
-
-                    // 남은 연차 정보 — records 기반으로 계산
-                    RemainingLeaveInfo(available: availableLeave, total: profile.totalAnnualLeave + usage.carryOver, committed: committedLeave, hasBonus: activeBonusLeave > 0)
-
-                    // 최적 연간 휴가 플래너 (Pro 기능 — 알고리즘 기반)
-                    OptimalLeavePlannerCard(
-                        profile: profile,
-                        year: selectedYear,
-                        availableLeaveDays: Int(availableLeave),
-                        existingLeaveRecords: allLeaveRecords
-                    )
-
-                    // 추천 일정 미리보기 달력
-                    if !recommendations.isEmpty && !isLoading {
-                        RecommendationCalendarPreview(
-                            recommendations: recommendations,
-                            selectedYear: selectedYear
-                        )
-                    }
-
-                    if isLoading {
-                        ProgressView(Strings.analyzingSchedule)
-                            .padding(.top, 40)
-                    } else if actionableRecommendations.isEmpty && freeHolidays.isEmpty {
-                        EmptyRecommendationView()
-                    } else {
-                        // 연차 없이 쉬는 날 (정보성, 액션 없음)
-                        if !freeHolidays.isEmpty {
-                            UpcomingHolidaysSection(holidays: freeHolidays, country: profile.country)
-                        }
-
-                        // 연차를 써야 만들 수 있는 추천 + 일정별 MRT 여행 큐레이션
-                        if !actionableRecommendations.isEmpty {
-                            RecommendationList(
-                                recommendations: actionableRecommendations,
-                                addedRecommendations: $addedRecommendations,
-                                onAdd: addLeave,
-                                showsTravelSuggestions: showsMRTSuggestions,
-                                originCountry: profile.country,
-                                allLeaveRecords: allLeaveRecords
-                            )
-                        }
-                    }
-                }
-                .padding()
-            }
-            .navigationTitle(Strings.navTitleRecommendations)
-            .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
-                loadRecommendations()
-            }
-            .alert(Strings.alert, isPresented: $showingAddError) {
-                Button(Strings.confirm, role: .cancel) { }
-            } message: {
-                Text(Strings.saveFailed)
-            }
-        }
-    }
-
-    private func loadRecommendations() {
-        isLoading = true
-        let remaining = availableLeave
-
-        // 추천 로직 업데이트 후 사용자 기기에 캐시가 남아있을 수 있어 강제 무효화.
-        // 캐시는 1시간 TTL이지만 동일 입력이면 옛 결과를 그대로 반환할 수 있음.
-        recommendationEngine.invalidateCache()
-
-        let includePast = showAllYear
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            recommendations = recommendationEngine.generateRecommendations(
-                for: profile,
-                remainingLeave: remaining,
-                year: selectedYear,
-                country: profile.country,
-                includePast: includePast
-            )
-            isLoading = false
-        }
-    }
-
-    /// 주말·공휴일을 뺀 **연차 내는 날만** 휴가로 잡는다 (캘린더 탭과 같은 규칙).
-    private func addLeave(from recommendation: LeaveRecommendation) {
-        let calendar = Calendar.app
-        let years = Set([recommendation.startDate, recommendation.endDate].map { calendar.component(.year, from: $0) })
-        let rangeHolidays = years.flatMap { HolidayService().getHolidays(for: $0, country: profile.country) }
-        let records = recommendation.leaveSegments(holidays: rangeHolidays).map {
-            LeaveRecord(
-                startDate: $0.start,
-                endDate: $0.end,
-                type: .annual,
-                status: .planned,
-                note: recommendation.title,
-                isRecommended: true
-            )
-        }
-        guard !records.isEmpty else { return }
-        records.forEach { modelContext.insert($0) }
-        addedRecommendations.insert(recommendation.id)
-
-        do {
-            try modelContext.save()
-            UsageReportingService.record(event: "recommendation_added")
-            A11yAnnounce.post(Strings.a11yRecommendationAdded(recommendation.title))
-            HapticFeedback.success()
-            ReviewMoments.shared.trigger(.recommendationAdded)
-        } catch {
-            addedRecommendations.remove(recommendation.id)
-            records.forEach { modelContext.delete($0) }
-            HapticFeedback.error()
-            showingAddError = true
-        }
-    }
-}
 
 // MARK: - 연도 선택기
 struct YearPicker: View {
@@ -342,78 +144,9 @@ struct CircularProgressView: View {
     }
 }
 
-// MARK: - 추천 리스트
-struct RecommendationList: View {
-    let recommendations: [LeaveRecommendation]
-    @Binding var addedRecommendations: Set<UUID>
-    let onAdd: (LeaveRecommendation) -> Void
-    /// MRT 여행 큐레이션 카드 노출 여부 (한국어 + 한국 거주 + 직장인일 때만)
-    let showsTravelSuggestions: Bool
-    let originCountry: Country
-    let allLeaveRecords: [LeaveRecord]
-
-    @State private var showingPaywall = false
-    private let proManager = ProManager.shared
-    private let freeAddLimit = ProManager.freeRecommendationAddLimit
-
-    var body: some View {
-        let decision = RecommendationGate.decision(
-            used: RecommendationGate.used(records: allLeaveRecords, recommendations: recommendations),
-            hasPro: proManager.isPro)
-        LazyVStack(spacing: 16) {
-            // 무료 칸이 거의 끝났다 — 벽(페이월)에 닿기 전에 미리 알린다
-            if case .allowedNearLimit(let remaining) = decision {
-                FreeLimitNotice(remaining: remaining + 1)
-            }
-            ForEach(recommendations) { recommendation in
-                let isAdded = addedRecommendations.contains(recommendation.id)
-                let requiresPro = !isAdded && decision.needsPaywall
-                VStack(spacing: 12) {
-                    DetailedRecommendationCard(
-                        recommendation: recommendation,
-                        country: originCountry,
-                        isAdded: isAdded,
-                        requiresPro: requiresPro,
-                        onAdd: {
-                            if requiresPro {
-                                showingPaywall = true
-                            } else {
-                                onAdd(recommendation)
-                            }
-                        }
-                    )
-
-                    // 추천 일정마다 여행 큐레이션 카드 부착 (한국 직장인 한정).
-                    // LazyVStack 안이므로 스크롤로 화면에 들어와야만 .task가 발화 → API 호출이 점진적으로 일어남.
-                    if showsTravelSuggestions {
-                        MyRealTripPromoCard(
-                            recommendation: recommendation,
-                            originCountry: originCountry,
-                            allLeaveRecords: allLeaveRecords
-                        )
-                    }
-                }
-            }
-
-            // Pro 힌트: 무료 사용자이고 추천이 freeAddLimit 초과일 때만
-            if !proManager.isPro && recommendations.count > freeAddLimit {
-                Text(Strings.proUnlockHint)
-                    .font(.body)
-                    .foregroundStyle(AppTheme.Colors.inkSoft)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal)
-            }
-        }
-        .sheet(isPresented: $showingPaywall) {
-            PaywallView(initialProductID: ProManager.plusProductID, reason: "recommendationLimit")
-        }
-    }
-}
-
 // MARK: - 무료 한도 미리 알림
 
 /// 추천 목록 위 한 줄 — 무료로 넣을 수 있는 칸이 얼마 남지 않았다(`RecommendationGate`).
-/// 추천 화면과 캘린더 탭이 같은 것을 쓴다.
 struct FreeLimitNotice: View {
     /// 지금 남은 무료 칸 수
     let remaining: Int
@@ -2737,17 +2470,6 @@ struct OptimalLeavePlannerCard: View {
             ReviewMoments.shared.trigger(.optimalPlanAdded, delay: 1.5)
         }
     }
-}
-
-#Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-    let container = try! ModelContainer(for: UserProfile.self, LeaveRecord.self, configurations: config)
-
-    let profile = UserProfile(name: "홍길동", yearStartMonth: 1, totalAnnualLeave: 15, usedLeave: 3)
-    container.mainContext.insert(profile)
-
-    return RecommendationsView(profile: profile)
-        .modelContainer(container)
 }
 
 // MARK: - 마이리얼트립 API 클라이언트 (골격)

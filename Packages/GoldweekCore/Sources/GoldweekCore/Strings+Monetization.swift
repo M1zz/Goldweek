@@ -384,6 +384,15 @@ extension Strings {
         }
     }
 
+    /// 혜택 줄 옆 표시: 이 기능이 어느 칸부터 열리는가 (온보딩 Pro 안내).
+    public static func trimOpensFrom(_ tier: ProTier) -> String {
+        switch tier {
+        case .free: return trimName(.free)
+        case .plus: return pick([.korean: "플러스부터", .english: "From Plus", .japanese: "プラスから", .chinese: "Plus 起", .german: "Ab Plus", .french: "Dès Plus", .spanish: "Desde Plus", .italian: "Da Plus", .portuguese: "A partir do Plus", .chineseTraditional: "Plus 起", .dutch: "Vanaf Plus", .swedish: "Från Plus", .norwegian: "Fra Plus", .danish: "Fra Plus", .finnish: "Plus-tasosta alkaen", .polish: "Od Plus", .czech: "Od Plus", .greek: "Από το Plus", .turkish: "Plus ve üzeri", .russian: "С Plus", .indonesian: "Mulai dari Plus", .thai: "ตั้งแต่ Plus", .vietnamese: "Từ gói Plus", .arabic: "من بلس"])
+        case .pro: return pick([.korean: "Pro 전용", .english: "Pro only", .japanese: "プロ限定", .chinese: "仅限 Pro", .german: "Nur Pro", .french: "Pro uniquement", .spanish: "Solo Pro", .italian: "Solo Pro", .portuguese: "Só no Pro", .chineseTraditional: "Pro 限定", .dutch: "Alleen Pro", .swedish: "Endast Pro", .norwegian: "Kun Pro", .danish: "Kun Pro", .finnish: "Vain Pro", .polish: "Tylko Pro", .czech: "Jen Pro", .greek: "Μόνο Pro", .turkish: "Yalnızca Pro", .russian: "Только Pro", .indonesian: "Khusus Pro", .thai: "เฉพาะ Pro", .vietnamese: "Chỉ có ở Pro", .arabic: "برو فقط"])
+        }
+    }
+
     /// 칸 한 줄 설명
     public static func trimTagline(_ tier: ProTier) -> String {
         switch tier {
