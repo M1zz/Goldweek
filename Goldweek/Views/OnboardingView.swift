@@ -715,19 +715,39 @@ struct ProShowcasePage: View {
         }
     }
 
-    private var proFeatures: [(String, String, String, Color)] {
+    /// 끝의 칸은 그 기능이 열리는 가장 낮은 칸이다 (→ ProTier, docs/MONETIZATION.md).
+    private var proFeatures: [(String, String, String, Color, ProTier)] {
         [
-            ("lightbulb.fill", Strings.proFeatureRecommendTitle, Strings.proFeatureRecommendDesc, AppTheme.Colors.bonus),
-            ("gift.fill", Strings.proFeatureBonusTitle, Strings.proFeatureBonusDesc, AppTheme.Colors.bonus),
-            ("calendar", Strings.proFeatureMultiYearTitle, Strings.proFeatureMultiYearDesc, AppTheme.Colors.brand),
-            ("calendar.badge.plus", Strings.proFeatureCalendarTitle, Strings.proFeatureCalendarDesc, AppTheme.Colors.success),
-            ("gauge.with.needle", Strings.proFeatureRulesTitle, Strings.proFeatureRulesDesc, AppTheme.Colors.brand)
+            ("lightbulb.fill", Strings.proFeatureRecommendTitle, Strings.proFeatureRecommendDesc, AppTheme.Colors.bonus, .plus),
+            ("gift.fill", Strings.proFeatureBonusTitle, Strings.proFeatureBonusDesc, AppTheme.Colors.bonus, .pro),
+            ("calendar", Strings.proFeatureMultiYearTitle, Strings.proFeatureMultiYearDesc, AppTheme.Colors.brand, .plus),
+            ("calendar.badge.plus", Strings.proFeatureCalendarTitle, Strings.proFeatureCalendarDesc, AppTheme.Colors.success, .plus),
+            ("gauge.with.needle", Strings.proFeatureRulesTitle, Strings.proFeatureRulesDesc, AppTheme.Colors.brand, .pro)
         ]
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 22) {
+        VStack(spacing: 0) {
+            ScrollView { showcase }
+            // 여기서는 무엇이 유료인지만 알린다. 구매는 추천을 써 본 뒤의 자리(추천 한도 · 잠긴 기능 · 설정)에서 한다.
+            // 써 보기도 전에 값을 묻지 않는다 (2026-12-28).
+            // 단추는 목록과 함께 밀려 내려가지 않게 목록 아래에 따로 둔다 (작은 화면에서 반쯤 잘려 보였다).
+            primaryButton(Strings.getStarted, action: onComplete)
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+                .padding(.bottom, 16)
+        }
+        // 앱 밖에서 리딤한 코드도 여기서 바로 반영되게 한 번 더 확인한다
+        .task { await proManager.checkEntitlement() }
+        .onAppear {
+            withAnimation { animateFeatures = true }
+        }
+    }
+
+    /// 크라운 · 제목 · 혜택 줄 (스크롤되는 부분)
+    private var showcase: some View {
+        VStack(spacing: 22) {
+            Group {
                 // 크라운 + 헤드라인
                 VStack(spacing: 14) {
                     ZStack {
@@ -778,7 +798,7 @@ struct ProShowcasePage: View {
                 VStack(spacing: 10) {
                     ForEach(Array(proFeatures.indices), id: \.self) { i in
                         let f = proFeatures[i]
-                        ProFeatureRow(icon: f.0, title: f.1, description: f.2, accent: f.3)
+                        ProFeatureRow(icon: f.0, title: f.1, description: f.2, accent: f.3, tier: f.4)
                             .opacity(animateFeatures ? 1.0 : 0.0)
                             .offset(y: animateFeatures || reduceMotion ? 0 : 12)
                             .animation(reduceMotion ? .easeOut(duration: 0.25)
@@ -803,19 +823,9 @@ struct ProShowcasePage: View {
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .padding(.horizontal, 24)
                 }
-
-                // 여기서는 무엇이 유료인지만 알린다. 구매는 추천을 써 본 뒤의 자리(추천 한도 · 잠긴 기능 · 설정)에서 한다.
-                // 써 보기도 전에 값을 묻지 않는다 (2026-12-28).
-                primaryButton(Strings.getStarted, action: onComplete)
-                .padding(.horizontal, 24)
-                .padding(.bottom, 16)
             }
         }
-        // 앱 밖에서 리딤한 코드도 여기서 바로 반영되게 한 번 더 확인한다
-        .task { await proManager.checkEntitlement() }
-        .onAppear {
-            withAnimation { animateFeatures = true }
-        }
+        .padding(.bottom, 16)
     }
 }
 
@@ -824,6 +834,18 @@ private struct ProFeatureRow: View {
     let title: String
     let description: String
     let accent: Color
+    /// 이 기능이 열리는 가장 낮은 칸
+    let tier: ProTier
+
+    private var titleText: some View {
+        Text(title).font(.body.weight(.semibold))
+    }
+    /// 어느 칸부터 열리는지: 플러스부터 / Pro 전용
+    private var tierText: some View {
+        Text(Strings.trimOpensFrom(tier))
+            .font(.body.weight(.semibold))
+            .foregroundStyle(tier == .pro ? AppTheme.Colors.bonus : AppTheme.Colors.brand)
+    }
 
     var body: some View {
         HStack(spacing: 14) {
@@ -837,13 +859,23 @@ private struct ProFeatureRow: View {
                     .voDecorative()
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.body.weight(.semibold))
+                // 제목 옆에 두고, 좁으면(긴 언어 · 큰 글자) 제목 아래로 내린다.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        titleText
+                        Spacer(minLength: 8)
+                        tierText
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        titleText.fixedSize(horizontal: false, vertical: true)
+                        tierText
+                    }
+                }
                 Text(description)
                     .font(.body)
                     .foregroundStyle(AppTheme.Colors.inkSoft)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Spacer()
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
