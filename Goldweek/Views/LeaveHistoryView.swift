@@ -122,6 +122,8 @@ struct LeaveHistoryView: View {
                 recordsList
             }
         }
+        // 피사계 심도: 기록을 고치는 시트가 뜬 동안 목록이 뒤로 물러난다
+        .leeoDepth(recordToEdit != nil)
         .navigationTitle(Strings.navTitleLeaveHistory)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

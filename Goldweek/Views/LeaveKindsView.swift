@@ -509,6 +509,8 @@ struct LeaveKindStatsView: View {
                         LeaveKindStatsRow(ref: row.ref, usage: row.usage, kind: row.kind, counter: row.counter) {
                             editing = row.kind
                         }
+                        // 컷의 호흡: 종류가 위에서부터 차례로 드러난다
+                        .leeoStagger(rows.firstIndex { $0.ref == row.ref } ?? 0)
                     }
                 } header: {
                     Text(verbatim: Strings.yearLabel(year))
