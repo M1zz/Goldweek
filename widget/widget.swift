@@ -184,6 +184,22 @@ private let orangeColor = Color(red: 0.95, green: 0.5,  blue: 0.0)
 private let redColor    = Color(red: 0.9,  green: 0.2,  blue: 0.2)
 private let goldColor   = Color(red: 1.0,  green: 0.75, blue: 0.0)
 
+// MARK: - 글자 크기
+// 위젯의 모든 글은 본문 크기(17pt) 이상이다. 자리가 정해져 있어 글자 크기 설정을 따라 더 커지면 잘리므로
+// 기본 크기에 묶어 두고, 다 들어가지 않는 정보는 줄이지 않고 뺀다.
+
+private extension View {
+    func widgetText() -> some View { dynamicTypeSize(.large) }
+}
+
+private func ddayColor(_ days: Int) -> Color {
+    switch days {
+    case 0:     return goldColor
+    case 1...3: return blueColor
+    default:    return greenColor
+    }
+}
+
 // MARK: - D-Day 위젯 (Small)
 
 struct DDaySmallView: View {
@@ -191,77 +207,56 @@ struct DDaySmallView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // 헤더
-            HStack(spacing: 3) {
-                Image(systemName: "airplane.departure")
-                    .font(.system(size: 9))
-                    .foregroundStyle(blueColor)
-                Text("다음 휴가")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                Spacer()
-            }
-            .padding(.bottom, 6)
+            Text("다음 휴가")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
 
             if entry.data.hasUpcomingLeave {
-                // D-day 숫자 — 히어로
+                // D-day 숫자가 주인공
                 Text(entry.data.ddayLabel)
-                    .font(.system(size: entry.data.daysUntilNextLeave == 0 ? 26 : 32,
-                                  weight: .black, design: .rounded))
-                    .foregroundStyle(ddayColor)
-                    .minimumScaleFactor(0.7)
+                    .font(.system(size: 40, weight: .black, design: .rounded))
+                    .foregroundStyle(ddayColor(entry.data.daysUntilNextLeave))
+                    .lineLimit(1)
 
-                Spacer(minLength: 4)
+                Spacer(minLength: 0)
 
-                // 날짜 & 기간
                 if let nextDate = entry.data.nextLeaveDate {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(nextDate, format: .dateTime.month().day().weekday())
-                            .font(.system(size: 9, weight: .medium))
-                            .foregroundStyle(.primary)
+                    // 기간은 자리가 남을 때만 (머리말이 두 줄로 접히는 언어에서는 뺀다)
+                    ViewThatFits(in: .vertical) {
                         if entry.data.nextLeaveDuration > 1 {
-                            Text("\(entry.data.nextLeaveDuration)일간")
-                                .font(.system(size: 9))
-                                .foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 0) {
+                                dateLine(nextDate)
+                                Text("\(entry.data.nextLeaveDuration)일간")
+                                    .font(.body)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
                         }
+                        dateLine(nextDate)
                     }
                 }
             } else {
-                // 예정 없음
-                Spacer()
+                Spacer(minLength: 0)
                 Image(systemName: "moon.zzz.fill")
-                    .font(.system(size: 24))
+                    .font(.title2)
                     .foregroundStyle(.tertiary)
                 Text("휴가 미정")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.tertiary)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 4)
-                Spacer()
-            }
-
-            Spacer(minLength: 0)
-
-            // 하단: 남은 연차
-            Divider().padding(.vertical, 4)
-            HStack(spacing: 2) {
-                Image(systemName: "suitcase.fill")
-                    .font(.system(size: 8))
-                    .foregroundStyle(greenColor)
-                Text("남은 연차 \(formatDays(entry.data.totalAvailable))일")
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundStyle(greenColor)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(12)
+        .widgetText()
     }
 
-    private var ddayColor: Color {
-        switch entry.data.daysUntilNextLeave {
-        case 0:    return goldColor
-        case 1...3: return blueColor
-        default:   return greenColor
-        }
+    private func dateLine(_ date: Date) -> some View {
+        Text(date, format: .dateTime.month().day().weekday())
+            .font(.body)
+            .lineLimit(1)
     }
 }
 
@@ -271,99 +266,58 @@ struct DDayMediumView: View {
     var entry: LeaveWidgetEntry
 
     var body: some View {
-        HStack(spacing: 0) {
-            // 왼쪽: D-Day 히어로
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 3) {
-                    Image(systemName: "airplane.departure")
-                        .font(.system(size: 10))
-                        .foregroundStyle(blueColor)
-                    Text("다음 휴가")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.bottom, 8)
-
-                if entry.data.hasUpcomingLeave {
-                    Text(entry.data.ddayLabel)
-                        .font(.system(size: 40, weight: .black, design: .rounded))
-                        .foregroundStyle(ddayColor)
-                        .minimumScaleFactor(0.6)
-                } else {
-                    Spacer()
-                    Text("휴가 미정")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(.tertiary)
-                    Spacer()
-                }
-
-                Spacer(minLength: 0)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image(systemName: "airplane.departure")
+                    .font(.body)
+                    .foregroundStyle(blueColor)
+                Text("다음 휴가")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
 
-            // 구분선
-            Rectangle()
-                .fill(Color(.separator).opacity(0.3))
-                .frame(width: 1)
-                .padding(.vertical, 6)
+            Spacer(minLength: 0)
 
-            // 오른쪽: 세부 정보
-            VStack(alignment: .leading, spacing: 0) {
-                // 날짜 & 기간
-                if let nextDate = entry.data.nextLeaveDate, entry.data.hasUpcomingLeave {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(nextDate, format: .dateTime.month().day().weekday())
-                            .font(.system(size: 12, weight: .semibold))
-                        if let note = entry.data.nextLeaveNote, !note.isEmpty {
-                            Text(note)
-                                .font(.system(size: 10))
-                                .foregroundStyle(.secondary)
+            if entry.data.hasUpcomingLeave {
+                HStack(alignment: .center, spacing: 16) {
+                    Text(entry.data.ddayLabel)
+                        .font(.system(size: 48, weight: .black, design: .rounded))
+                        .foregroundStyle(ddayColor(entry.data.daysUntilNextLeave))
+                        .lineLimit(1)
+                        .fixedSize()
+
+                    if let nextDate = entry.data.nextLeaveDate {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(nextDate, format: .dateTime.month().day().weekday())
+                                .font(.body.weight(.semibold))
                                 .lineLimit(1)
-                        }
-                        if entry.data.nextLeaveDuration > 1 {
-                            HStack(spacing: 3) {
-                                Image(systemName: "moon.fill")
-                                    .font(.system(size: 9))
-                                    .foregroundStyle(blueColor)
+                            if let note = entry.data.nextLeaveNote, !note.isEmpty {
+                                Text(note)
+                                    .font(.body)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
+                            if entry.data.nextLeaveDuration > 1 {
                                 Text("\(entry.data.nextLeaveDuration)일간")
-                                    .font(.system(size: 10, weight: .medium))
+                                    .font(.body)
                                     .foregroundStyle(blueColor)
+                                    .lineLimit(1)
                             }
                         }
                     }
                 }
-
-                Spacer(minLength: 6)
-
-                // 남은 연차 현황
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("남은 연차")
-                            .font(.system(size: 9))
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Text("\(formatDays(entry.data.totalAvailable))일")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(greenColor)
-                    }
-                    ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
-                        .progressViewStyle(.linear)
-                        .tint(greenColor)
-                }
+            } else {
+                Text("휴가 미정")
+                    .font(.title3.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.leading, 12)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(12)
-    }
 
-    private var ddayColor: Color {
-        switch entry.data.daysUntilNextLeave {
-        case 0:    return goldColor
-        case 1...3: return blueColor
-        default:   return greenColor
+            Spacer(minLength: 0)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .widgetText()
     }
 }
 
@@ -398,37 +352,48 @@ struct DDayWidgetEntryView: View {
 
 // MARK: - 기존 연차 위젯 (Small)
 
+/// 남은 연차 숫자와 덤. 작은 위젯과 중간 위젯 왼쪽이 같이 쓴다
+private struct RemainingLeaveBlock: View {
+    let data: LeaveWidgetData
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("남은 연차")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(formatDays(data.totalAvailable))
+                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                    .foregroundStyle(greenColor)
+                    .lineLimit(1)
+                Text("일")
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+
+            if data.bonusLeave > 0 {
+                HStack(spacing: 4) {
+                    Image(systemName: "gift.fill")
+                        .font(.body)
+                    Text("+\(formatDays(data.bonusLeave))일")
+                        .font(.body.weight(.medium))
+                        .lineLimit(1)
+                }
+                .foregroundStyle(orangeColor)
+            }
+        }
+    }
+}
+
 struct LeaveWidgetSmallView: View {
     var entry: LeaveWidgetEntry
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("남은 연차")
-                    .font(.system(size: 9))
-                    .foregroundStyle(.secondary)
-                HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    Text(formatDays(entry.data.totalAvailable))
-                        .font(.system(size: 28, weight: .bold, design: .rounded))
-                        .foregroundStyle(greenColor)
-                        .minimumScaleFactor(0.8)
-                    Text("일")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            if entry.data.bonusLeave > 0 {
-                HStack(spacing: 2) {
-                    Image(systemName: "gift.fill")
-                        .font(.system(size: 8))
-                        .foregroundStyle(orangeColor)
-                    Text("+\(formatDays(entry.data.bonusLeave))일")
-                        .font(.system(size: 9, weight: .medium))
-                        .foregroundStyle(orangeColor)
-                }
-                .padding(.top, 2)
-            }
+            RemainingLeaveBlock(data: entry.data)
 
             Spacer(minLength: 4)
 
@@ -437,7 +402,7 @@ struct LeaveWidgetSmallView: View {
                 .tint(greenColor)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(12)
+        .widgetText()
     }
 }
 
@@ -447,89 +412,57 @@ struct LeaveWidgetMediumView: View {
     var entry: LeaveWidgetEntry
 
     var body: some View {
-        HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("남은 연차")
-                    .font(.system(size: 10))
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 2)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top, spacing: 12) {
+                RemainingLeaveBlock(data: entry.data)
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
-                HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    Text(formatDays(entry.data.totalAvailable))
-                        .font(.system(size: 32, weight: .bold, design: .rounded))
-                        .foregroundStyle(greenColor)
-                        .minimumScaleFactor(0.8)
-                    Text("일")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(.secondary)
-                }
+                Rectangle()
+                    .fill(Color(.separator).opacity(0.3))
+                    .frame(width: 1)
+                    .padding(.vertical, 6)
 
-                if entry.data.bonusLeave > 0 {
-                    HStack(spacing: 2) {
-                        Image(systemName: "gift.fill")
-                            .font(.system(size: 9))
-                            .foregroundStyle(orangeColor)
-                        Text("+\(formatDays(entry.data.bonusLeave))일")
-                            .font(.system(size: 10, weight: .medium))
-                            .foregroundStyle(orangeColor)
-                    }
-                    .padding(.top, 4)
-                }
-
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            Rectangle()
-                .fill(Color(.separator).opacity(0.3))
-                .frame(width: 1)
-                .padding(.vertical, 6)
-
-            VStack(alignment: .leading, spacing: 0) {
-                // D-day or 다가오는 휴가
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("다가오는 휴가")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.secondary)
-
+                // 다가오는 휴가
+                VStack(alignment: .leading, spacing: 2) {
                     if entry.data.hasUpcomingLeave, let nextDate = entry.data.nextLeaveDate {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "airplane.departure")
+                                .font(.body)
                             Text(entry.data.ddayLabel)
-                                .font(.system(size: 15, weight: .black, design: .rounded))
-                                .foregroundStyle(blueColor)
-                            VStack(alignment: .leading, spacing: 0) {
-                                Text(nextDate, format: .dateTime.month().day())
-                                    .font(.system(size: 11, weight: .medium))
-                                if entry.data.nextLeaveDuration > 1 {
-                                    Text("\(entry.data.nextLeaveDuration)일간")
-                                        .font(.system(size: 9))
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
+                                .font(.system(.title2, design: .rounded).weight(.black))
+                                .lineLimit(1)
+                        }
+                        .foregroundStyle(blueColor)
+                        Text(nextDate, format: .dateTime.month().day().weekday())
+                            .font(.body)
+                            .lineLimit(1)
+                        if entry.data.nextLeaveDuration > 1 {
+                            Text("\(entry.data.nextLeaveDuration)일간")
+                                .font(.body)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
                         }
                     } else {
-                        HStack(spacing: 4) {
-                            Image(systemName: "moon.zzz")
-                                .font(.system(size: 11))
-                                .foregroundStyle(.tertiary)
-                            Text("휴가 없음")
-                                .font(.system(size: 10))
-                                .foregroundStyle(.tertiary)
-                        }
+                        Image(systemName: "moon.zzz")
+                            .font(.title3)
+                            .foregroundStyle(.tertiary)
+                        Text("휴가 없음")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-
-                Spacer(minLength: 8)
-
-                ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
-                    .progressViewStyle(.linear)
-                    .tint(greenColor)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.leading, 12)
+
+            Spacer(minLength: 4)
+
+            ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
+                .progressViewStyle(.linear)
+                .tint(greenColor)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .widgetText()
     }
 }
 
@@ -541,134 +474,119 @@ struct LeaveWidgetLargeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // 헤더
-            HStack(spacing: 4) {
+            HStack(spacing: 6) {
                 Image(systemName: "calendar.badge.clock")
                     .foregroundStyle(blueColor)
                 Text("Goldweek")
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.headline)
             }
-            .padding(.bottom, 10)
+            .padding(.bottom, 8)
 
             // D-Day 섹션
             if entry.data.hasUpcomingLeave {
-                HStack(alignment: .bottom, spacing: 8) {
+                HStack(alignment: .center, spacing: 12) {
                     Text(entry.data.ddayLabel)
                         .font(.system(size: 48, weight: .black, design: .rounded))
-                        .foregroundStyle(ddayColor)
-                        .minimumScaleFactor(0.6)
-                    Spacer()
+                        .foregroundStyle(ddayColor(entry.data.daysUntilNextLeave))
+                        .lineLimit(1)
+                        .fixedSize()
+                    Spacer(minLength: 0)
                     if let nextDate = entry.data.nextLeaveDate {
-                        VStack(alignment: .trailing, spacing: 4) {
+                        VStack(alignment: .trailing, spacing: 2) {
                             Text(nextDate, format: .dateTime.month().day().weekday())
-                                .font(.system(size: 13, weight: .semibold))
-                            if entry.data.nextLeaveDuration > 1 {
-                                HStack(spacing: 3) {
-                                    Image(systemName: "moon.fill")
-                                        .font(.system(size: 10))
-                                        .foregroundStyle(blueColor)
-                                    Text("\(entry.data.nextLeaveDuration)일간")
-                                        .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(blueColor)
-                                }
-                            }
+                                .font(.body.weight(.semibold))
+                                .lineLimit(1)
                             if let note = entry.data.nextLeaveNote, !note.isEmpty {
                                 Text(note)
-                                    .font(.system(size: 10))
+                                    .font(.body)
                                     .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
+                            if entry.data.nextLeaveDuration > 1 {
+                                Text("\(entry.data.nextLeaveDuration)일간")
+                                    .font(.body)
+                                    .foregroundStyle(blueColor)
                                     .lineLimit(1)
                             }
                         }
                     }
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, 6)
                 .padding(.horizontal, 10)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(ddayColor.opacity(0.08))
+                        .fill(ddayColor(entry.data.daysUntilNextLeave).opacity(0.08))
                 )
             } else {
-                HStack {
+                HStack(alignment: .top) {
                     Image(systemName: "plus.circle")
                         .foregroundStyle(blueColor)
                     Text("앱에서 휴가 계획을 추가해보세요")
-                        .font(.system(size: 12))
+                        .font(.body)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.vertical, 12)
+                .padding(.vertical, 8)
             }
 
-            // 연차 현황 바
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text("연차 현황")
-                        .font(.system(size: 11, weight: .semibold))
-                    Spacer()
-                    Text("\(Int(entry.data.remainingPercentage * 100))%")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(greenColor)
-                }
-                .padding(.top, 10)
+            Spacer(minLength: 6)
 
-                ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
-                    .progressViewStyle(.linear)
-                    .tint(progressColor)
-                    .scaleEffect(x: 1, y: 1.5, anchor: .center)
-
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("총 연차")
-                            .font(.system(size: 9))
-                            .foregroundStyle(.secondary)
-                        Text("\(Int(entry.data.totalLeave))일")
-                            .font(.system(size: 12, weight: .bold))
-                    }
-                    Spacer()
-                    VStack(alignment: .center, spacing: 2) {
-                        Text("남은 연차")
-                            .font(.system(size: 9))
-                            .foregroundStyle(.secondary)
-                        Text("\(formatDays(entry.data.remainingLeave))일")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(greenColor)
-                    }
-                    if entry.data.bonusLeave > 0 {
-                        Spacer()
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text("보너스")
-                                .font(.system(size: 9))
-                                .foregroundStyle(.secondary)
-                            Text("+\(formatDays(entry.data.bonusLeave))일")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(orangeColor)
-                        }
-                    }
-                }
+            // 연차 현황
+            HStack {
+                Text("연차 현황")
+                    .font(.headline)
+                    .lineLimit(1)
+                Spacer()
+                Text("\(Int(entry.data.remainingPercentage * 100))%")
+                    .font(.headline)
+                    .foregroundStyle(greenColor)
             }
+
+            ProgressView(value: min(max(entry.data.remainingPercentage, 0), 1))
+                .progressViewStyle(.linear)
+                .tint(progressColor)
+                .scaleEffect(x: 1, y: 1.5, anchor: .center)
+                .padding(.vertical, 6)
+
+            statRow("총 연차", value: Text("\(Int(entry.data.totalLeave))일"), color: .primary)
+            statRow("남은 연차", value: Text("\(formatDays(entry.data.remainingLeave))일"), color: greenColor)
+            if entry.data.bonusLeave > 0 {
+                statRow("보너스", value: Text("+\(formatDays(entry.data.bonusLeave))일"), color: orangeColor)
+            }
+
+            Spacer(minLength: 6)
 
             // 소진 속도
-            Divider().padding(.vertical, 8)
             HStack(spacing: 6) {
                 Image(systemName: burnRateIcon)
-                    .font(.system(size: 12))
-                    .foregroundStyle(burnRateColor)
+                    .font(.body)
                 Text("소진 속도: \(burnRateText)")
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(burnRateColor)
-                Spacer()
-                Text("갱신까지 \(entry.data.remainingDays)일")
-                    .font(.system(size: 10))
-                    .foregroundStyle(.secondary)
+                    .font(.body.weight(.medium))
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .foregroundStyle(burnRateColor)
+
+            Text("갱신까지 \(entry.data.remainingDays)일")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(14)
+        .widgetText()
     }
 
-    private var ddayColor: Color {
-        switch entry.data.daysUntilNextLeave {
-        case 0:     return goldColor
-        case 1...3: return blueColor
-        default:    return greenColor
+    private func statRow(_ title: LocalizedStringKey, value: Text, color: Color) -> some View {
+        HStack {
+            Text(title)
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            Spacer()
+            value
+                .font(.body.weight(.bold))
+                .foregroundStyle(color)
+                .lineLimit(1)
         }
     }
 
@@ -768,72 +686,76 @@ struct LeaveAccessoryView: View {
     }
 
     // 원형: D-day 숫자가 주인공. 휴가 없으면 남은 연차 일수.
+    // 글자 크기는 시스템이 정하는 자리라 글꼴 종류만 고르고, 동그라미에 들어가는 가장 큰 것을 쓴다
     private var accessoryCircularView: some View {
-        Group {
-            if entry.data.hasUpcomingLeave {
-                VStack(spacing: -2) {
-                    Text("D-")
-                        .font(.system(size: 10, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.secondary)
-                    Text(entry.data.daysUntilNextLeave == 0 ? "DAY" : "\(entry.data.daysUntilNextLeave)")
-                        .font(.system(size: entry.data.daysUntilNextLeave < 10 ? 28 : 22,
-                                      weight: .black, design: .rounded))
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(1)
-                }
-            } else {
-                VStack(spacing: -2) {
-                    Text("연차")
-                        .font(.system(size: 10, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.secondary)
-                    Text(formatDays(entry.data.totalAvailable))
-                        .font(.system(size: 26, weight: .black, design: .rounded))
-                        .minimumScaleFactor(0.5)
+        let label = entry.data.hasUpcomingLeave ? Text(verbatim: "D-") : Text("연차")
+        let value = entry.data.hasUpcomingLeave
+            ? (entry.data.daysUntilNextLeave == 0 ? "DAY" : "\(entry.data.daysUntilNextLeave)")
+            : formatDays(entry.data.totalAvailable)
+        return VStack(spacing: -2) {
+            label
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            ViewThatFits(in: .horizontal) {
+                ForEach([Font.TextStyle.title, .title2, .title3, .headline], id: \.self) { style in
+                    Text(value)
+                        .font(.system(style, design: .rounded).weight(.black))
                         .lineLimit(1)
                 }
             }
         }
     }
 
-    // 직사각형: D-day가 주인공. 그래프 제거, 날짜·남은 연차는 보조 정보로.
+    // 직사각형: D-day가 주인공. 날짜와 남은 연차는 옆에 옅게. 좁으면 남은 연차부터 뺀다
     private var accessoryRectangularView: some View {
-        HStack(alignment: .center, spacing: 10) {
+        Group {
             if entry.data.hasUpcomingLeave {
-                // 좌측: 큼지막한 D-day
-                Text(entry.data.ddayLabel)
-                    .font(.system(size: 26, weight: .black, design: .rounded))
-                    .minimumScaleFactor(0.6)
-                    .lineLimit(1)
-
-                // 우측: 날짜 + 기간 + 남은 연차
-                VStack(alignment: .leading, spacing: 1) {
-                    if let nextDate = entry.data.nextLeaveDate {
-                        Text(nextDate, format: .dateTime.month().day())
-                            .font(.system(size: 12, weight: .semibold))
-                        if entry.data.nextLeaveDuration > 1 {
-                            Text("\(entry.data.nextLeaveDuration)일간")
-                                .font(.system(size: 10))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    Text("연차 \(formatDays(entry.data.totalAvailable))일")
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(.secondary)
+                ViewThatFits(in: .horizontal) {
+                    rectangularDDay(showsLeave: true)
+                    rectangularDDay(showsLeave: false)
+                    rectangularHero(Text(verbatim: entry.data.ddayLabel))
                 }
             } else {
                 // 휴가 없을 때: 남은 연차를 크게
                 VStack(alignment: .leading, spacing: 0) {
                     Text("남은 연차")
-                        .font(.system(size: 11, weight: .medium))
+                        .font(.body)
                         .foregroundStyle(.secondary)
-                    Text("\(formatDays(entry.data.totalAvailable))일")
-                        .font(.system(size: 24, weight: .black, design: .rounded))
-                        .minimumScaleFactor(0.6)
                         .lineLimit(1)
+                    rectangularHero(Text("\(formatDays(entry.data.totalAvailable))일"))
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .widgetText()
+    }
+
+    private func rectangularHero(_ text: Text) -> some View {
+        text
+            .font(.system(.title, design: .rounded).weight(.black))
+            .lineLimit(1)
+            .fixedSize()
+    }
+
+    private func rectangularDDay(showsLeave: Bool) -> some View {
+        HStack(alignment: .center, spacing: 10) {
+            rectangularHero(Text(verbatim: entry.data.ddayLabel))
+            VStack(alignment: .leading, spacing: 0) {
+                if let nextDate = entry.data.nextLeaveDate {
+                    Text(nextDate, format: .dateTime.month().day())
+                        .font(.body.weight(.semibold))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+                if showsLeave {
+                    Text("연차 \(formatDays(entry.data.totalAvailable))일")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+            }
+        }
     }
 
     // 인라인: 가장 중요한 한 줄 (Label만 허용)
@@ -877,93 +799,84 @@ struct BurnRateWidgetView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 3) {
-                Image(systemName: "speedometer")
-                    .font(.system(size: 10))
-                    .foregroundStyle(blueColor)
-                Text("소진 속도")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                Spacer()
-            }
-            .padding(.bottom, 6)
-
-            HStack(spacing: 4) {
-                Image(systemName: burnRateStatus.icon)
-                    .font(.system(size: 14))
-                    .foregroundStyle(burnRateStatus.color)
-                Text(burnRateStatus.text)
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(burnRateStatus.color)
-            }
-            .padding(.bottom, 6)
-
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 4) {
-                    Text("기준")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 24, alignment: .leading)
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 2).fill(Color.gray.opacity(0.2))
-                            RoundedRectangle(cornerRadius: 2)
-                                .fill(Color.gray.opacity(0.5))
-                                .frame(width: geo.size.width * entry.data.elapsedRatio)
-                        }
-                    }
-                    .frame(height: 6)
-                    Text("\(Int(entry.data.elapsedRatio * 100))%")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 24, alignment: .trailing)
-                }
-                HStack(spacing: 4) {
-                    Text("실제")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 24, alignment: .leading)
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 2).fill(Color.gray.opacity(0.2))
-                            RoundedRectangle(cornerRadius: 2)
-                                .fill(burnRateStatus.color)
-                                .frame(width: geo.size.width * min(entry.data.actualUsedRatio, 1.0))
-                        }
-                    }
-                    .frame(height: 6)
-                    Text("\(Int(entry.data.actualUsedRatio * 100))%")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 24, alignment: .trailing)
-                }
-            }
-
-            Spacer(minLength: 4)
-
-            HStack {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("남은 연차")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
-                    Text("\(formatDays(entry.data.remainingLeave))일")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(greenColor)
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 1) {
-                    Text("갱신까지")
-                        .font(.system(size: 8))
-                        .foregroundStyle(.secondary)
-                    Text("\(entry.data.remainingDays)일")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(blueColor)
-                }
-            }
+        // 상태 한마디가 긴 언어에서는 두 줄로 접는다. 가장 작은 위젯처럼 두 줄이 들어가지 않으면 한 줄로
+        ViewThatFits(in: .vertical) {
+            content(statusLines: 2)
+            content(statusLines: 1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(12)
+        .widgetText()
+    }
+
+    private func content(statusLines: Int) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("소진 속도")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+
+            // 상태 한마디가 주인공. 긴 말은 아이콘을 빼고, 그래도 길면 본문 크기로 쓴다
+            ViewThatFits(in: .horizontal) {
+                statusLabel(font: .title3.weight(.bold), showsIcon: true)
+                statusLabel(font: .title3.weight(.bold), showsIcon: false)
+                statusLabel(font: .body.weight(.bold), showsIcon: false, lines: statusLines)
+            }
+            .foregroundStyle(burnRateStatus.color)
+
+            Spacer(minLength: 2)
+
+            // 이름과 숫자가 한 줄에 다 들어가지 않는 언어에서는 숫자를 뺀다(막대가 말한다)
+            ViewThatFits(in: .horizontal) {
+                ratioRows(showsPercent: true)
+                ratioRows(showsPercent: false)
+            }
+        }
+    }
+
+    private func statusLabel(font: Font, showsIcon: Bool, lines: Int = 1) -> some View {
+        HStack(spacing: 4) {
+            if showsIcon {
+                Image(systemName: burnRateStatus.icon)
+            }
+            Text(burnRateStatus.text)
+                .lineLimit(lines)
+                .fixedSize(horizontal: false, vertical: lines > 1)
+        }
+        .font(font)
+    }
+
+    private func ratioRows(showsPercent: Bool) -> some View {
+        VStack(spacing: 0) {
+            ratioRow("기준", ratio: entry.data.elapsedRatio, color: Color.gray.opacity(0.5), showsPercent: showsPercent)
+            ratioRow("실제", ratio: entry.data.actualUsedRatio, color: burnRateStatus.color, showsPercent: showsPercent)
+        }
+    }
+
+    private func ratioRow(_ title: LocalizedStringKey, ratio: Double, color: Color, showsPercent: Bool) -> some View {
+        VStack(spacing: 1) {
+            HStack {
+                Text(title)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: showsPercent, vertical: false)
+                Spacer(minLength: 4)
+                if showsPercent {
+                    Text("\(Int(ratio * 100))%")
+                        .fixedSize()
+                }
+            }
+            .font(.body)
+            .foregroundStyle(.secondary)
+
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 2).fill(Color.gray.opacity(0.2))
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(color)
+                        .frame(width: geo.size.width * min(max(ratio, 0), 1))
+                }
+            }
+            .frame(height: 5)
+        }
     }
 }
 

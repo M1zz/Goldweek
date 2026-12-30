@@ -1937,6 +1937,12 @@
             "value" : "%lld日"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -2323,6 +2329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld日間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일간"
           }
         },
         "nb" : {
@@ -4588,6 +4600,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新まで%lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "갱신까지 %lld일"
           }
         },
         "nb" : {
