@@ -2001,6 +2001,38 @@ final class LeavePlannerCrashTests: XCTestCase {
     private let cal = Calendar.current
     private func d(_ y: Int, _ m: Int, _ day: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: day))! }
 
+    /// 최적 플랜 '전부 캘린더에 추가': 연차 내는 날만, 이어진 날은 한 기록으로, 날 수는 플랜이 말한 그대로
+    func testPlanBatchAddRecordsCoverExactlyTheLeaveDays() {
+        let holidays = HolidayService().getHolidays(for: 2026, country: .korea).map(\.date)
+        let plan = LeavePlanner.optimalPlan(year: 2026, availableLeaveDays: 10, holidays: holidays, calendar: cal)
+        XCTAssertFalse(plan.breaks.isEmpty)
+        let records = plan.breaks.flatMap { $0.plannedRecords(calendar: cal) }
+
+        var recorded: [Date] = []
+        for r in records {
+            XCTAssertEqual(r.status, .planned)
+            XCTAssertEqual(r.type, .annual)
+            XCTAssertTrue(r.isRecommended)
+            var day = cal.startOfDay(for: r.startDate)
+            while day <= cal.startOfDay(for: r.endDate) {
+                recorded.append(day)
+                day = cal.date(byAdding: .day, value: 1, to: day)!
+            }
+        }
+        let planned = plan.breaks.flatMap(\.leaveDates).map { cal.startOfDay(for: $0) }
+        XCTAssertEqual(recorded.sorted(), planned.sorted(), "주말 · 공휴일이 휴가로 잡히거나 연차 날이 빠졌다")
+        XCTAssertEqual(recorded.count, plan.leaveDaysUsed)
+    }
+
+    /// 주말을 사이에 둔 연차(금 · 월)는 주말을 삼키지 않게 두 기록으로 나뉜다
+    func testPlanBatchAddSplitsAroundDaysOff() {
+        let brk = LeaveBreak(startDate: d(2026, 3, 6), endDate: d(2026, 3, 9),
+                             leaveDates: [d(2026, 3, 9), d(2026, 3, 6)], totalDays: 4, holidaysIncluded: [])
+        let records = brk.plannedRecords(calendar: cal)
+        XCTAssertEqual(records.map { cal.component(.day, from: $0.startDate) }, [6, 9])
+        XCTAssertEqual(records.map { cal.component(.day, from: $0.endDate) }, [6, 9])
+    }
+
     /// 후보 연휴가 하나도 없으면 예전엔 knapsack 의 `1...0` 에서 죽었다
     func testNoCandidatesReturnsEmptyPlan() {
         // 이탈리아 2026: 남은 평일을 전부 휴가로 막아 후보가 남지 않게 한다
