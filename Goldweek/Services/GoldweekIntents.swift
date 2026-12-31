@@ -154,7 +154,6 @@ enum GoldweekIntentError: Error, CustomLocalizedStringResourceConvertible {
     case noProfile
     case noPlan
     case noHoliday
-    case nextYearLocked
     case notEnoughLeave(String)
     case dayOff
 
@@ -166,8 +165,6 @@ enum GoldweekIntentError: Error, CustomLocalizedStringResourceConvertible {
             LocalizedStringResource("남은 연차로 잡을 수 있는 연휴를 찾지 못했어요.", comment: "Siri: no holiday plan found")
         case .noHoliday:
             LocalizedStringResource("다가오는 공휴일을 찾지 못했어요.", comment: "Siri: no upcoming holiday")
-        case .nextYearLocked:
-            LocalizedStringResource("내년 연휴 추천은 유료 버전에서 볼 수 있어요.", comment: "Siri: next-year recommendations need the paid version")
         case .notEnoughLeave(let days):
             LocalizedStringResource("연차가 \(days)일밖에 남지 않아 기록하지 못했어요.", comment: "Siri: not enough leave to log. Argument is the remaining days")
         case .dayOff:
@@ -239,6 +236,7 @@ struct NextHolidayIntent: AppIntent {
 }
 
 /// "다음 연휴에 연차 며칠 쓰면 며칠 쉬어?" — 홈 화면 첫 추천과 같은 계산(`nextHolidayPlan`).
+/// 홈 · 캘린더처럼 가장 가까운 연휴가 내년 것이어도 무료로 알려 준다.
 /// 돌려주는 값은 연휴 첫날이라, 단축어에서 캘린더 일정 만들기로 바로 넘길 수 있다.
 struct NextBreakPlanIntent: AppIntent {
     static let title = LocalizedStringResource("다음 연휴 계획", comment: "Siri: how much leave to take for the next long break")
@@ -268,12 +266,6 @@ struct NextBreakPlanIntent: AppIntent {
         guard let plan = RecommendationEngine().nextHolidayPlan(
             for: profile, remainingLeave: GoldweekLeaves.remaining(records, profile), from: start) else {
             throw GoldweekIntentError.noPlan
-        }
-        // 추천 화면에서 내년 추천은 유료다 — Siri 도 같은 선을 지킨다
-        let calendar = Calendar.app
-        if !ProManager.shared.isPro,
-           calendar.component(.year, from: plan.startDate) > calendar.component(.year, from: .now) {
-            throw GoldweekIntentError.nextYearLocked
         }
         let leave = GoldweekLeaves.days(plan.requiredLeaveDays)
         let range = "\(plan.startDate.formatted(.dateTime.month().day())) ~ \(plan.endDate.formatted(.dateTime.month().day()))"
