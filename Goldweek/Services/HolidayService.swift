@@ -146,6 +146,17 @@ class HolidayService {
         return result
     }
 
+    /// 오늘부터의 공휴일 — 올해 것이 끝나면 내년 것이 이어진다 (12월 26일에도 신정이 보이게)
+    func upcomingHolidays(from date: Date = Date(), country: Country,
+                          customHolidays: [CustomHoliday] = [], hiddenDates: Set<String> = []) -> [Holiday] {
+        let today = calendar.startOfDay(for: date)
+        let year = calendar.component(.year, from: today)
+        return [year, year + 1]
+            .flatMap { getHolidays(for: $0, country: country, customHolidays: customHolidays, hiddenDates: hiddenDates) }
+            .filter { calendar.startOfDay(for: $0.date) >= today }
+            .sorted { $0.date < $1.date }
+    }
+
     /// 나라마다의 표와 셈은 여러 앱이 함께 쓰는 `LeeoHolidays` 에 있다. 날짜를 고치려면 그쪽을 고친다.
     private static func publicHolidays(for year: Int, country: Country, region: String?, calendar: Calendar) -> [Holiday] {
         guard let country = country.shared else { return [] }   // 직접 입력 — 전부 사용자가 넣는다

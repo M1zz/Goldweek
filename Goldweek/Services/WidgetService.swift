@@ -32,34 +32,15 @@ class WidgetService {
             return
         }
 
-        // 기본 연차 정보 (현재 회계연도 기준 — LeaveStatusCard/SettingsView와 동일 계산)
-        let cal = Calendar.app
+        // 올해 숫자와, 해가 바뀌는 날부터 쓸 새해 숫자 — 앱을 열지 않아도 위젯이 그날 새해 연차로 넘어간다
         let now = Date()
-        let sm = profile.yearStart
-        let startYear = LeaveUsageCalculator.fiscalYear(for: now, startMonth: sm, calendar: cal)
-        let annualYearStart = LeaveUsageCalculator.fiscalYearStart(year: startYear, startMonth: sm, calendar: cal)
-        let annualYearEnd = LeaveUsageCalculator.fiscalYearEnd(year: startYear, startMonth: sm, calendar: cal)
-
-        // 지난해에서 넘어온 연차도 올해 총량에 든다 (이월 설정이 켜져 있을 때)
-        let total = profile.totalAnnualLeave + LeaveUsageCalculator.carryOverUsable(
-            year: startYear, on: now, records: leaveRecords, annualGrant: profile.totalAnnualLeave, startMonth: sm)
-        let used = leaveRecords
-            .filter { $0.startDate >= annualYearStart && $0.startDate <= annualYearEnd }
-            .filter { ($0.status == .used || $0.status == .planned) && $0.type.deductsFromAnnual }
-            .reduce(0.0) { $0 + $1.effectiveLeaveDays }
-        let remaining = max(0, total - used)
-
-        defaults.set(remaining, forKey: "remainingLeave")
-        defaults.set(total, forKey: "totalLeave")
-        defaults.set(used, forKey: "usedLeave")
-        logDebug("연차 정보 저장 - 잔여: \(remaining), 총: \(total), 사용: \(used)", category: .widget)
-
-        // 보너스 연차
-        let activeBonusLeave = bonusLeaves
-            .filter { !$0.isUsed }
-            .reduce(0.0) { $0 + $1.days }
-        defaults.set(activeBonusLeave, forKey: "bonusLeave")
-        logDebug("보너스 연차 저장: \(activeBonusLeave)일", category: .widget)
+        let numbers = Self.numbers(on: now, profile: profile, bonusLeaves: bonusLeaves, leaveRecords: leaveRecords)
+        let nextStart = Self.nextYearStart(after: now, yearStart: profile.yearStart)
+        let nextNumbers = Self.numbers(on: nextStart, profile: profile, bonusLeaves: bonusLeaves, leaveRecords: leaveRecords)
+        for (key, value) in numbers { defaults.set(value, forKey: key) }
+        defaults.set(nextNumbers.merging(["start": nextStart.timeIntervalSince1970]) { a, _ in a }, forKey: "nextYear")
+        let remaining = numbers["remainingLeave"] ?? 0
+        logDebug("연차 정보 저장: \(numbers)", category: .widget)
 
         // 사용자 이름
         defaults.set(profile.name, forKey: "userName")
@@ -106,20 +87,10 @@ class WidgetService {
             logDebug("다가오는 휴가 없음", category: .widget)
         }
 
-        // 연차 소진 속도 계산
-        let burnRateData = calculateBurnRate(
-            yearStart: profile.yearStart,
-            totalLeave: total,
-            usedLeave: used
-        )
-        defaults.set(burnRateData.elapsedRatio, forKey: "elapsedRatio")
-        defaults.set(burnRateData.idealUsedRatio, forKey: "idealUsedRatio")
-        defaults.set(burnRateData.actualUsedRatio, forKey: "actualUsedRatio")
-        defaults.set(burnRateData.burnRate, forKey: "burnRate")
-        defaults.set(burnRateData.remainingDays, forKey: "remainingDaysUntilReset")
+        // 갱신까지 남은 날은 위젯이 그날 기준으로 다시 센다
+        defaults.set(calendar.dateComponents([.day], from: today, to: nextStart).day ?? 0, forKey: "remainingDaysUntilReset")
         defaults.set(profile.yearStartMonth, forKey: "yearStartMonth")
         defaults.set(profile.yearStartDay, forKey: "yearStartDay")
-        logDebug("소진 속도 저장 - 경과: \(burnRateData.elapsedRatio), 실제: \(burnRateData.actualUsedRatio), 속도: \(burnRateData.burnRate)", category: .widget)
 
         // 즉시 디스크에 동기화
         defaults.synchronize()
@@ -131,46 +102,41 @@ class WidgetService {
         logInfo("위젯 타임라인 리로드 요청 완료 - 잔여: \(remaining)일", category: .widget)
     }
 
-    /// 연차 소진 속도 계산
-    private func calculateBurnRate(
-        yearStart: YearStart,
-        totalLeave: Double,
-        usedLeave: Double
-    ) -> (elapsedRatio: Double, idealUsedRatio: Double, actualUsedRatio: Double, burnRate: Double, remainingDays: Int) {
+    /// 그 날 다음에 연차가 새로 생기는 날
+    static func nextYearStart(after date: Date, yearStart: YearStart) -> Date {
+        LeaveUsageCalculator.fiscalYearStart(
+            year: LeaveUsageCalculator.fiscalYear(for: date, startMonth: yearStart) + 1, startMonth: yearStart)
+    }
+
+    /// 그 날 위젯에 보일 연차 숫자 (키는 위젯이 읽는 이름) — 현황 카드와 같은 계산기를 쓴다
+    static func numbers(on date: Date, profile: UserProfile, bonusLeaves: [BonusLeave],
+                        leaveRecords: [LeaveRecord]) -> [String: Double] {
         let calendar = Calendar.app
-        let now = Date()
-
-        // 연차 시작일 · 다음 시작일 (기준일 — 월 중간일 수 있다)
-        let fiscalYear = LeaveUsageCalculator.fiscalYear(for: now, startMonth: yearStart, calendar: calendar)
-        let yearStartDate = LeaveUsageCalculator.fiscalYearStart(year: fiscalYear, startMonth: yearStart, calendar: calendar)
-        let yearEndDate = LeaveUsageCalculator.fiscalYearStart(year: fiscalYear + 1, startMonth: yearStart, calendar: calendar)
-
-        // 전체 기간 (일)
-        let totalDays = calendar.dateComponents([.day], from: yearStartDate, to: yearEndDate).day ?? 365
-
-        // 경과 기간 (일)
-        let elapsedDays = calendar.dateComponents([.day], from: yearStartDate, to: now).day ?? 0
-
-        // 남은 기간 (일)
-        let remainingDays = max(0, totalDays - elapsedDays)
-
-        // 경과 비율 (0~1)
-        let elapsedRatio = min(1.0, max(0, Double(elapsedDays) / Double(totalDays)))
-
-        // 이상적인 사용 비율 = 경과 비율
-        let idealUsedRatio = elapsedRatio
-
-        // 실제 사용 비율
-        let actualUsedRatio = totalLeave > 0 ? usedLeave / totalLeave : 0
+        let yearStart = profile.yearStart
+        let year = LeaveUsageCalculator.fiscalYear(for: date, startMonth: yearStart)
+        let grant = profile.userType == .employee
+            ? LeaveUsageCalculator.grant(year: year, fallback: profile.totalAnnualLeave, startMonth: yearStart)
+            : profile.totalAnnualLeave
+        let usage = LeaveUsageCalculator.summary(records: leaveRecords, bonuses: bonusLeaves, year: year,
+                                                 startMonth: yearStart, annualGrant: grant, asOf: date)
+        let total = usage.total(annualGrant: grant, includingBonus: false)
 
         // 소진 속도 (1.0 = 적정, <1.0 = 느림, >1.0 = 빠름)
-        let burnRate: Double
-        if idealUsedRatio > 0 {
-            burnRate = actualUsedRatio / idealUsedRatio
-        } else {
-            burnRate = actualUsedRatio > 0 ? 2.0 : 1.0
-        }
+        let start = LeaveUsageCalculator.fiscalYearStart(year: year, startMonth: yearStart)
+        let end = nextYearStart(after: date, yearStart: yearStart)
+        let totalDays = calendar.dateComponents([.day], from: start, to: end).day ?? 365
+        let elapsedDays = calendar.dateComponents([.day], from: start, to: date).day ?? 0
+        let elapsedRatio = min(1.0, max(0, Double(elapsedDays) / Double(totalDays)))
+        let actualUsedRatio = total > 0 ? usage.annualCommitted / total : 0
+        let burnRate = elapsedRatio > 0 ? actualUsedRatio / elapsedRatio : (actualUsedRatio > 0 ? 2.0 : 1.0)
 
-        return (elapsedRatio, idealUsedRatio, actualUsedRatio, burnRate, remainingDays)
+        return ["remainingLeave": usage.remaining(annualGrant: grant, includingBonus: false),
+                "totalLeave": total,
+                "usedLeave": usage.annualCommitted,
+                "bonusLeave": usage.remainingBonus,
+                "elapsedRatio": elapsedRatio,
+                "idealUsedRatio": elapsedRatio,
+                "actualUsedRatio": actualUsedRatio,
+                "burnRate": burnRate]
     }
 }

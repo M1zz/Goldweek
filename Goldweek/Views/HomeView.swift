@@ -134,35 +134,26 @@ struct HomeView: View {
         return nil
     }
 
-    var upcomingLeaves: [LeaveRecord] {
-        let calendar = Calendar.app
-        let currentYear = calendar.component(.year, from: Date())
-        let today = calendar.startOfDay(for: Date())
+    var upcomingLeaves: [LeaveRecord] { Self.upcomingLeaves(in: leaveRecords) }
 
-        return leaveRecords.filter { record in
-            let recordYear = calendar.component(.year, from: record.startDate)
-            return recordYear == currentYear &&
-                   record.startDate >= today &&
-                   record.status == .planned
-        }
-        .sorted { $0.startDate < $1.startDate }
+    /// 오늘부터 잡아 둔 휴가. 해로 자르지 않는다 — 12월에 잡아 둔 1월 휴가도 다가오는 휴가다.
+    static func upcomingLeaves(in records: [LeaveRecord], from now: Date = Date()) -> [LeaveRecord] {
+        let today = Calendar.app.startOfDay(for: now)
+        return records
+            .filter { $0.startDate >= today && $0.status == .planned }
+            .sorted { $0.startDate < $1.startDate }
     }
 
     /// 카드에 띄울 공휴일 개수 — 남은 공휴일을 다 늘어놓으면 내 휴가가 그 사이에 묻힌다.
     /// 주인공은 내가 등록한 휴가이고, 공휴일은 "곧 뭐가 있나" 정도의 곁눈질이면 충분하다.
     private static let upcomingHolidayLimit = 3
 
-    /// 올해 남은 공휴일 중 가까운 몇 개 — **붙어 있는 날은 한 줄로 묶는다**(추석 3일이 세 줄로 늘어나지 않게).
+    /// 앞으로의 공휴일 중 가까운 몇 개 (연말엔 내년 것까지) — **붙어 있는 날은 한 줄로 묶는다**(추석 3일이 세 줄로 늘어나지 않게).
     /// 숨긴 공휴일(설정 > 공휴일 관리)은 캘린더와 마찬가지로 여기서도 빠진다.
     private var upcomingHolidayBlocks: [UpcomingItem] {
         let calendar = Calendar.app
-        let today = calendar.startOfDay(for: Date())
-        let year = calendar.component(.year, from: today)
-        let holidays = holidayService.getHolidays(for: year, country: profile.country,
-                                                  customHolidays: customHolidays,
-                                                  hiddenDates: hiddenDates)
-            .filter { calendar.startOfDay(for: $0.date) >= today }
-            .sorted { $0.date < $1.date }
+        let holidays = holidayService.upcomingHolidays(country: profile.country, customHolidays: customHolidays,
+                                                       hiddenDates: hiddenDates)
 
         var blocks: [UpcomingItem] = []
         var run: [Holiday] = []

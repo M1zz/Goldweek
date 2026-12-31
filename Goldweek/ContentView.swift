@@ -52,6 +52,18 @@ struct ContentView: View {
     /// 만족 순간에 띄우는 만족도 프롬프트 (추천 등록·플랜 등록·휴가 복귀)
     @State private var reviewMoments = ReviewMoments.shared
 
+    /// 지금 화면을 만든 때. 앱이 떠 있는 채 해가 바뀌면 달력은 지난 12월에, 현황은 지난해 연차에 머문다 —
+    /// 돌아왔을 때 해가 달라졌으면 화면을 새로 만든다.
+    @State private var screenBuiltAt = Date()
+
+    /// 두 때 사이에 달력의 해나 연차의 해가 바뀌었는지 (기준일이 1월 1일이 아니면 둘은 다른 날 바뀐다)
+    static func crossedYear(from: Date, to: Date, yearStart: YearStart) -> Bool {
+        let calendar = Calendar.app
+        return calendar.component(.year, from: from) != calendar.component(.year, from: to)
+            || LeaveUsageCalculator.fiscalYear(for: from, startMonth: yearStart)
+                != LeaveUsageCalculator.fiscalYear(for: to, startMonth: yearStart)
+    }
+
     var currentProfile: UserProfile? {
         profiles.first
     }
@@ -61,6 +73,7 @@ struct ContentView: View {
         Group {
             if let profile = currentProfile {
                 MainTabView(profile: profile)
+                    .id(screenBuiltAt)
                     // 유료가 되면 콘페티로 축하, 이미 유료 · 무료 사용자에게도 한 번은 감사 (LeeoKit).
                     // 온보딩이 끝난 뒤의 화면에 붙인다 — 온보딩 위에 '반가워요' 가 겹치지 않게.
                     .leeoCelebrations(appName: GoldweekSpec.displayName)
@@ -146,6 +159,9 @@ struct ContentView: View {
                     }
                     .onChange(of: scenePhase) { _, newPhase in
                         if newPhase == .active {
+                            if Self.crossedYear(from: screenBuiltAt, to: Date(), yearStart: profile.yearStart) {
+                                screenBuiltAt = Date()
+                            }
                             LeaveManager.updatePastLeaves(records: leaveRecords, modelContext: modelContext)
                             // 쌓이는 연차: 해가 바뀌면 총 연차(그 해 끝까지 쌓일 양)를 새 해에 맞춘다
                             LeaveUsageCalculator.syncAccrualTotal(profile)

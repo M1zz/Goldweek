@@ -224,12 +224,7 @@ struct NextHolidayIntent: AppIntent {
         let country = (try? container.mainContext.fetch(FetchDescriptor<UserProfile>()).first)?.country ?? .korea
         let calendar = Calendar.app
         let today = calendar.startOfDay(for: .now)
-        let year = calendar.component(.year, from: today)
-        let service = HolidayService()
-        let upcoming = (service.getHolidays(for: year, country: country) + service.getHolidays(for: year + 1, country: country))
-            .filter { $0.date >= today }
-            .sorted { $0.date < $1.date }
-        guard let next = upcoming.first else {
+        guard let next = HolidayService().upcomingHolidays(from: today, country: country).first else {
             throw GoldweekIntentError.noHoliday
         }
         let days = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: next.date)).day ?? 0

@@ -45,7 +45,7 @@ class RecommendationEngine {
         let year = calendar.component(.year, from: start)
         for target in [year, year + 1] {
             let recs = generateRecommendations(for: profile, remainingLeave: remainingLeave, year: target,
-                                               country: profile.country)
+                                               country: profile.country, now: start)
             let holidays = DayOffCalendar.shared.holidays(for: target, country: profile.country)
             let plan = Self.holidayPlans(recs, holidays: holidays, calendar: calendar)
                 .filter { $0.startDate >= start }
@@ -53,6 +53,23 @@ class RecommendationEngine {
             if let plan { return plan }
         }
         return nil
+    }
+
+    /// 캘린더에 띄울 추천 — 보고 있는 해의 것. 12월에 올해 것이 다 지났으면 내년 것을 보인다.
+    /// - Parameter leave: 그 해에 쓸 수 있는 연차 (내년 추천은 내년 연차로 센다)
+    func calendarPlans(for profile: UserProfile, year: Int, from now: Date = Date(),
+                       existingLeaveDates: [Date] = [], leave: (Int) -> Double) -> [LeaveRecommendation] {
+        let today = calendar.startOfDay(for: now)
+        func plans(in target: Int) -> [LeaveRecommendation] {
+            let recs = generateRecommendations(for: profile, remainingLeave: leave(target), year: target,
+                                               country: profile.country, existingLeaveDates: existingLeaveDates, now: now)
+            return Self.holidayPlans(recs, holidays: DayOffCalendar.shared.holidays(for: target, country: profile.country),
+                                     calendar: calendar)
+        }
+        let current = plans(in: year)
+        let isYearEnd = calendar.component(.year, from: today) == year && calendar.component(.month, from: today) == 12
+        guard isYearEnd, !current.contains(where: { $0.startDate >= today }) else { return current }
+        return plans(in: year + 1)
     }
 
     // MARK: - 추천 생성
@@ -63,7 +80,8 @@ class RecommendationEngine {
         year: Int,
         country: Country? = nil,
         includePast: Bool = false,  // true면 현재 날짜 이전 황금연휴도 함께 노출 (한 해 전체 보기)
-        existingLeaveDates: [Date] = []  // 번아웃 텀 고려용 — 이미 잡힌 휴가/휴식일
+        existingLeaveDates: [Date] = [],  // 번아웃 텀 고려용 — 이미 잡힌 휴가/휴식일
+        now: Date = Date()  // 이 뒤의 것만 남긴다 — 날짜를 넣어 시험하려고 받는다
     ) -> [LeaveRecommendation] {
         let targetCountry = country ?? profile.country
         self.country = targetCountry
@@ -74,7 +92,7 @@ class RecommendationEngine {
 
         // 캐시 키 생성 — includePast·기존휴가도 키에 포함 (변경 시 캐시 무효화)
         let leaveKey = "\(existingLeaveDates.count):\(existingLeaveDates.map { Int($0.timeIntervalSince1970 / 86400) }.max() ?? 0)"
-        let newCacheKey = "\(year)-\(remainingLeave)-\(profile.preferredDurationRaw)-\(profile.preferredSeasonsRaw)-\(profile.preferLongWeekend)-\(profile.preferConsecutive)-\(profile.avoidPeakSeason)-\(targetCountry.rawValue)-past:\(includePast)-leave:\(leaveKey)-dayoff:\(DayOffCalendar.shared.fingerprint.hashValue)"
+        let newCacheKey = "\(year)-\(remainingLeave)-\(profile.preferredDurationRaw)-\(profile.preferredSeasonsRaw)-\(profile.preferLongWeekend)-\(profile.preferConsecutive)-\(profile.avoidPeakSeason)-\(targetCountry.rawValue)-past:\(includePast)-day:\(calendar.startOfDay(for: now).timeIntervalSince1970)-leave:\(leaveKey)-dayoff:\(DayOffCalendar.shared.fingerprint.hashValue)"
 
         // 캐시 유효성 확인
         if let timestamp = cacheTimestamp,
@@ -185,8 +203,7 @@ class RecommendationEngine {
 
         // 7. 현재 날짜 이후만 (includePast가 false일 때) — true면 한 해 전체 노출
         if !includePast {
-            let today = Date()
-            scoredRecommendations = scoredRecommendations.filter { $0.startDate > today }
+            scoredRecommendations = scoredRecommendations.filter { $0.startDate > now }
         }
 
         // 8. 성수기 회피 필터링 (선호도 설정 반영)

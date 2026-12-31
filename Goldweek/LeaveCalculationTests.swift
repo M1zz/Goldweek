@@ -3084,3 +3084,151 @@ final class LeavePlannerFuzzTests: XCTestCase {
         }
     }
 }
+
+// MARK: - 해가 바뀌는 순간 (2026-12-31 → 2027-01-02)
+
+final class NewYearTests: XCTestCase {
+    private let cal = Calendar.app
+    private func d(_ y: Int, _ m: Int, _ day: Int, _ hour: Int = 0) -> Date {
+        cal.date(from: DateComponents(year: y, month: m, day: day, hour: hour))!
+    }
+    private var eve: Date { d(2026, 12, 31, 10) }
+    private var newYear: Date { d(2027, 1, 1, 10) }
+    private var second: Date { d(2027, 1, 2, 10) }
+
+    override func setUp() {
+        LeaveUsageCalculator.carryOverMaxDays = 0
+        LeaveUsageCalculator.carryOverExpiryMonths = 0
+        DayOffCalendar.shared.update(country: .korea, customHolidays: [], hiddenDates: [], breaks: [])
+    }
+
+    override func tearDown() { setUp() }
+
+    /// 2026년에 이틀, 2027년 1월 11~12일에 이틀(예정)
+    private var records: [LeaveRecord] {
+        [LeaveRecord(startDate: d(2026, 11, 2), endDate: d(2026, 11, 3), status: .used),
+         LeaveRecord(startDate: d(2027, 1, 11), endDate: d(2027, 1, 12), status: .planned)]
+    }
+
+    private func profile(startMonth: Int = 1, day: Int = 1, country: Country = .korea) -> UserProfile {
+        let p = UserProfile(name: "", yearStartMonth: startMonth, totalAnnualLeave: 15)
+        p.yearStartDay = day
+        p.country = country
+        return p
+    }
+
+    // 1. 공휴일
+
+    func testEveryCountryHas2027HolidaysAndUpcomingOnNewYear() {
+        let service = HolidayService()
+        for country in Country.allCases where country != .custom {
+            XCTAssertTrue(service.isHolidayDataReliable(for: 2027, country: country), "\(country) 2027 표가 없다")
+            let holidays = service.getHolidays(for: 2027, country: country)
+            XCTAssertGreaterThanOrEqual(holidays.count, 5, "\(country)")
+            XCTAssertTrue(holidays.allSatisfy { cal.component(.year, from: $0.date) == 2027 }, "\(country)")
+            for now in [eve, newYear, second] {
+                let next = service.upcomingHolidays(from: now, country: country).first
+                XCTAssertNotNil(next, "\(country) \(now)")
+                if let next { XCTAssertGreaterThanOrEqual(next.date, cal.startOfDay(for: now)) }
+            }
+        }
+        XCTAssertEqual(service.upcomingHolidays(from: eve, country: .korea).first?.date, d(2027, 1, 1))
+    }
+
+    /// 연말 현황 카드 — 내년에 잡아 둔 휴가도 다가오는 휴가다
+    func testUpcomingLeavesCrossTheYear() {
+        XCTAssertEqual(HomeView.upcomingLeaves(in: records, from: eve).map(\.startDate), [d(2027, 1, 11)])
+        XCTAssertEqual(HomeView.upcomingLeaves(in: records, from: second).map(\.startDate), [d(2027, 1, 11)])
+    }
+
+    // 2 · 3. 연차와 회계연도
+
+    func testAnnualLeaveSplitsByYearAndKeepsHistory() {
+        func used(_ now: Date, start: YearStart) -> [Double] {
+            let s = LeaveUsageCalculator.currentSummary(records: records, startMonth: start, annualGrant: 15, asOf: now)
+            return [s.annualUsed, s.annualPlanned, s.remaining(annualGrant: 15, includingBonus: false)]
+        }
+        XCTAssertEqual(used(eve, start: 1), [2, 0, 13])
+        XCTAssertEqual(used(newYear, start: 1), [0, 2, 13])
+        XCTAssertEqual(used(second, start: 1), [0, 2, 13])
+        // 4월 1일 · 3월 21일 시작이면 1월 1일에 아무것도 바뀌지 않는다
+        for start in [YearStart(month: 4), YearStart(month: 3, day: 21)] {
+            for now in [eve, newYear, second] { XCTAssertEqual(used(now, start: start), [2, 2, 11]) }
+        }
+        // 지난해 내역은 해가 바뀐 뒤에도 그대로
+        XCTAssertEqual(LeaveUsageCalculator.summary(records: records, year: 2026, startMonth: 1, asOf: second).annualUsed, 2)
+    }
+
+    func testCarryOverStartsOnNewYearsDay() {
+        LeaveUsageCalculator.carryOverMaxDays = 5
+        func carry(_ now: Date) -> Double {
+            LeaveUsageCalculator.currentSummary(records: records, startMonth: 1, annualGrant: 15, asOf: now).carryOver
+        }
+        XCTAssertEqual(carry(eve), 0)
+        XCTAssertEqual(carry(newYear), 5)
+        XCTAssertEqual(carry(second), 5)
+    }
+
+    /// 만료일이 내년인 보너스는 1월 1일에 사라지지 않고, 쓰고 남은 만큼 넘어온다. 만료일이 없으면 연말까지다.
+    func testBonusWithLaterExpirySurvivesNewYear() {
+        let bonus = BonusLeave(days: 3, type: .compensatory, grantedDate: d(2026, 12, 1), expirationDate: d(2027, 3, 1))
+        let yearEndOnly = BonusLeave(days: 1, type: .compensatory, grantedDate: d(2026, 12, 1))
+        let used = LeaveRecord(startDate: d(2026, 12, 14), endDate: d(2026, 12, 14), type: .special, status: .used,
+                               bonusLeaveId: bonus.id)
+        bonus.usedDays = 1
+        func summary(_ now: Date) -> LeaveUsageCalculator.Summary {
+            LeaveUsageCalculator.currentSummary(records: [used], bonuses: [bonus, yearEndOnly], startMonth: 1, asOf: now)
+        }
+        XCTAssertEqual(summary(eve).remainingBonus, 3)
+        for now in [newYear, second] {
+            let s = summary(now)
+            XCTAssertEqual([s.grantedBonus, s.usedBonus, s.remainingBonus], [2, 0, 2])
+        }
+        XCTAssertEqual(summary(d(2027, 3, 2)).remainingBonus, 0, "만료 뒤에는 없다")
+        XCTAssertEqual(summary(d(2028, 1, 1)).grantedBonus, 0)
+    }
+
+    // 4. 위젯 · 화면
+
+    /// 앱을 열지 않아도 위젯이 새해 숫자로 넘어가도록 미리 적는 값
+    func testWidgetNumbersForNextYear() {
+        let p = profile()
+        XCTAssertEqual(WidgetService.nextYearStart(after: eve, yearStart: p.yearStart), d(2027, 1, 1))
+        XCTAssertEqual(WidgetService.numbers(on: eve, profile: p, bonusLeaves: [], leaveRecords: records)["usedLeave"], 2)
+        let oneDay = [records[0], LeaveRecord(startDate: d(2027, 1, 11), endDate: d(2027, 1, 11), status: .planned)]
+        let next = WidgetService.numbers(on: d(2027, 1, 1), profile: p, bonusLeaves: [], leaveRecords: oneDay)
+        XCTAssertEqual(next["remainingLeave"], 14)
+        XCTAssertEqual(next["totalLeave"], 15)
+        XCTAssertEqual(WidgetService.nextYearStart(after: eve, yearStart: YearStart(month: 3, day: 21)), d(2027, 3, 21))
+    }
+
+    func testScreenIsRebuiltOnlyWhenAYearTurns() {
+        XCTAssertTrue(ContentView.crossedYear(from: eve, to: newYear, yearStart: 1))
+        XCTAssertFalse(ContentView.crossedYear(from: newYear, to: second, yearStart: 1))
+        XCTAssertTrue(ContentView.crossedYear(from: d(2027, 3, 20), to: d(2027, 3, 21), yearStart: YearStart(month: 3, day: 21)))
+    }
+
+    // 5. 추천
+
+    func testCalendarShowsNextYearPlansAtYearEnd() {
+        for country in [Country.korea, .usa, .japan, .germany] {
+            DayOffCalendar.shared.update(country: country, customHolidays: [], hiddenDates: [], breaks: [])
+            let p = profile(country: country)
+            for (now, year) in [(eve, 2026), (newYear, 2027), (second, 2027)] {
+                var asked: [Int] = []
+                let plans = RecommendationEngine().calendarPlans(for: p, year: year, from: now) { asked.append($0); return 15 }
+                let upcoming = plans.filter { $0.startDate >= cal.startOfDay(for: now) }
+                XCTAssertFalse(upcoming.isEmpty, "\(country) \(now)")
+                XCTAssertTrue(upcoming.allSatisfy { cal.component(.year, from: $0.startDate) == 2027 })
+                XCTAssertEqual(asked.last, 2027, "내년 추천은 내년 연차로 센다")
+            }
+            XCTAssertNotNil(RecommendationEngine().nextHolidayPlan(for: p, remainingLeave: 15, from: eve))
+        }
+    }
+
+    /// 12월이 아니면 연차를 다 썼어도 내년 추천을 들이밀지 않는다
+    func testNoNextYearPlansBeforeDecember() {
+        let plans = RecommendationEngine().calendarPlans(for: profile(), year: 2026, from: d(2026, 9, 1)) { $0 == 2026 ? 0 : 15 }
+        XCTAssertTrue(plans.allSatisfy { cal.component(.year, from: $0.startDate) == 2026 })
+    }
+}
