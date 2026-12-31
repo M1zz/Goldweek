@@ -64,9 +64,14 @@ struct LeaveWidgetData {
         let hasData = defaults.object(forKey: "totalLeave") != nil
         guard hasData else { return .placeholder }
 
-        let remaining  = defaults.double(forKey: "remainingLeave")
-        let total      = defaults.double(forKey: "totalLeave")
-        let bonus      = defaults.double(forKey: "bonusLeave")
+        // 연차가 새로 생기는 날부터는 앱이 미리 적어 둔 새해 숫자를 쓴다 — 앱을 안 열어도 지난해 연차에 머물지 않게
+        let nextYear = (defaults.dictionary(forKey: "nextYear") as? [String: Double])
+            .flatMap { $0["start"].map { date.timeIntervalSince1970 >= $0 } == true ? $0 : nil }
+        func number(_ key: String) -> Double { nextYear?[key] ?? defaults.double(forKey: key) }
+
+        let remaining  = number("remainingLeave")
+        let total      = number("totalLeave")
+        let bonus      = number("bonusLeave")
         let percentage = total > 0 ? remaining / total : 0
         var nextDate   = defaults.object(forKey: "nextLeaveDate") as? Date
         var nextType   = defaults.string(forKey: "nextLeaveType")
@@ -106,9 +111,9 @@ struct LeaveWidgetData {
         }
         let userName   = defaults.string(forKey: "userName") ?? ""
 
-        let elapsedRatio    = defaults.double(forKey: "elapsedRatio")
-        let actualUsedRatio = defaults.double(forKey: "actualUsedRatio")
-        let burnRate        = defaults.double(forKey: "burnRate")
+        let elapsedRatio    = number("elapsedRatio")
+        let actualUsedRatio = number("actualUsedRatio")
+        let burnRate        = number("burnRate")
         var remainingDays   = defaults.integer(forKey: "remainingDaysUntilReset")
         // 갱신까지 남은 날도 그 날 기준으로 — 연차 시작 월이 저장돼 있으면 다시 센다
         // 기준일이 월 중간일 수 있다 (입사일 기준 — 3월 21일). 예전 앱은 일을 안 남겨 1일로 본다.

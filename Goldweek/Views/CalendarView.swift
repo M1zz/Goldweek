@@ -82,9 +82,11 @@ struct CalendarView: View {
                                             annualGrant: profile.totalAnnualLeave)
     }
     /// 보고 있는 달이 내년(다음 연차 해)이면 내년 연차로 추천한다 — 해가 바뀌기 전에도 미리 계획할 수 있게
-    private var availableLeave: Double {
+    private var availableLeave: Double { availableLeave(viewing: currentMonth) }
+
+    private func availableLeave(viewing date: Date) -> Double {
         let cal = Calendar.app
-        let viewing = LeaveUsageCalculator.fiscalYear(for: currentMonth, startMonth: profile.yearStart, calendar: cal)
+        let viewing = LeaveUsageCalculator.fiscalYear(for: date, startMonth: profile.yearStart, calendar: cal)
         let now = LeaveUsageCalculator.fiscalYear(for: Date(), startMonth: profile.yearStart, calendar: cal)
         guard viewing > now else { return usage.remaining(annualGrant: profile.totalAnnualLeave, includingBonus: true) }
         let start = LeaveUsageCalculator.fiscalYearStart(year: viewing, startMonth: profile.yearStart, calendar: cal)
@@ -201,15 +203,13 @@ struct CalendarView: View {
 
     /// 추천 탭과 동일한 엔진으로 추천을 만들고, 공휴일이 포함되고 연차가 필요한 일정만 남긴다.
     private func computeRecommendations(year: Int) {
-        let recs = recommendationEngine.generateRecommendations(
-            for: profile,
-            remainingLeave: availableLeave,
-            year: year,
-            country: profile.country,
-            includePast: false,
-            existingLeaveDates: existingLeaveDates
-        )
-        recommendations = RecommendationEngine.holidayPlans(recs, holidays: holidays, calendar: calendar)
+        recommendations = recommendationEngine.calendarPlans(for: profile, year: year,
+                                                             existingLeaveDates: existingLeaveDates) { target in
+            // 보고 있는 해는 보고 있는 달 기준, 연말에 이어 보이는 내년은 내년 1월 기준
+            guard target != year, let january = calendar.date(from: DateComponents(year: target, month: 1, day: 1))
+            else { return availableLeave }
+            return availableLeave(viewing: january)
+        }
     }
 
     /// 휴가 삭제 — 휴가 사용 내역과 같은 규칙을 쓴다.

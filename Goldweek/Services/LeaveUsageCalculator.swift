@@ -178,6 +178,16 @@ enum LeaveUsageCalculator {
         let start = fiscalYearStart(year: year, startMonth: startMonth, calendar: calendar)
         let end = fiscalYearEnd(year: year, startMonth: startMonth, calendar: calendar)
         let scopedBonuses = bonuses.filter { $0.grantedDate >= start && $0.grantedDate <= end }
+        // 지난해에 받았어도 만료일이 이 해 안이나 뒤면 해가 바뀌어도 쓸 수 있다 — 지난해에 쓰고 남은 만큼만 넘어온다.
+        // (만료일을 안 정한 보너스는 화면에서 약속한 대로 연말까지다)
+        let carriedBonuses = bonuses
+            .filter { $0.grantedDate < start && ($0.expirationDate.map { $0 > start } ?? false) }
+            .map { bonus in
+                let usedBefore = records
+                    .filter { $0.bonusLeaveId == bonus.id && $0.status != .cancelled && $0.startDate < start }
+                    .reduce(0.0) { $0 + $1.effectiveLeaveDays }
+                return (bonus: bonus, usedBefore: min(usedBefore, bonus.usedDays))
+            }
 
         let completed = scoped.filter { isCompleted($0, asOf: now, calendar: calendar) }
         let upcoming = scoped.filter { isUpcoming($0, asOf: now, calendar: calendar) }
@@ -197,10 +207,12 @@ enum LeaveUsageCalculator {
             annualUsedCount: completed.filter(\.deductsFromAnnualLeave).count,
             annualPlannedCount: upcoming.filter(\.deductsFromAnnualLeave).count,
             cancelledCount: scoped.filter { $0.status == .cancelled }.count,
-            grantedBonus: scopedBonuses.reduce(0) { $0 + $1.days },
-            usedBonus: scopedBonuses.reduce(0) { $0 + $1.usedDays },
+            grantedBonus: scopedBonuses.reduce(0) { $0 + $1.days }
+                + carriedBonuses.reduce(0) { $0 + max(0, $1.bonus.days - $1.usedBefore) },
+            usedBonus: scopedBonuses.reduce(0) { $0 + $1.usedDays }
+                + carriedBonuses.reduce(0) { $0 + $1.bonus.usedDays - $1.usedBefore },
             // 만료일이 지난 보너스는 남은 것으로 세지 않는다 — 쓸 수 없는 날이다.
-            remainingBonus: scopedBonuses
+            remainingBonus: (scopedBonuses + carriedBonuses.map(\.bonus))
                 .filter { $0.expirationDate == nil || $0.expirationDate! > now }
                 .reduce(0) { $0 + $1.remainingDays }
         )
