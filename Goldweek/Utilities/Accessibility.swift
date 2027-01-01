@@ -363,9 +363,6 @@ enum VoiceOverLabel {
     // MARK: - Helpers
 
     private static func formatDays(_ days: Double) -> String {
-        if days == days.rounded() {
-            return "\(Int(days))"
-        }
-        return String(format: "%.1f", days)
+        formatLeave(days)
     }
 }

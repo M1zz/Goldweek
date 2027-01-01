@@ -824,7 +824,7 @@ struct EditLeaveSheet: View {
                     HStack {
                         Text(Strings.daysUsed)
                         Spacer()
-                        Text("\(newLeaveDays == newLeaveDays.rounded() || length != .hours ? String(format: "%.1f", newLeaveDays) : String(format: "%.2f", newLeaveDays))\(Strings.dayUnit(newLeaveDays))")
+                        Text("\(formatLeave(newLeaveDays))\(Strings.dayUnit(newLeaveDays))")
                             .foregroundStyle(.blue)
                             .fontWeight(.semibold)
                     }
@@ -834,8 +834,8 @@ struct EditLeaveSheet: View {
                             Image(systemName: leaveDaysDifference > 0 ? "arrow.up.circle.fill" : "arrow.down.circle.fill")
                                 .foregroundStyle(leaveDaysDifference > 0 ? .red : AppTheme.Colors.leaf)
                             Text(leaveDaysDifference > 0
-                                 ? Strings.additionalLeaveUsed(String(format: "%.1f", leaveDaysDifference))
-                                 : Strings.leaveRestored(String(format: "%.1f", abs(leaveDaysDifference))))
+                                 ? Strings.additionalLeaveUsed(formatLeave(leaveDaysDifference))
+                                 : Strings.leaveRestored(formatLeave(abs(leaveDaysDifference))))
                                 .font(.body)
                                 .foregroundStyle(leaveDaysDifference > 0 ? .red : AppTheme.Colors.leaf)
                         }

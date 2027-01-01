@@ -306,17 +306,14 @@ struct ValueDemoPage: View {
     @State private var revealedDays: Set<Int> = []
 
     // 9일 연휴 시뮬레이션: 토(주말) 일(주말) 월(공휴) 화(연차) 수(연차) 목(공휴) 금(연차) 토(주말) 일(주말)
-    private let dayLabels: [(label: String, type: DayType)] = [
-        ("S", .weekend),
-        ("S", .weekend),
-        ("M", .holiday),
-        ("T", .leave),
-        ("W", .leave),
-        ("T", .holiday),
-        ("F", .leave),
-        ("S", .weekend),
-        ("S", .weekend)
-    ]
+    private let dayLabels: [(label: String, type: DayType)] = {
+        let names = Calendar.app.veryShortStandaloneWeekdaySymbols   // 0 = 일요일
+        let days: [(Int, DayType)] = [
+            (6, .weekend), (0, .weekend), (1, .holiday), (2, .leave), (3, .leave),
+            (4, .holiday), (5, .leave), (6, .weekend), (0, .weekend)
+        ]
+        return days.map { (names[$0.0], $0.1) }
+    }()
 
     enum DayType {
         case weekend, holiday, leave
