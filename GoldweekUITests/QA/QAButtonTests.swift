@@ -19,7 +19,7 @@ final class QAButtonTests: QATestCase {
         XCTAssertTrue(buy.waitForExistence(timeout: 8), "요금제 화면에 구매 단추가 있어야 한다")
         let priced = app.buttons.matching(NSPredicate(format: "label CONTAINS '$' OR label CONTAINS '₩'"))
         XCTAssertGreaterThanOrEqual(priced.count, 2, "요금제마다 가격이 보여야 한다(가격을 못 받아 오면 비어 있다)")
-        XCTAssertTrue(app.buttons["Restore Purchase"].exists, "구매 복원이 있어야 한다")
+        XCTAssertTrue(app.buttons["Restore Purchases"].exists, "구매 복원이 있어야 한다")
         XCTAssertTrue(app.links["Terms of Service"].exists && app.links["Privacy Policy"].exists, "약관 · 개인정보 링크가 있어야 한다")
         // Plus 로 바꿔 본다
         app.buttons["Plus"].tap()
@@ -32,7 +32,9 @@ final class QAButtonTests: QATestCase {
     /// 캘린더: 보기 범위(1 · 2 · 3 · 6개월 · 1년)와 달 넘기기가 모두 반응한다.
     @MainActor
     func testCalendar_rangeAndMonthButtons() throws {
-        app = qaLaunchDemo(.en, tab: 1)
+        app = qaLaunchDemo(.en)
+        showAllFeatures()   // 보기 범위는 '모든 기능 보기' 뒤에 나온다
+        goTab(1)
         XCTAssertTrue(app.buttons["Next month"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["Jun 2026"].exists)
         app.buttons["Next month"].tap()
@@ -73,15 +75,17 @@ final class QAButtonTests: QATestCase {
     @MainActor
     func testHomeOfferCard_buttonsRespond() throws {
         app = qaLaunchDemo(.en)
-        let show = app.buttons["Show"]
-        guard show.waitForExistence(timeout: 20) else {
+        // 카드에 따라 단추가 'Show'(보일까요?) 이거나 'OK'(새로 열렸어요) 다.
+        let answer = app.buttons.matching(NSPredicate(format: "label == 'Show' OR label == 'OK'")).firstMatch
+        guard answer.waitForExistence(timeout: 20) else {
             throw XCTSkip("제안 카드가 없다(이 기기에서 이미 다 답했다)")
         }
-        let question = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH '?'")).firstMatch
-        XCTAssertTrue(question.exists, "제안 카드에 물음이 있어야 한다")
-        let asked = question.label
-        show.tap()
-        XCTAssertTrue(app.staticTexts[asked].waitForNonExistence(timeout: 3), "보기를 누르면 그 제안이 사라져야 한다: \(asked)")
+        let asked = answer.label == "OK"
+            ? app.staticTexts["Now available"]
+            : app.staticTexts[app.staticTexts.matching(NSPredicate(format: "label ENDSWITH '?'")).firstMatch.label]
+        XCTAssertTrue(asked.exists, "제안 카드에 무엇에 대한 것인지 적혀 있어야 한다")
+        answer.tap()
+        XCTAssertTrue(asked.waitForNonExistence(timeout: 3), "답하면 그 제안이 사라져야 한다")
         qaShot(app, "home-after-show")
     }
 
@@ -102,7 +106,7 @@ final class QAButtonTests: QATestCase {
         qaShot(app, "history-filters")
         filters.tap()
 
-        let totals = app.buttons["Totals by leave kind"]
+        let totals = app.buttons["Totals by leave type"]
         let before = app.staticTexts.count
         totals.tap()
         sleep(1)
