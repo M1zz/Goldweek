@@ -105,6 +105,9 @@ class QATestCase: XCTestCase {
         let row = app.buttons.matching(label(contains: title)).firstMatch
         XCTAssertTrue(scrollTo(row), "설정에 '\(title)' 줄이 있어야 한다")
         row.tap()
+        // 누르는 사이 앱이 창(베타 초대 등)을 띄웠으면 닫고, 아직 설정 첫 화면이면 다시 누른다.
+        sleep(1)
+        if clearPopups(), row.exists, row.isHittable { row.tap() }
     }
 
     func openHistory() {

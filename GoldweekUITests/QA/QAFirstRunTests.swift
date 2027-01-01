@@ -73,6 +73,42 @@ final class QAFirstRunTests: QATestCase {
         XCTAssertTrue(untranslated.isEmpty, "한국어 첫 안내에 번역 안 된 글: \(untranslated)")
     }
 
+    /// 새로 깔아 첫 안내를 지난 앱에서 휴가 스타일(선호하는 휴가 길이)을 고르면, 끄고 다시 켠 뒤에도 그대로다.
+    /// 데모 자료를 한 번도 거치지 않는다 — 사용자가 겪는 것과 같게.
+    @MainActor
+    func testVacationStyle_freshInstall_survivesRelaunch() throws {
+        try launchFresh(.en, firstButton: "Get Started")
+        app.buttons["Get Started"].tap()
+        for _ in 0..<3 {
+            XCTAssertTrue(app.buttons["Next"].waitForExistence(timeout: 5))
+            app.buttons["Next"].tap()
+            sleep(1)
+        }
+        app.buttons["Get Started"].tap()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
+        qaDismissSystemAlerts()
+        openSettingsRow("Vacation Style")
+        let short = app.buttons["1-2 days"]
+        XCTAssertTrue(short.waitForExistence(timeout: 5))
+        XCTAssertFalse(short.isSelected, "처음에는 1-2 days 가 아니어야 한다")
+        short.tap()
+        sleep(1)
+        XCTAssertTrue(short.isSelected, "누르면 골라져야 한다")
+        app.navigationBars.buttons["BackButton"].tap()
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        sleep(4)
+        clearPopups()
+        openSettingsRow("Vacation Style")
+        XCTAssertTrue(short.waitForExistence(timeout: 5))
+        sleep(1)
+        XCTAssertTrue(short.isSelected, "다시 켠 뒤에도 고른 휴가 길이가 그대로여야 한다")
+    }
+
     /// '새로운 기능' 시트가 떠 있는 동안 다른 말풍선이 그 글을 가리지 않는다.
     /// 앱을 지운 뒤 처음 도는 것이라야 시트가 뜬다.
     @MainActor
@@ -81,10 +117,19 @@ final class QAFirstRunTests: QATestCase {
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
         app.terminate()
         app = qaLaunchPlain(.en)
-        guard app.staticTexts["What’s New in Goldweek"].waitForExistence(timeout: 12) else {
+        // 시트는 첫 번째가 아니라 그다음에 켤 때 뜨기도 한다 — 세 번까지 다시 켜 본다.
+        var shown = app.staticTexts["What’s New in Goldweek"].waitForExistence(timeout: 12)
+        for _ in 0..<3 where !shown {
+            app.terminate()
+            app = qaLaunchPlain(.en)
+            shown = app.staticTexts["What’s New in Goldweek"].waitForExistence(timeout: 10)
+        }
+        guard shown else {
             throw XCTSkip("'새로운 기능' 시트가 안 떴다(이미 본 기기)")
         }
         let tip = app.otherElements["TipView"]
+        sleep(3)
+        qaShot(app, "whats-new")
         XCTAssertFalse(tip.waitForExistence(timeout: 6), "'새로운 기능' 위로 말풍선이 떠서 글을 가린다")
     }
 }

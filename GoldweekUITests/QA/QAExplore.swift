@@ -5,7 +5,7 @@
 //  화면을 알아보는 도구(단언 없음). 환경변수 QA_SCRIPT 에 적힌 명령을 차례로 따른다.
 //  QA_SCRIPT 가 없으면 아무것도 하지 않고 건너뛴다 — 보통 실행에서는 돌지 않는다.
 //
-//  명령(";;" 로 나눔): demo ko|en [tab] · plain ko|en · terminate · tap <글/식별자> · tapc <글 일부> ·
+//  명령(";;" 로 나눔): demo ko|en [tab] · plain ko|en · terminate · home · tap <글/식별자> · tapc <글 일부> ·
 //  fresh ko|en (언어 말고는 아무 인자 없이 켠다 — 첫 안내 보기) · auto <n> (맨 아래 단추를 눌러 가며 n 화면 적기) · tab <n> · up · down · left · right · dump [제목] · shot <이름> · type <글> · wait <초> · sys · back · at <x> <y>
 //
 
@@ -57,6 +57,8 @@ final class QAExplore: XCTestCase {
                     bottom.tap()
                     sleep(2)
                 }
+            case "home":
+                XCUIDevice.shared.press(.home)
             case "terminate":
                 app.terminate()
             case "tap":
