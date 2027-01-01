@@ -1838,10 +1838,19 @@ final class PartTimeDaysTests: XCTestCase {
     private let cal = Calendar.current
     private func d(_ y: Int, _ m: Int, _ day: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: day))! }
 
+    private let keys = ["workPattern", "shiftDaysOff", "shiftWorkDays", "partTimeDaysOff", "partTimeSwaps", "customWeekendDays"]
+    private var saved: [String: Any] = [:]
+
+    /// 시험이 앱과 같은 저장소를 쓴다 — 앱에서 고른 근무 형태가 남아 있으면 파트타임 요일이 무시된다.
+    override func setUp() {
+        super.setUp()
+        for k in keys { saved[k] = UserDefaults.standard.object(forKey: k); UserDefaults.standard.removeObject(forKey: k) }
+    }
+
     override func tearDown() {
-        HolidayService.partTimeDaysOffRaw = ""
-        HolidayService.partTimeSwapsRaw = ""
+        for k in keys { UserDefaults.standard.set(saved[k], forKey: k) }
         DayOffCalendar.shared.update(country: .korea, customHolidays: [], hiddenDates: [], breaks: [])
+        super.tearDown()
     }
 
     func testFridayOffIsNotDeductedAndCanMoveForOneWeek() {

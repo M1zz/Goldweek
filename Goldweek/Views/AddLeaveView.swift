@@ -145,7 +145,7 @@ struct LeaveStatusHeader: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private func formatD(_ v: Double) -> String {
-        v == v.rounded() ? "\(Int(v))" : String(format: "%.1f", v)
+        formatLeave(v)
     }
 
     private var voLabel: String {
@@ -1458,7 +1458,7 @@ struct BonusLeaveRow: View {
                         .fontWeight(.medium)
                     Text(inHours
                          ? "\(Strings.durationText(minutes: BonusLeave.minutes(forDays: bonus.remainingDays)))/\(Strings.durationText(minutes: BonusLeave.minutes(forDays: bonus.days)))"
-                         : "\(String(format: "%.1f", bonus.remainingDays))/\(String(format: "%.1f", bonus.days))\(Strings.dayUnit(bonus.days))")
+                         : "\(formatLeave(bonus.remainingDays))/\(formatLeave(bonus.days))\(Strings.dayUnit(bonus.days))")
                         .font(.body)
                         .foregroundStyle(AppTheme.Colors.bonus)
                 }

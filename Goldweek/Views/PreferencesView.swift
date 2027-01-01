@@ -12,12 +12,23 @@ import GoldweekCore
 /// 설정 ▸ 휴가 스타일 화면에 바로 놓이는 묶음들 — 고르는 즉시 프로필에 적힌다.
 struct PreferencesSections: View {
     @Bindable var profile: UserProfile
+    @Environment(\.modelContext) private var modelContext
+
+    /// 고르자마자 저장한다 — 자동 저장을 기다리다 앱이 꺼지면 고른 것이 사라진다.
+    private func choose(_ change: () -> Void) {
+        change()
+        do { try modelContext.save() } catch { print("휴가 스타일 저장 실패: \(error)") }
+    }
+
+    private func saved(_ key: ReferenceWritableKeyPath<UserProfile, Bool>) -> Binding<Bool> {
+        Binding { profile[keyPath: key] } set: { on in choose { profile[keyPath: key] = on } }
+    }
 
     var body: some View {
         Section {
-            Toggle(Strings.useBridgeDays, isOn: $profile.preferLongWeekend)
-            Toggle(Strings.preferConsecutive, isOn: $profile.preferConsecutive)
-            Toggle(Strings.avoidPeakSeason, isOn: $profile.avoidPeakSeason)
+            Toggle(Strings.useBridgeDays, isOn: saved(\.preferLongWeekend))
+            Toggle(Strings.preferConsecutive, isOn: saved(\.preferConsecutive))
+            Toggle(Strings.avoidPeakSeason, isOn: saved(\.avoidPeakSeason))
         }
 
         // 선호 휴가 길이
@@ -28,7 +39,7 @@ struct PreferencesSections: View {
                         duration: duration,
                         isSelected: profile.preferredDuration == duration
                     ) {
-                        profile.preferredDuration = duration
+                        choose { profile.preferredDuration = duration }
                     }
                 }
             }
@@ -62,7 +73,7 @@ struct PreferencesSections: View {
         } else {
             seasons.insert(season)
         }
-        profile.preferredSeasons = Season.allCases.filter { seasons.contains($0) }
+        choose { profile.preferredSeasons = Season.allCases.filter { seasons.contains($0) } }
     }
 }
 
