@@ -1,16 +1,16 @@
 {
   "date": "2027-01-02",
-  "commit": "e5a3262",
+  "commit": "bdda9a3",
   "verdict": "needs-human",
-  "passed": 44,
+  "passed": 54,
   "failed": 1,
   "bugs": [
     {
-      "id": "QA-5",
-      "title": "글자를 가장 크게 쓰면 휴가 넣기 달력의 10일부터 날짜가 … 로 나와 읽을 수 없다",
-      "severity": "medium",
-      "locale": "en-US, ko",
-      "test": "GoldweekUITests/QAExtraTests/testLargeText_addSheet_datesAreReadable"
+      "id": "QA-6",
+      "title": "글자를 가장 크게 쓰면 휴가 넣기 달력의 영어 요일 이름이 M… T… W… T… 로 잘린다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testLargestText_addSheet_weekdayNamesAreReadable"
     }
   ],
   "notChecked": [
@@ -21,18 +21,39 @@
     "따로 받은 휴가와 만료일 — Pro 결제가 있어야 해서 못 봤다",
     "사진으로 휴가 내역 불러오기 — 사진 고르기와 글자 인식은 자동으로 못 본다",
     "iCloud 백업 · 복원 · 일정 공유 — 시뮬레이터에 iCloud 계정이 없다",
-    "캘린더 앱과 주고받기 — 캘린더 권한과 실제 일정이 필요해 켜 보지 않았다",
     "실제 결제 · 구매 복원 · 선물 — 누르기 전까지만 봤다",
-    "교대 근무 · 이월 · 휴가 종류와 색 편집 · 타임머신 · 방학 넣기의 결과",
     "Siri 와 단축어",
-    "iPad · visionOS · macOS 판"
+    "iPad · visionOS · macOS 판",
+    "캘린더 앱과 주고받기 — 보내기는 결제가 있어야 켜지고, 가져오기는 실제 일정이 필요해 못 봤다",
+    "이월이 다음 해 숫자에 반영되는지 · 교대 근무표 바꾸기 · 휴가 못 쓰는 기간을 추천이 피하는지 · 종류 색 바꾸기 · 시간 단위 휴가"
   ],
   "suspects": [
     {
       "id": "QA-S10",
-      "title": "주말에 휴가 넣기를 열면 앞으로 쉴 날 인데 어제부터 골라져 있어, 날짜를 한 번 누르면 어제부터 그날까지(54일) 잡힌다",
+      "title": "주말에 휴가 넣기를 열면 어제부터 골라져 있어, 1월 15일을 한 번 누르면 하루가 아니라 1월 1일부터 연차 10일이 잡히고 저장도 켜진다",
       "severity": "medium",
-      "locale": "ko",
+      "locale": "ko, en-US",
+      "test": ""
+    },
+    {
+      "id": "QA-S11",
+      "title": "가장 큰 글자에서 다른 화면도 잘린다: 내역의 사용 완료 · Totals by leave type, 현황의 더 보기(점 하나만 보임), 설정의 나라 이름",
+      "severity": "low",
+      "locale": "ko, en-US",
+      "test": ""
+    },
+    {
+      "id": "QA-S12",
+      "title": "휴가 종류마다 제 색으로 보인다고 적혀 있는데 기본 종류 여섯 개가 모두 같은 금색이다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": ""
+    },
+    {
+      "id": "QA-S13",
+      "title": "캘린더 앱에 휴가 보내기에 잠금 표시가 없는데 무료에서 스위치를 누르면 요금제 화면이 뜬다",
+      "severity": "low",
+      "locale": "ko, en-US",
       "test": ""
     },
     {
@@ -64,9 +85,9 @@
   ],
   "failures": [
     {
-      "feature": "큰 글자에서 날짜 읽기",
-      "what": "휴가 넣기 달력을 가장 큰 두 글자 크기로 여니 10일부터 모든 날짜가 … 로 나왔다",
-      "test": "GoldweekUITests/QAExtraTests/testLargeText_addSheet_datesAreReadable",
+      "feature": "가장 큰 글자에서 요일 이름 읽기",
+      "what": "휴가 넣기 달력을 가장 큰 글자로 여니 화요일과 목요일이 똑같이 T… 로 나왔다",
+      "test": "GoldweekUITests/QADeepTests/testLargestText_addSheet_weekdayNamesAreReadable",
       "locale": "en-US"
     }
   ],
@@ -378,7 +399,7 @@
     {
       "area": "핵심 기능",
       "feature": "휴가 넣기의 금색 날 안내",
-      "what": "지난번 실패. 이번에는 안내대로 표시된 날이 금색이었다(22일 칸 R 229 · G 212 · B 174)",
+      "what": "안내대로 표시된 날이 금색이었다(22일 칸 R 229 · G 212 · B 174)",
       "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold"
@@ -386,7 +407,7 @@
     {
       "area": "버튼",
       "feature": "자세한 휴가 양식",
-      "what": "지난번 실패. 이번에는 길이 바로 아래에 휴가 종류가 나왔고 빈 줄이 없었다",
+      "what": "길이 바로 아래에 휴가 종류가 나왔고 빈 줄이 없었다",
       "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow"
@@ -442,7 +463,7 @@
     {
       "area": "핵심 기능",
       "feature": "캘린더 앱과 주고받기",
-      "what": "캘린더 권한과 실제 일정이 필요해 켜 보지 않았다",
+      "what": "보내기 스위치를 누르니 요금제 화면이 떠서 더 가지 못했다. 가져오기는 켜 보지 않았다",
       "result": "skip",
       "locale": "",
       "test": ""
@@ -482,8 +503,8 @@
     {
       "area": "버튼",
       "feature": "큰 글자에서 날짜 읽기",
-      "what": "휴가 넣기 달력을 가장 큰 두 글자 크기로 여니 10일부터 모든 날짜가 … 로 나왔다",
-      "result": "fail",
+      "what": "지난번 실패. 이번에는 큰 글자 다섯 단계에서 휴가 넣기 달력의 날짜가 모두 읽혔다",
+      "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAExtraTests/testLargeText_addSheet_datesAreReadable"
     },
@@ -494,6 +515,86 @@
       "result": "pass",
       "locale": "ko",
       "test": "GoldweekUITests/QAFirstRunTests/testFirstCard_pickDates_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "이미 쓴 휴가 한 번에 넣기",
+      "what": "5일을 넣으니 남은 연차가 13일에서 8일로 줄고, 다시 켠 내역에 5일로 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testPastLeave_addFiveDays_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "휴가 못 쓰는 기간",
+      "what": "넣은 기간이 목록에 있고 다시 켜도 있었다(추천이 그 날을 피하는지는 못 봄)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testBlackoutDates_add_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "새 휴가 종류 만들기",
+      "what": "만든 종류를 다시 켠 휴가 넣기에서 고를 수 있었고, 밀어서 지우니 사라졌다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testNewLeaveType_survivesRelaunch_andIsSelectable"
+    },
+    {
+      "area": "저장",
+      "feature": "방학 넣기",
+      "what": "넣은 방학이 목록에 있고 다시 켜도 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testSchoolBreak_add_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "남은 연차 이월",
+      "what": "5일까지로 바꾸고 다시 켜도 그대로였다(다음 해로 실제 넘어가는 숫자는 못 봄)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testCarryOver_setting_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "교대 근무",
+      "what": "고르니 근무표가 열리고 다시 켜도 교대 근무였다(근무표의 날을 바꿔 보지는 않음)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testShiftWork_opensSchedule_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "명절 표시",
+      "what": "힌두 명절을 켜고 다시 켜도 켜져 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testCulturalFestival_on_survivesRelaunch"
+    },
+    {
+      "area": "버튼",
+      "feature": "타임머신 지점 만들기",
+      "what": "누르니 목록 맨 위에 직접 만든 지점이 생겼다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testTimeMachine_createNow_addsPoint"
+    },
+    {
+      "area": "저장",
+      "feature": "타임머신으로 되돌리기",
+      "what": "휴가를 넣은 뒤 앞 지점으로 되돌리니 그 휴가가 사라지고 다시 켜도 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testTimeMachine_restoresEarlierPoint"
+    },
+    {
+      "area": "버튼",
+      "feature": "가장 큰 글자에서 요일 이름 읽기",
+      "what": "휴가 넣기 달력을 가장 큰 글자로 여니 화요일과 목요일이 똑같이 T… 로 나왔다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QADeepTests/testLargestText_addSheet_weekdayNamesAreReadable"
     }
   ]
 }

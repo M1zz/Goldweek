@@ -66,8 +66,11 @@ class QATestCase: XCTestCase {
         return next.waitForExistence(timeout: 5)
     }
 
+    /// 0 현황 · 1 캘린더 · 2 설정. 휴가 종류를 만들면 현황 뒤에 '종류별 합계' 탭이 끼어들므로 캘린더 · 설정은 뒤에서부터 센다.
     func goTab(_ index: Int) {
-        let b = app.tabBars.firstMatch.buttons.element(boundBy: index)
+        let tabs = app.tabBars.firstMatch.buttons
+        if !tabs.firstMatch.waitForExistence(timeout: 15) { clearPopups() }
+        let b = tabs.element(boundBy: index == 0 ? 0 : max(tabs.count, 3) - 3 + index)
         if !b.waitForExistence(timeout: 15) { clearPopups() }
         XCTAssertTrue(b.waitForExistence(timeout: 5), "탭 막대가 떠야 한다")
         if !b.isHittable { clearPopups() }
