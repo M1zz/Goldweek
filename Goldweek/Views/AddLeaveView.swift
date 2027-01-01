@@ -549,8 +549,6 @@ struct LeaveRegistrationView: View {
 
                 // 2) 카테고리 (연차·특별휴가·병가 등) — 보너스 미선택 + 직장인 모드에서만
                 if selectedBonusLeave == nil && !isLeisureMode {
-                    Divider()
-
                     VStack(alignment: .leading, spacing: 8) {
                         Text(Strings.leaveCategorySectionHeader)
                             .font(.body)
@@ -1756,13 +1754,13 @@ struct QuickAddLeaveSheet: View {
                         HapticFeedback.success()
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(AppTheme.Colors.gold)
+                    .tint(AppTheme.Colors.brand)
                     .onBrandLabel()
                 }
                 .padding()
-                .background(AppTheme.Colors.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+                .background(AppTheme.Colors.goldLeaf.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
                 .overlay(RoundedRectangle(cornerRadius: 16)
-                    .strokeBorder(AppTheme.Colors.gold, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+                    .strokeBorder(AppTheme.Colors.goldLeaf, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
                 .accessibilityElement(children: .combine)
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
@@ -1881,13 +1879,13 @@ struct QuickAddLeaveSheet: View {
         return VStack(spacing: 16) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 56))
-                .foregroundStyle(AppTheme.Colors.gold)
+                .foregroundStyle(AppTheme.Colors.goldText)
                 .symbolEffect(.bounce, value: saved)
                 .voDecorative()
             if dday >= 0 {
                 Text(verbatim: dday == 0 ? "D-Day" : "D-\(dday)")
                     .font(.system(.largeTitle, design: .rounded, weight: .black))
-                    .foregroundStyle(AppTheme.Colors.gold)
+                    .foregroundStyle(AppTheme.Colors.goldText)
             }
             if s.isPast {
                 Text(Strings.quickAddPastSaved(Int(s.leave)))
@@ -2055,6 +2053,12 @@ private struct QuickAddMonthGrid: View {
 
     private var weekdays: [Int] { (0..<7).map { (firstWeekday - 1 + $0) % 7 + 1 } }
 
+    /// 그 나라 주말만 칠한다 (캘린더 탭과 같게) — 금 · 토가 주말이면 일요일은 평일 색
+    private func weekdayColor(_ weekday: Int) -> Color {
+        guard HolidayService.weekendDays(for: DayOffCalendar.shared.country).contains(weekday) else { return .secondary }
+        return weekday == 7 ? AppTheme.Colors.brand : AppTheme.Colors.holiday
+    }
+
     private func within(_ d: Date, _ r: (Date, Date)) -> Bool {
         let s = calendar.startOfDay(for: d)
         return s >= calendar.startOfDay(for: r.0) && s <= calendar.startOfDay(for: r.1)
@@ -2091,7 +2095,7 @@ private struct QuickAddMonthGrid: View {
                         // 아랍어 요일(أربعاء · خميس)은 한 칸에 두 줄로 꺾였다 — 한 줄에 맞춰 줄인다
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
-                        .foregroundStyle(w == 1 ? AppTheme.Colors.holiday : w == 7 ? AppTheme.Colors.brand : .secondary)
+                        .foregroundStyle(weekdayColor(w))
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -2127,16 +2131,16 @@ private struct QuickAddMonthGrid: View {
                 if inRest {
                     Rectangle().fill(AppTheme.Colors.brand.opacity(0.14))
                 } else if heat >= 4 {
-                    RoundedRectangle(cornerRadius: 10).fill(AppTheme.Colors.gold.opacity(0.45)).padding(2)
+                    RoundedRectangle(cornerRadius: 10).fill(AppTheme.Colors.goldLeaf.opacity(0.45)).padding(2)
                 } else if heat == 3 {
-                    RoundedRectangle(cornerRadius: 10).fill(AppTheme.Colors.gold.opacity(0.2)).padding(2)
+                    RoundedRectangle(cornerRadius: 10).fill(AppTheme.Colors.goldLeaf.opacity(0.2)).padding(2)
                 }
                 if isLeave {
                     Circle().fill(AppTheme.Colors.brand).padding(3)
                 }
                 if inGhost {
                     RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(AppTheme.Colors.gold, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                        .strokeBorder(AppTheme.Colors.goldLeaf, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
                         .padding(2)
                 }
                 Text(verbatim: "\(calendar.component(.day, from: date))")
@@ -2159,12 +2163,5 @@ private struct QuickAddMonthGrid: View {
         .disabled(!enabled)
         .accessibilityLabel(Text(verbatim: date.appFormatted(date: .full)))
         .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-}
-
-/// 골드위크의 금색 — 연휴 · 효율 색 · 자석 제안
-private extension AppTheme.Colors {
-    static var gold: Color {
-        brand
     }
 }
