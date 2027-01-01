@@ -1854,7 +1854,8 @@ struct QuickAddLeaveSheet: View {
             } label: {
                 Text(Strings.quickAddMoreOptions)
                     .font(.body)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.5)  // 가장 큰 글자에서 단추 이름이 … 로 잘리지 않게
                     .multilineTextAlignment(.leading)
             }
             .buttonStyle(.bordered)
@@ -2149,6 +2150,7 @@ private struct QuickAddMonthGrid: View {
                     // 일곱 칸 격자라 칸은 넓힐 수 없다. 가장 큰 글자에서도 '…' 로 자르지 않고 칸에 맞춰 줄인다(캘린더 탭과 같다)
                     .lineLimit(1)
                     .minimumScaleFactor(0.4)
+                    .padding(.horizontal, isLeave ? 9 : 2)  // 고른 날의 흰 글자가 동그라미 밖으로 나가지 않게
                     .underline(differentiateWithoutColor && off && weekday != 1 && weekday != 7)
                     .foregroundStyle(isLeave ? Color.white
                                      : off ? (weekday == 7 ? AppTheme.Colors.brand : AppTheme.Colors.holiday)
