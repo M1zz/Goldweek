@@ -45,6 +45,8 @@ struct GoldweekApp: App {
 
         // LeeoKit 내부(페이월·피드백·리뷰) 이벤트도 같은 경로로 모은다.
         LeeoAnalyticsCenter.register(GoldweekSpec.self)
+        // 3D 장면 셋: 팁 감사 · 등급 승급 · 베타 초대 (LeeoKit 4.8). 나머지 순간은 예전 화면 그대로다.
+        LeeoStageSwitch.scenes = [.tipThanks, .gradeUp, .betaWelcome]
         // 베타 테스터 모집 — bootstrap 을 쓰지 않아 여기서 켠다.
         LeeoBeta.start(GoldweekSpec.self)
 

@@ -31,8 +31,6 @@ struct HomeView: View {
     @State private var showingHolidayManagement = false
     /// 다음 휴가 카드를 누르면 여는 휴가 페이스 화면
     @State private var showingPace = ScreenshotMode.scrollTarget == "pace"
-    /// 다가가기: 페이스 카드가 그대로 페이스 화면이 된다
-    @Namespace private var camera
     /// 오른쪽 위 '더 보기' 안의 일 — 화면은 현황 카드가 띄운다(나갈 그림을 그 카드의 숫자로 그린다)
     @State private var showingShareSheet = false
     @State private var showingPhotoImport = false
@@ -364,7 +362,6 @@ struct HomeView: View {
                         BurnoutPaceCard(profile: profile, allLeaveRecords: leaveRecords,
                                         mode: newDesign ? .home : .legacy,
                                         onOpen: { showingPace = true })
-                            .leeoPushInSource(id: "pace", in: camera)
                     }
 
                     // 안내 · 제안 · 팁은 한 번에 하나만 — 처음 온 사람에게는 남은 연차 → 첫 연휴 순서
@@ -470,7 +467,6 @@ struct HomeView: View {
                 }
                 .background(AppTheme.Colors.paper)
                 .navigationTitle(Strings.paceCardTitle)
-                .leeoPushIn(id: "pace", in: camera)
                 .navigationBarTitleDisplayMode(.inline)
             }
             .sheet(isPresented: $showingPastLeaveEntry) {
