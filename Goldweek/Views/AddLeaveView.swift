@@ -1525,6 +1525,8 @@ struct QuickAddLeaveSheet: View {
     @State private var start = Date()
     @State private var end = Date()
     @State private var didSetUp = false
+    /// 사용자가 직접 누른 날에서 시작했는가 — 열 때 미리 골라 둔 날은 누른 것이 아니다
+    @State private var hasPicked = false
     @State private var saved: Saved?
     @State private var shownRemaining: Double = 0
     @State private var showingFullForm = false
@@ -1665,6 +1667,8 @@ struct QuickAddLeaveSheet: View {
             didSetUp = true
             let d = calendar.startOfDay(for: initialDate)
             start = d; end = d
+            // 내일보다 뒤의 날은 캘린더에서 눌러서 온 날이다. 내일은 + 단추가 그냥 골라 둔 날이라 첫 누름부터 새로 고른다
+            hasPicked = d > day(today, 1)
             month = calendar.date(from: calendar.dateComponents([.year, .month], from: d)) ?? d
             // 지난 날을 눌러 열었으면 지난 휴가로 — 그 날을 골라 둔다
             if d < today {
@@ -1731,7 +1735,7 @@ struct QuickAddLeaveSheet: View {
             .padding()
             .cardSurface()
 
-            if single {
+            if single, hasPicked {
                 Text(Strings.quickAddHint)
                     .font(.body)
                     .foregroundStyle(AppTheme.Colors.inkSoft)
@@ -1969,13 +1973,15 @@ struct QuickAddLeaveSheet: View {
     private func pick(_ d: Date) {
         let d = calendar.startOfDay(for: d)
         withAnimation(.snappy) {
-            if calendar.isDate(start, inSameDayAs: end), d > start {
-                end = d
-            } else {
-                start = d; end = d
-            }
+            (start, end) = Self.range(afterTapping: d, start: start, end: end, hasPicked: hasPicked, calendar: calendar)
+            hasPicked = true
         }
         HapticFeedback.selection()
+    }
+
+    /// 첫 누름은 시작하는 날, 그 뒤의 날을 한 번 더 누르면 끝나는 날. 미리 골라져 있던 날에는 이어 붙이지 않는다
+    static func range(afterTapping d: Date, start: Date, end: Date, hasPicked: Bool, calendar: Calendar) -> (Date, Date) {
+        hasPicked && calendar.isDate(start, inSameDayAs: end) && d > start ? (start, d) : (d, d)
     }
 
     private func save() {
@@ -2095,7 +2101,10 @@ private struct QuickAddMonthGrid: View {
                         .font(.body.bold())
                         // 아랍어 요일(أربعاء · خميس)은 한 칸에 두 줄로 꺾였다 — 한 줄에 맞춰 줄인다
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .minimumScaleFactor(0.4)
+                        // 칸은 넓힐 수 없으니 글자도 여기까지만 키운다. 더 키우면 화 · 목이 똑같이 'T…' 가 되고 요일마다 크기가 달라진다
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .padding(.horizontal, 1)
                         .foregroundStyle(weekdayColor(w))
                         .frame(maxWidth: .infinity)
                 }

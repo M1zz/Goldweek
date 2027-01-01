@@ -508,6 +508,7 @@ struct SettingsView: View {
                     Text(value)
                         .foregroundStyle(AppTheme.Colors.inkSoft)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                 }
             }
         }

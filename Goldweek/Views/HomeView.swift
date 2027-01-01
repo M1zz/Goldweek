@@ -1348,6 +1348,7 @@ struct LeaveStatusCard: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.body.weight(.semibold))
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)  // 동그라미 크기가 정해져 있어 더 크면 그림이 잘린다
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 32, height: 32)
                     .background(Color.accentColor.opacity(0.1))
@@ -1362,6 +1363,7 @@ struct LeaveStatusCard: View {
             } label: {
                 Image(systemName: "plus")
                     .font(.headline.weight(.semibold))
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)  // 동그라미 크기가 정해져 있어 더 크면 그림이 잘린다
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 32, height: 32)
                     .background(Color.accentColor.opacity(0.1))
