@@ -132,4 +132,46 @@ final class QAFirstRunTests: QATestCase {
         qaShot(app, "whats-new")
         XCTAssertFalse(tip.waitForExistence(timeout: 6), "'새로운 기능' 위로 말풍선이 떠서 글을 가린다")
     }
+
+    /// 첫 안내 바로 뒤 "앞으로 잡아 둔 휴가가 있나요?" 에서 날짜를 골라 저장하면, 다시 켠 내역에 그 날이 있다.
+    @MainActor
+    func testFirstCard_pickDates_survivesRelaunch() throws {
+        try launchFresh(.ko, firstButton: "시작하기")
+        app.buttons["시작하기"].tap()
+        for _ in 0..<3 {
+            XCTAssertTrue(app.buttons["다음"].waitForExistence(timeout: 5))
+            app.buttons["다음"].tap()
+            sleep(1)
+        }
+        app.buttons["시작하기"].tap()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
+        qaDismissSystemAlerts()
+        let pick = app.buttons["날짜 고르기"]
+        XCTAssertTrue(pick.waitForExistence(timeout: 8), "첫 화면에 날짜 고르기가 있어야 한다")
+        pick.tap()
+        let save = app.buttons["저장"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5), "휴가 넣기가 떠야 한다")
+        app.buttons["다음 달"].firstMatch.tap()
+        sleep(1)
+        let day = app.buttons.matching(label(contains: "2월 23일")).firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 5), "다음 달 날짜가 보여야 한다")
+        day.tap()
+        sleep(1)
+        // 첫날이 미리 골라져 있어 첫 누름은 '끝나는 날' 이 된다 — 한 번 더 눌러 그 날 하루만 고른다.
+        if !app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '연차 1일'")).firstMatch.exists { day.tap(); sleep(1) }
+        XCTAssertTrue(save.isEnabled, "하루를 골랐으면 저장할 수 있어야 한다")
+        qaShot(app, "first-card-picked")
+        save.tap()
+        sleep(3)
+        qaShot(app, "first-card-saved")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        sleep(4)
+        goTab(0)
+        let history = app.buttons.matching(label(contains: "휴가 사용 내역")).firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 8) && scrollTo(history), "현황에 휴가 내역 줄이 있어야 한다")
+        history.tap()
+        XCTAssertTrue(historyRow("2/23(화)").waitForExistence(timeout: 5), "고른 날이 다시 켠 내역에 있어야 한다")
+    }
 }

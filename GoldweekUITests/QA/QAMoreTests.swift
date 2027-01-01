@@ -38,6 +38,10 @@ final class QAMoreTests: QATestCase {
         relaunchKeepingData()
         openSettingsRow("Country & Language")
         XCTAssertTrue(app.buttons["Weekend, Fri · Sat"].waitForExistence(timeout: 5), "다시 켠 뒤에도 금 · 토여야 한다")
+        // 다음 시험이 물려받지 않게 토 · 일로 되돌린다.
+        row("Weekend, ").tap()
+        app.buttons["Sat · Sun"].tap()
+        XCTAssertTrue(app.buttons["Weekend, Sat · Sun"].waitForExistence(timeout: 4), "토 · 일로 되돌아가야 한다")
     }
 
     /// 휴가 스타일의 스위치를 바꾸면 다시 켠 뒤에도 그대로다.

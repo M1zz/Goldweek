@@ -1,23 +1,16 @@
 {
   "date": "2027-01-02",
-  "commit": "db9456a",
+  "commit": "e5a3262",
   "verdict": "needs-human",
-  "passed": 38,
-  "failed": 2,
+  "passed": 44,
+  "failed": 1,
   "bugs": [
     {
-      "id": "QA-3",
-      "title": "휴가 넣기가 \"금색 날이 더 길게 쉰다\" 고 안내하는데 표시된 날은 회색이라 무엇을 말하는지 알 수 없다",
-      "severity": "low",
-      "locale": "ko, en-US",
-      "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold"
-    },
-    {
-      "id": "QA-4",
-      "title": "자세한 휴가 양식의 길이와 휴가 종류 사이에 빈 줄이 하나 있다",
-      "severity": "low",
-      "locale": "en-US",
-      "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow"
+      "id": "QA-5",
+      "title": "글자를 가장 크게 쓰면 휴가 넣기 달력의 10일부터 날짜가 … 로 나와 읽을 수 없다",
+      "severity": "medium",
+      "locale": "en-US, ko",
+      "test": "GoldweekUITests/QAExtraTests/testLargeText_addSheet_datesAreReadable"
     }
   ],
   "notChecked": [
@@ -36,6 +29,13 @@
   ],
   "suspects": [
     {
+      "id": "QA-S10",
+      "title": "주말에 휴가 넣기를 열면 앞으로 쉴 날 인데 어제부터 골라져 있어, 날짜를 한 번 누르면 어제부터 그날까지(54일) 잡힌다",
+      "severity": "medium",
+      "locale": "ko",
+      "test": ""
+    },
+    {
       "id": "QA-S6",
       "title": "릴리즈 노트는 한 해 휴가 플랜을 캘린더 탭에서 볼 수 있다고만 하는데 무료에서는 Plus 잠금이다",
       "severity": "low",
@@ -45,13 +45,6 @@
     {
       "id": "QA-S7",
       "title": "앱 안 \"새로운 기능\" 에 2026.53.1 릴리즈 노트의 세 가지가 하나도 없다",
-      "severity": "low",
-      "locale": "en-US",
-      "test": ""
-    },
-    {
-      "id": "QA-S8",
-      "title": "주말을 금 · 토로 바꿔도 휴가 넣기 달력의 요일 줄은 일요일이 빨간색이다(캘린더 탭은 맞게 바뀐다)",
       "severity": "low",
       "locale": "en-US",
       "test": ""
@@ -71,15 +64,9 @@
   ],
   "failures": [
     {
-      "feature": "휴가 넣기의 금색 날 안내",
-      "what": "안내는 금색 날이 더 길게 쉰다고 하는데 표시된 칸은 회색이었다",
-      "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold",
-      "locale": "en-US"
-    },
-    {
-      "feature": "자세한 휴가 양식",
-      "what": "길이와 휴가 종류 사이에 아무것도 없는 빈 줄이 하나 있었다",
-      "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow",
+      "feature": "큰 글자에서 날짜 읽기",
+      "what": "휴가 넣기 달력을 가장 큰 두 글자 크기로 여니 10일부터 모든 날짜가 … 로 나왔다",
+      "test": "GoldweekUITests/QAExtraTests/testLargeText_addSheet_datesAreReadable",
       "locale": "en-US"
     }
   ],
@@ -87,7 +74,7 @@
     {
       "area": "버튼",
       "feature": "휴가 자료 초기화",
-      "what": "지난번 실패. 새로 깐 앱에서 누르니 지우기 전에 확인 창이 떴고, 취소하니 자료가 그대로였다",
+      "what": "누르니 지우기 전에 확인 창이 떴고, 취소하니 자료가 그대로였다",
       "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAButtonTests/testResetData_asksBeforeDeleting"
@@ -103,7 +90,7 @@
     {
       "area": "다국어",
       "feature": "첫 안내(한국어)",
-      "what": "새로 깐 앱에서 끝까지 지나갔다. 나라가 한국으로 골라져 있고 번역 안 된 글이 없었다",
+      "what": "끝까지 지나갔다. 나라가 한국으로 골라져 있고 번역 안 된 글이 없었다",
       "result": "pass",
       "locale": "ko",
       "test": "GoldweekUITests/QAFirstRunTests/testOnboarding_ko_isFullyKorean"
@@ -271,7 +258,7 @@
     {
       "area": "저장",
       "feature": "주말 요일 바꾸기",
-      "what": "금 · 토로 바꾸니 일요일이 연차로 세어지고 다시 켜도 금 · 토였다",
+      "what": "금 · 토로 바꾸니 일요일이 연차로 세어지고 다시 켜도 금 · 토였다. 끝나고 토 · 일로 되돌렸다",
       "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAMoreTests/testWeekend_friSat_changesLeaveCount_andSurvivesRelaunch"
@@ -391,23 +378,23 @@
     {
       "area": "핵심 기능",
       "feature": "휴가 넣기의 금색 날 안내",
-      "what": "안내는 금색 날이 더 길게 쉰다고 하는데 표시된 칸은 회색이었다",
-      "result": "fail",
+      "what": "지난번 실패. 이번에는 안내대로 표시된 날이 금색이었다(22일 칸 R 229 · G 212 · B 174)",
+      "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold"
     },
     {
       "area": "버튼",
       "feature": "자세한 휴가 양식",
-      "what": "길이와 휴가 종류 사이에 아무것도 없는 빈 줄이 하나 있었다",
-      "result": "fail",
+      "what": "지난번 실패. 이번에는 길이 바로 아래에 휴가 종류가 나왔고 빈 줄이 없었다",
+      "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow"
     },
     {
       "area": "버튼",
       "feature": "현황 제안 카드",
-      "what": "앱을 지우고 다시 깔아도 이 기기에서는 카드가 안 떠서 눌러 보지 못했다",
+      "what": "이 기기에서는 제안 카드가 안 떠서 눌러 보지 못했다",
       "result": "skip",
       "locale": "",
       "test": "GoldweekUITests/QAButtonTests/testHomeOfferCard_buttonsRespond"
@@ -467,6 +454,46 @@
       "result": "skip",
       "locale": "",
       "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "캘린더에서 휴가 고치기",
+      "what": "7월 1일을 눌러 반차로 고치고 다시 켜니 내역에 0.5일로 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAExtraTests/testCalendar_editLeaveFromDate_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "휴가 메모",
+      "what": "고치기에서 적은 메모가 다시 켠 뒤에도 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAExtraTests/testEditLeave_memo_survivesRelaunch"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "가장 큰 글자에서 휴가 넣기",
+      "what": "날짜 칸이 화면 안에 있고, 눌러 저장하니 다시 켠 내역에 있었다(숫자가 읽히는지는 아래 줄)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAExtraTests/testLargestText_addSheet_daysFitAndSave"
+    },
+    {
+      "area": "버튼",
+      "feature": "큰 글자에서 날짜 읽기",
+      "what": "휴가 넣기 달력을 가장 큰 두 글자 크기로 여니 10일부터 모든 날짜가 … 로 나왔다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAExtraTests/testLargeText_addSheet_datesAreReadable"
+    },
+    {
+      "area": "저장",
+      "feature": "첫 화면에서 잡아 둔 휴가 넣기",
+      "what": "새로 깐 앱의 첫 카드에서 2월 23일을 골라 저장하니 다시 켠 내역에 있었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "GoldweekUITests/QAFirstRunTests/testFirstCard_pickDates_survivesRelaunch"
     }
   ]
 }
