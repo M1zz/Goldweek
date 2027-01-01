@@ -696,7 +696,7 @@ struct ProBannerView: View {
                 Text(displayMessage)
                     .font(.body)
                     .foregroundStyle(AppTheme.Colors.inkSoft)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
             .accessibilityLabel(Text(displayMessage))

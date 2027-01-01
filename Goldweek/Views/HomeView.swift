@@ -1847,6 +1847,7 @@ struct UpcomingLeavesSection: View {
 
 struct UpcomingLeaveRow: View {
     let item: UpcomingItem
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var daysUntil: Int {
         let calendar = Calendar.app
@@ -1884,7 +1885,10 @@ struct UpcomingLeaveRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        // 글자를 아주 크게 쓰면 나란히 둘 폭이 없어 날짜가 잘린다 — 위아래로 쌓는다
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     // 공휴일은 내가 만든 일정이 아니라는 걸 아이콘 하나로 구분한다.
@@ -1905,9 +1909,9 @@ struct UpcomingLeaveRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            Spacer(minLength: 0)
+            if !stacked { Spacer(minLength: 0) }
 
-            VStack(alignment: .trailing, spacing: 6) {
+            VStack(alignment: stacked ? .leading : .trailing, spacing: 6) {
                 // 빨강·파랑 글자는 회색 바탕에서 큰 글자(3:1)일 때만 대비를 넘는다 — 그래서 굵게 키운다
                 Text(verbatim: "D-\(daysUntil)")
                     .font(.title3.bold().monospacedDigit())
@@ -1921,7 +1925,7 @@ struct UpcomingLeaveRow: View {
                 Text(trailingText)
                     .font(.body)
                     .foregroundStyle(AppTheme.Colors.inkSoft)
-                    .multilineTextAlignment(.trailing)
+                    .multilineTextAlignment(stacked ? .leading : .trailing)
                     .fixedSize(horizontal: false, vertical: true)
             }
             // 왼쪽 글이 길어도 D-day 와 일수는 제 폭을 지킨다
