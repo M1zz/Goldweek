@@ -31,16 +31,50 @@ class QATestCase: XCTestCase {
     /// 끼어드는 것(후원 창 · 다른 앱 소개 띠)을 치운다.
     func dismissInterruptions() {
         // 저장 뒤 "며칠 연휴" 축하 화면의 OK
-        let ok = app.buttons["OK"]
+        let ok = app.buttons["OK"].firstMatch
         if ok.waitForExistence(timeout: 2) { ok.tap() }
         let notNow = app.buttons["Not Now"]
         if notNow.waitForExistence(timeout: 1.5) { notNow.tap() }
     }
 
+    /// 기능을 알려 주는 말풍선이 떠 있으면 닫는다(떠 있는 동안 첫 누름이 먹힌다).
+    func dismissTip() {
+        let close = app.otherElements["TipView"].buttons["Close"].firstMatch
+        if close.waitForExistence(timeout: 2) { close.tap(); sleep(1) }
+    }
+
+    /// 앱이 스스로 띄우는 창(지침 설문 'Later' · 베타 초대 'Maybe Later' · 후원 'Not Now')을 닫는다. 닫았으면 true.
+    @discardableResult
+    func clearPopups() -> Bool {
+        for name in ["Later", "Maybe Later", "Not Now"] {
+            let b = app.buttons[name].firstMatch
+            if b.exists && b.isHittable {
+                qaShot(app, "popup-\(name)")
+                b.tap()
+                sleep(1)
+                return true
+            }
+        }
+        return false
+    }
+
+    /// 누르고 기대한 것이 뜨는지 본다. 그 사이 앱이 창을 끼워 넣었으면 닫고 한 번 더 누른다.
+    func tap(_ el: XCUIElement, expecting next: XCUIElement) -> Bool {
+        el.tap()
+        if next.waitForExistence(timeout: 4) { return true }
+        if clearPopups(), !next.exists, el.exists, el.isHittable { el.tap() }
+        return next.waitForExistence(timeout: 5)
+    }
+
     func goTab(_ index: Int) {
         let b = app.tabBars.firstMatch.buttons.element(boundBy: index)
-        XCTAssertTrue(b.waitForExistence(timeout: 15), "탭 막대가 떠야 한다")
+        if !b.waitForExistence(timeout: 15) { clearPopups() }
+        XCTAssertTrue(b.waitForExistence(timeout: 5), "탭 막대가 떠야 한다")
+        if !b.isHittable { clearPopups() }
         b.tap()
+        // 기능 말풍선이 떠 있으면 첫 누름은 말풍선을 닫는 데 쓰인다 — 탭이 안 바뀌었으면 한 번 더.
+        sleep(1)
+        if b.exists && !b.isSelected { b.tap() }
     }
 
     /// 목록이 게으르게 그려져 아래쪽 줄은 밀어야 생긴다.
@@ -54,20 +88,34 @@ class QATestCase: XCTestCase {
         return el.exists && el.isHittable
     }
 
+    /// 처음에는 꼭 필요한 것만 보인다 — 설정 맨 아래 '모든 기능 보기' 를 눌러 나머지를 꺼낸다(이미 꺼냈으면 지나간다).
+    func showAllFeatures() {
+        goTab(2)
+        let all = app.buttons["Show All Features"]
+        guard all.waitForExistence(timeout: 2) else { return }
+        XCTAssertTrue(scrollTo(all, max: 4), "'모든 기능 보기' 를 누를 수 있어야 한다")
+        all.tap()
+        XCTAssertTrue(all.waitForNonExistence(timeout: 5), "'모든 기능 보기' 를 누르면 나머지 기능이 나오고 단추는 사라져야 한다")
+        app.swipeDown(velocity: .fast)
+    }
+
     func openSettingsRow(_ title: String) {
         goTab(2)
+        if !app.buttons.matching(label(contains: title)).firstMatch.waitForExistence(timeout: 2) { showAllFeatures() }
         let row = app.buttons.matching(label(contains: title)).firstMatch
         XCTAssertTrue(scrollTo(row), "설정에 '\(title)' 줄이 있어야 한다")
         row.tap()
+        // 누르는 사이 앱이 창(베타 초대 등)을 띄웠으면 닫고, 아직 설정 첫 화면이면 다시 누른다.
+        sleep(1)
+        if clearPopups(), row.exists, row.isHittable { row.tap() }
     }
 
     func openHistory() {
         goTab(0)
         let h = app.buttons.matching(label(contains: "Leave History")).firstMatch
         XCTAssertTrue(h.waitForExistence(timeout: 10), "현황에 휴가 내역 줄이 있어야 한다")
-        h.tap()
-        // 저장 직후에는 알림 띠가 잠깐 위를 덮어 첫 누름이 먹지 않을 때가 있다 — 한 번 더 누른다.
-        if !app.navigationBars["Leave History"].waitForExistence(timeout: 4), h.exists { h.tap() }
+        // 저장 직후에는 알림 띠나 앱이 띄운 창이 첫 누름을 막을 때가 있다 — 치우고 한 번 더 누른다.
+        if !tap(h, expecting: app.navigationBars["Leave History"]), h.exists { h.tap() }
         XCTAssertTrue(app.navigationBars["Leave History"].waitForExistence(timeout: 5), "휴가 내역 화면이 열려야 한다")
     }
 
@@ -81,6 +129,13 @@ class QATestCase: XCTestCase {
         app = qaLaunchPlain(.en)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20), "다시 켠 뒤 첫 화면이 떠야 한다")
         qaDismissSystemAlerts()
+        // 켠 뒤 잠시 있다 뜨는 창(지침 설문 등)을 기다렸다 닫는다.
+        if app.staticTexts["What’s New in Goldweek"].waitForExistence(timeout: 2) {
+            dismissTip()   // 말풍선이 시트 위로 뜬다 — QAFirstRunTests 가 따로 본다
+            app.buttons["Continue"].tap()
+            sleep(1)
+        }
+        if app.buttons["Later"].firstMatch.waitForExistence(timeout: 2) { clearPopups() }
     }
 }
 
@@ -93,11 +148,11 @@ final class QACoreTests: QATestCase {
     func testRecommendation_addToSchedule_appearsInHistory() throws {
         app = qaLaunchDemo(.en, tab: 1)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
-        let cards = app.otherElements.matching(label(contains: "leave days required"))
+        let cards = app.otherElements.matching(label(contains: "leave days needed"))
         XCTAssertTrue(cards.firstMatch.waitForExistence(timeout: 10), "캘린더에 추천 연휴 카드가 있어야 한다")
         XCTAssertGreaterThanOrEqual(cards.count, 1)
-        let cardLabel = cards.firstMatch.label   // "Columbus Day Extended Leave, Oct 10, 2026 - Oct 14, 2026, 5-day holiday, 2 leave days required"
-        XCTAssertTrue(cardLabel.contains("-day holiday"), "추천에 며칠을 쉬는지 적혀 있어야 한다: \(cardLabel)")
+        let cardLabel = cards.firstMatch.label   // "Columbus Day Extended Leave, Oct 10, 2026 - Oct 14, 2026, 5-day break, leave days needed: 2"
+        XCTAssertTrue(cardLabel.contains("-day break"), "추천에 며칠을 쉬는지 적혀 있어야 한다: \(cardLabel)")
 
         let add = app.buttons["Add to Schedule"].firstMatch
         XCTAssertTrue(scrollTo(add), "추천 카드에 일정에 담기 단추가 있어야 한다")
@@ -105,12 +160,12 @@ final class QACoreTests: QATestCase {
         dismissInterruptions()
 
         openHistory()
-        XCTAssertTrue(historyRow("Recommended holiday").waitForExistence(timeout: 5),
+        XCTAssertTrue(historyRow("Recommended break").waitForExistence(timeout: 5),
                       "담은 추천이 휴가 내역에 있어야 한다")
 
         relaunchKeepingData()
         openHistory()
-        XCTAssertTrue(historyRow("Recommended holiday").waitForExistence(timeout: 5),
+        XCTAssertTrue(historyRow("Recommended break").waitForExistence(timeout: 5),
                       "다시 켠 뒤에도 담은 추천이 휴가 내역에 있어야 한다")
     }
 
@@ -167,10 +222,45 @@ final class QACoreTests: QATestCase {
         XCTAssertTrue(summary.waitForExistence(timeout: 8), "저장하면 현황으로 돌아와야 한다")
         XCTAssertTrue(summary.label.contains("12.5 remaining"), "반차 하나면 남은 연차는 12.5일이어야 한다: \(summary.label)")
 
+        // 데모의 '오늘' 은 2026년이지만 다시 켠 앱은 진짜 오늘의 해를 보여 준다 —
+        // 해가 바뀌면 현황 숫자로는 견줄 수 없어, 내역의 0.5일로 남았는지 본다.
         relaunchKeepingData()
-        let after = app.staticTexts.matching(label(contains: "of 20 days used")).firstMatch
-        XCTAssertTrue(after.waitForExistence(timeout: 8))
-        XCTAssertTrue(after.label.contains("12.5 remaining"), "다시 켠 뒤에도 12.5일이어야 한다: \(after.label)")
+        openHistory()
+        if app.buttons["2026"].waitForExistence(timeout: 3) { app.buttons["2026"].tap() }
+        let kept = app.buttons.matching(NSPredicate(format: "label CONTAINS '6/18(Thu)' AND label CONTAINS '0.5 day'")).firstMatch
+        XCTAssertTrue(kept.waitForExistence(timeout: 5), "다시 켠 뒤에도 6/18 반차가 0.5일로 내역에 있어야 한다")
+    }
+
+    /// 진짜 오늘에서 반차를 넣으면 남은 연차가 0.5일 줄고, 다시 켠 뒤에도 그 숫자다.
+    @MainActor
+    func testHalfDay_today_remainingSurvivesRelaunch() throws {
+        app = qaLaunchDemo(.en)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        relaunchKeepingData()
+        func remaining() -> Double? {
+            let t = app.staticTexts.matching(label(contains: "days used, ")).firstMatch
+            guard t.waitForExistence(timeout: 8) else { return nil }
+            return t.label.components(separatedBy: "used, ").last?.components(separatedBy: " ").first.flatMap(Double.init)
+        }
+        goTab(0)
+        dismissTip()
+        let before = try XCTUnwrap(remaining(), "현황에 남은 연차가 보여야 한다")
+        let options = app.buttons["Half Day, Type, Note"]
+        XCTAssertTrue(tap(app.buttons["Register Leave"], expecting: options) || tap(app.buttons["Register Leave"], expecting: options),
+                      "+ 를 누르면 휴가 넣기가 떠야 한다")
+        options.tap()
+        let half = app.buttons.matching(label(contains: "Half day")).firstMatch
+        XCTAssertTrue(half.waitForExistence(timeout: 5))
+        half.tap()
+        let save = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Register Annual'")).firstMatch
+        XCTAssertTrue(scrollTo(save, max: 8), "양식에 저장 단추가 있어야 한다")
+        save.tap()
+        dismissInterruptions()
+        sleep(2)
+        XCTAssertEqual(remaining(), before - 0.5, "반차 하나면 남은 연차가 0.5일 줄어야 한다")
+        relaunchKeepingData()
+        goTab(0)
+        XCTAssertEqual(remaining(), before - 0.5, "다시 켠 뒤에도 그대로여야 한다")
     }
 
     /// 캘린더에서 날짜를 눌러 바로 등록한다.
@@ -178,7 +268,7 @@ final class QACoreTests: QATestCase {
     func testCalendar_tapDate_addsLeave() throws {
         app = qaLaunchDemo(.en, tab: 1)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
-        let cell = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '24 days'")).firstMatch
+        let cell = app.buttons.matching(NSPredicate(format: "label == '24' OR label BEGINSWITH '24,'")).firstMatch
         XCTAssertTrue(cell.waitForExistence(timeout: 10), "6월 달력에 24일 칸이 있어야 한다")
         XCTAssertFalse(cell.label.contains("Annual Leave"), "24일은 아직 휴가가 아니어야 한다")
         cell.tap()
@@ -189,7 +279,7 @@ final class QACoreTests: QATestCase {
         app.buttons["Save"].tap()
         dismissInterruptions()
 
-        let after = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '24 days'")).firstMatch
+        let after = app.buttons.matching(NSPredicate(format: "label == '24' OR label BEGINSWITH '24,'")).firstMatch
         XCTAssertTrue(after.waitForExistence(timeout: 8))
         XCTAssertTrue(after.label.contains("Annual Leave"), "저장하면 달력의 그 날이 휴가로 보여야 한다: \(after.label)")
     }
@@ -284,9 +374,8 @@ final class QACoreTests: QATestCase {
         openSettingsRow("Country & Language")
         let country = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Country, '")).firstMatch
         XCTAssertTrue(country.waitForExistence(timeout: 5))
-        country.tap()
         let asia = app.buttons["Asia"]
-        XCTAssertTrue(asia.waitForExistence(timeout: 5), "대륙별 나라 목록이 떠야 한다")
+        XCTAssertTrue(tap(country, expecting: asia), "대륙별 나라 목록이 떠야 한다")
         asia.tap()
         let japan = app.buttons.matching(label(contains: "Japan")).firstMatch
         XCTAssertTrue(scrollTo(japan, max: 6), "아시아에 일본이 있어야 한다")
@@ -303,6 +392,7 @@ final class QACoreTests: QATestCase {
         XCTAssertTrue(scrollTo(row))
         XCTAssertTrue(row.label.contains("Japan"), "설정의 나라가 일본으로 보여야 한다: \(row.label)")
 
+        showAllFeatures()
         let holidays = app.buttons.matching(label(contains: "Holidays & Breaks")).firstMatch
         XCTAssertTrue(scrollTo(holidays))
         holidays.tap()
@@ -343,6 +433,8 @@ final class QACoreTests: QATestCase {
 
         relaunchKeepingData()
         openSettingsRow("Holidays & Breaks")
+        // 다시 켠 앱은 진짜 오늘의 해를 보여 준다 — 넣은 해(2026)를 고른다.
+        if app.buttons["2026"].waitForExistence(timeout: 3) { app.buttons["2026"].tap() }
         let again = app.staticTexts.matching(label(contains: "QA Founders Day")).firstMatch
         _ = scrollTo(again, max: 12)
         XCTAssertTrue(again.exists, "다시 켠 뒤에도 넣은 공휴일이 있어야 한다")
@@ -353,6 +445,9 @@ final class QACoreTests: QATestCase {
     func testWeekStart_monday_changesCalendar() throws {
         app = qaLaunchDemo(.en)
         openSettingsRow("Country & Language")
+        // 근무 형태는 데모로 다시 켜도 남는다 — 파트타임이면 요일 단추가 겹치므로 고정 근무로 둔다.
+        let fixed = app.buttons.matching(label(contains: "Fixed schedule")).firstMatch
+        if fixed.waitForExistence(timeout: 5), !fixed.isSelected { fixed.tap() }
         let week = app.buttons.matching(label(contains: "Week starts on")).firstMatch
         XCTAssertTrue(scrollTo(week), "한 주의 시작 요일 줄이 있어야 한다")
         week.tap()
@@ -368,6 +463,12 @@ final class QACoreTests: QATestCase {
             return t.exists ? (n, t.frame.minX) : nil
         }.sorted { $0.1 < $1.1 }
         XCTAssertEqual(headers.first?.0, "Mon", "월요일 시작으로 바꿨으면 캘린더 첫 칸이 월요일이어야 한다: \(headers.map { $0.0 })")
+
+        relaunchKeepingData()
+        openSettingsRow("Country & Language")
+        let kept = app.buttons.matching(label(contains: "Week starts on")).firstMatch
+        XCTAssertTrue(scrollTo(kept))
+        XCTAssertTrue(kept.label.contains("Mon"), "다시 켠 뒤에도 월요일 시작이어야 한다: \(kept.label)")
     }
 
     // MARK: 4. 지난 휴가 사진으로 불러오기 · 공유 — 들어가는 길까지만

@@ -5,8 +5,8 @@
 //  화면을 알아보는 도구(단언 없음). 환경변수 QA_SCRIPT 에 적힌 명령을 차례로 따른다.
 //  QA_SCRIPT 가 없으면 아무것도 하지 않고 건너뛴다 — 보통 실행에서는 돌지 않는다.
 //
-//  명령(";;" 로 나눔): demo ko|en [tab] · plain ko|en · terminate · tap <글/식별자> · tapc <글 일부> ·
-//  tab <n> · up · down · left · right · dump [제목] · shot <이름> · type <글> · wait <초> · sys · back · at <x> <y>
+//  명령(";;" 로 나눔): demo ko|en [tab] · plain ko|en · terminate · home · tap <글/식별자> · tapc <글 일부> ·
+//  fresh ko|en (언어 말고는 아무 인자 없이 켠다 — 첫 안내 보기) · auto <n> (맨 아래 단추를 눌러 가며 n 화면 적기) · tab <n> · up · down · left · right · dump [제목] · shot <이름> · type <글> · wait <초> · sys · back · at <x> <y>
 //
 
 import XCTest
@@ -38,6 +38,27 @@ final class QAExplore: XCTestCase {
                     app = qaLaunchPlain(lang, extra: extra)
                 }
                 sleep(3)
+            case "fresh":
+                app = XCUIApplication()
+                app.launchArguments = (arg.hasPrefix("ko") ? QALang.ko : QALang.en).args
+                app.launch()
+                sleep(3)
+            case "auto":
+                for step in 0..<(Int(arg) ?? 10) {
+                    qaDismissSystemAlerts()
+                    print(qaDump(app, "auto \(step)"))
+                    qaShot(app, "auto-\(step)")
+                    if app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable { break }
+                    let bottom = app.buttons.allElementsBoundByIndex
+                        .filter { $0.isEnabled && $0.isHittable && $0.frame.width > 150 }
+                        .max { $0.frame.maxY < $1.frame.maxY }
+                    guard let bottom else { print("QA| !! 누를 단추 없음"); break }
+                    print("QA| auto 누름: \(bottom.label)")
+                    bottom.tap()
+                    sleep(2)
+                }
+            case "home":
+                XCUIDevice.shared.press(.home)
             case "terminate":
                 app.terminate()
             case "tap":

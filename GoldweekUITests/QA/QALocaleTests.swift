@@ -39,6 +39,7 @@ final class QALocaleTests: QATestCase {
         app = qaLaunchDemo(lang)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20), "[\(tag)] 첫 화면이 떠야 한다")
         XCTAssertEqual(app.tabBars.firstMatch.buttons.count, 3, "[\(tag)] 탭이 셋이어야 한다")
+        settle()
         check("home")
 
         // 휴가 넣기 (식별자 plus)
@@ -52,6 +53,7 @@ final class QALocaleTests: QATestCase {
             findings.append("[\(tag)] 현황에 휴가 넣기(+) 단추가 없다")
         }
 
+        settle()
         // 휴가 내역 (현황에서 > 가 달린 줄)
         let historyRow = app.buttons.containing(.image, identifier: "chevron.forward").firstMatch
         if historyRow.waitForExistence(timeout: 5) {
@@ -84,8 +86,9 @@ final class QALocaleTests: QATestCase {
         goTab(2)
         sleep(1)
         check("settings")
+        revealAll()
         var visited = Set<String>()
-        for page in 0..<3 {
+        for page in 0..<4 {
             if page > 0 { app.swipeUp(velocity: .slow); sleep(1); check("settings-p\(page + 1)") }
             var i = 0
             while true {
@@ -115,6 +118,36 @@ final class QALocaleTests: QATestCase {
 
         for f in findings { print("QA| FINDING \(f)") }
         XCTAssertTrue(findings.isEmpty, "\(findings.count)건:\n" + findings.joined(separator: "\n"))
+    }
+
+    /// 켠 뒤 잠시 있다 스스로 뜨는 창(지침 설문 · 베타 초대)은 맨 아래 단추가 '나중에' 다 — 그것으로 닫는다.
+    private func settle() {
+        sleep(4)
+        let tab = app.tabBars.firstMatch
+        for _ in 0..<2 where !(tab.exists && tab.isHittable) {
+            qaShot(app, "\(tag)-popup")
+            app.buttons.allElementsBoundByIndex.filter { $0.isHittable }.max { $0.frame.maxY < $1.frame.maxY }?.tap()
+            sleep(1)
+        }
+    }
+
+    /// 설정 맨 아래의 '모든 기능 보기'(> 가 없는 마지막 줄)를 눌러 숨은 줄까지 꺼낸다.
+    private func revealAll() {
+        app.swipeUp(velocity: .slow)
+        let tabTop = app.tabBars.firstMatch.frame.minY
+        let chevrons = Set(app.buttons.containing(.image, identifier: "chevron.forward").allElementsBoundByIndex.map { $0.label })
+        let last = app.buttons.allElementsBoundByIndex
+            .filter { $0.frame.width > 300 && $0.frame.maxY < tabTop }
+            .max { $0.frame.maxY < $1.frame.maxY }
+        if let last, !chevrons.contains(last.label) {
+            last.tap()
+            sleep(1)
+            check("settings-all")
+            let after = Set(app.buttons.containing(.image, identifier: "chevron.forward").allElementsBoundByIndex.map { $0.label })
+            if after.subtracting(chevrons).isEmpty { findings.append("[\(tag)] '모든 기능 보기' 를 눌러도 새 줄이 안 나온다") }
+        }
+        app.swipeDown(velocity: .fast)
+        sleep(1)
     }
 
     // MARK: 한 화면 보기
