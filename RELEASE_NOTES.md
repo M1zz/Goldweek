@@ -5,20 +5,23 @@
 ### 앱스토어 (한국어)
 
 새해에도 다가오는 연휴가 바로 이어져 보여요
-한 해 휴가 플랜을 캘린더 탭에서 볼 수 있어요
+플러스의 한 해 휴가 플랜을 캘린더 탭에서 봐요
 위젯 글자가 더 커졌어요
+아주 큰 글자에서도 날짜가 잘리지 않아요
 
 ### App Store (English)
 
 Upcoming holidays now carry over into the new year
-Find your best year of leave in the Calendar tab
+Plus: your best year of leave, in the Calendar tab
 Widget text is larger and easier to read
+Dates stay readable at the largest text sizes
 
 ### App Store (en-GB)
 
 Upcoming holidays now carry over into the new year
-Find your best year of leave in the Calendar tab
+Plus: your best year of leave, in the Calendar tab
 Widget text is larger and easier to read
+Dates stay readable at the largest text sizes
 
 ### App Store (zh-Hans)
 
