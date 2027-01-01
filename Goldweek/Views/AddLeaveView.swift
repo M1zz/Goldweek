@@ -2146,6 +2146,9 @@ private struct QuickAddMonthGrid: View {
                 Text(verbatim: "\(calendar.component(.day, from: date))")
                     .font(.body.weight(isLeave ? .bold : .regular))
                     .monospacedDigit()
+                    // 일곱 칸 격자라 칸은 넓힐 수 없다. 가장 큰 글자에서도 '…' 로 자르지 않고 칸에 맞춰 줄인다(캘린더 탭과 같다)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.4)
                     .underline(differentiateWithoutColor && off && weekday != 1 && weekday != 7)
                     .foregroundStyle(isLeave ? Color.white
                                      : off ? (weekday == 7 ? AppTheme.Colors.brand : AppTheme.Colors.holiday)
