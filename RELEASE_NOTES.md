@@ -1,5 +1,157 @@
 # Goldweek 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+새해에도 다가오는 연휴가 바로 이어져 보여요
+한 해 휴가 플랜을 캘린더 탭에서 볼 수 있어요
+위젯 글자가 더 커졌어요
+
+### App Store (English)
+
+Upcoming holidays now carry over into the new year
+Find your best year of leave in the Calendar tab
+Widget text is larger and easier to read
+
+### App Store (en-GB)
+
+Upcoming holidays now carry over into the new year
+Find your best year of leave in the Calendar tab
+Widget text is larger and easier to read
+
+### App Store (zh-Hans)
+
+跨年后，接下来的假期也能接着显示
+可在日历标签页查看全年休假方案
+小组件文字更大、更易读
+
+### App Store (zh-Hant)
+
+跨年後，接下來的假期也能接著顯示
+可在日曆分頁查看全年休假方案
+小工具文字更大、更易讀
+
+### App Store (Japanese)
+
+年をまたいでも次の連休が続けて表示されます
+1年の休暇プランをカレンダータブで見られます
+ウィジェットの文字が大きくなりました
+
+### App Store (Russian)
+
+Ближайшие праздники видны и после Нового года
+Лучший план отпуска на год во вкладке «Календарь»
+Текст в виджетах стал крупнее
+
+### App Store (Spanish)
+
+Los próximos festivos siguen visibles en el año nuevo
+Tu mejor plan anual, en la pestaña Calendario
+El texto de los widgets es más grande
+
+### App Store (German)
+
+Kommende Feiertage laufen ins neue Jahr weiter
+Dein bester Jahresurlaub steht im Kalender-Tab
+Die Schrift in den Widgets ist größer
+
+### App Store (French)
+
+Les prochains jours fériés suivent la nouvelle année
+Votre meilleur plan annuel est dans l'onglet Calendrier
+Le texte des widgets est plus grand
+
+### App Store (Italian)
+
+Le prossime festività proseguono nel nuovo anno
+Il miglior piano ferie annuale è nella scheda Calendario
+Il testo dei widget è più grande
+
+### App Store (pt-BR)
+
+Os próximos feriados continuam na virada do ano
+Seu melhor plano do ano está na aba Calendário
+O texto dos widgets ficou maior
+
+### App Store (Thai)
+
+วันหยุดถัดไปแสดงต่อเนื่องข้ามปีใหม่
+ดูแผนลาพักทั้งปีได้ในแท็บปฏิทิน
+ตัวอักษรบนวิดเจ็ตใหญ่ขึ้น
+
+### App Store (Vietnamese)
+
+Ngày lễ sắp tới hiển thị liền mạch sang năm mới
+Xem kế hoạch nghỉ phép cả năm trong thẻ Lịch
+Chữ trên tiện ích lớn hơn, dễ đọc hơn
+
+### App Store (Czech)
+
+Nadcházející svátky navazují i do nového roku
+Nejlepší roční plán volna najdete na kartě Kalendář
+Text ve widgetech je větší
+
+### App Store (Danish)
+
+Kommende helligdage fortsætter ind i det nye år
+Find årets bedste ferieplan under fanen Kalender
+Teksten i widgets er større
+
+### App Store (Greek)
+
+Οι επόμενες αργίες συνεχίζονται στη νέα χρονιά
+Δείτε το ετήσιο πλάνο αδειών στην καρτέλα Ημερολόγιο
+Τα γράμματα στα widget είναι μεγαλύτερα
+
+### App Store (Finnish)
+
+Tulevat pyhät jatkuvat uuden vuoden yli
+Löydä vuoden paras lomasuunnitelma Kalenteri-välilehdeltä
+Widgetien teksti on suurempi
+
+### App Store (Indonesian)
+
+Libur berikutnya tetap tampil hingga tahun baru
+Lihat rencana cuti setahun di tab Kalender
+Teks widget kini lebih besar
+
+### App Store (Norwegian Bokmål)
+
+Kommende helligdager fortsetter inn i det nye året
+Finn årets beste ferieplan i Kalender-fanen
+Teksten i widgetene er større
+
+### App Store (Dutch)
+
+Komende feestdagen lopen door in het nieuwe jaar
+Vind je beste verlofplan van het jaar in de tab Agenda
+De tekst in widgets is groter
+
+### App Store (Polish)
+
+Nadchodzące święta są widoczne także po Nowym Roku
+Najlepszy plan urlopu na rok jest w karcie Kalendarz
+Tekst w widżetach jest większy
+
+### App Store (Swedish)
+
+Kommande helgdagar fortsätter in på nya året
+Hitta årets bästa ledighetsplan under fliken Kalender
+Texten i widgetarna är större
+
+### App Store (Turkish)
+
+Yaklaşan tatiller yeni yılda da kesintisiz görünür
+Yıllık izin planını Takvim sekmesinde bul
+Araç takımı yazıları artık daha büyük
+
+### App Store (Arabic)
+
+تستمر العطل القادمة في الظهور مع بداية العام الجديد
+اعثر على أفضل خطة إجازات للسنة في تبويب التقويم
+أصبح نص الأدوات أكبر وأسهل قراءة
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
