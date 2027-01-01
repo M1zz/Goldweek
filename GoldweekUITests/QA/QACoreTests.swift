@@ -108,6 +108,8 @@ class QATestCase: XCTestCase {
         // 누르는 사이 앱이 창(베타 초대 등)을 띄웠으면 닫고, 아직 설정 첫 화면이면 다시 누른다.
         sleep(1)
         if clearPopups(), row.exists, row.isHittable { row.tap() }
+        // 앱이 띄운 창이 첫 누름을 먹고 그대로 닫히기도 한다 — 아직 설정 첫 화면이면 한 번 더 누른다.
+        if app.navigationBars["Settings"].exists, row.exists, row.isHittable { sleep(1); row.tap() }
     }
 
     func openHistory() {

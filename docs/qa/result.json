@@ -1,85 +1,472 @@
 {
-  "date": "2026-12-15",
-  "commit": "0bbee93",
+  "date": "2027-01-02",
+  "commit": "db9456a",
   "verdict": "needs-human",
-  "passed": 18,
-  "failed": 1,
+  "passed": 38,
+  "failed": 2,
   "bugs": [
     {
-      "id": "QA-1",
-      "title": "설정 ▸ 데이터 관리의 '휴가 자료 초기화' 를 눌러도 확인 창이 안 뜨고 아무 일도 없다 (네 번 중 네 번, 손으로 한 번 확인 필요)",
-      "severity": "medium",
-      "locale": "en-US",
-      "test": "GoldweekUITests/QAButtonTests/testResetData_asksBeforeDeleting"
-    },
-    {
-      "id": "QA-2",
-      "title": "요금제 화면에서 '74% 절약' 딱지가 연간 가격 글자를 가린다",
+      "id": "QA-3",
+      "title": "휴가 넣기가 \"금색 날이 더 길게 쉰다\" 고 안내하는데 표시된 날은 회색이라 무엇을 말하는지 알 수 없다",
       "severity": "low",
       "locale": "ko, en-US",
-      "test": ""
+      "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold"
+    },
+    {
+      "id": "QA-4",
+      "title": "자세한 휴가 양식의 길이와 휴가 종류 사이에 빈 줄이 하나 있다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow"
     }
   ],
   "notChecked": [
     "다국어 나머지 23개 언어(de, es, fr, it, ja, pt-BR, zh-Hans, zh-Hant, ru, id, nl, sv, nb, da, fi, pl, cs, el, tr, th, vi, en-GB, ar) — 이번 실행 범위 밖",
-    "새로 깐 직후의 첫 실행(온보딩)",
-    "따로 받은 휴가(대체휴무 · 포상휴가)와 만료일 — Pro 전용이라 결제 없이는 못 넣음",
-    "사진으로 휴가 내역 불러오기 — 사진 고르기 · 글자 인식은 사람이 봐야 함",
-    "홈 화면 위젯",
-    "iCloud 백업 · 복원, 가족과 일정 공유",
-    "캘린더 앱으로 보내기 · 캘린더에서 불러오기",
-    "실제 결제 · 구매 복원 · 선물 · 오퍼 코드",
-    "지역별 공휴일 · 주말 요일 · 근무 형태를 바꾼 결과",
-    "총 연차 · 나라 · 내 공휴일 말고 다른 설정이 다시 켠 뒤 남는지",
-    "설정 아래 화면 안쪽 단추(휴가 종류 · 색, 가족 행사, 휴가 스타일, 타임머신, 방학, 도움말 · 지원)",
-    "iPad · visionOS · macOS 판",
-    "QA 중 앱이 스스로 iCloud 백업을 한 것으로 보임(Last backup 12:31 AM) — 이 계정의 골드위크 백업이 데모 자료로 덮였는지 사람이 확인"
+    "현황 제안 카드 — 앱을 지우고 다시 깔아도 이 기기에서는 카드가 안 떠서 눌러 보지 못했다",
+    "한 해 휴가 플랜 내용 — Plus 결제가 있어야 열려서 못 봤다",
+    "홈 화면 위젯 — 위젯 글자 크기와 숫자를 자동으로 보지 못했다(릴리즈 노트에 적힌 것)",
+    "따로 받은 휴가와 만료일 — Pro 결제가 있어야 해서 못 봤다",
+    "사진으로 휴가 내역 불러오기 — 사진 고르기와 글자 인식은 자동으로 못 본다",
+    "iCloud 백업 · 복원 · 일정 공유 — 시뮬레이터에 iCloud 계정이 없다",
+    "캘린더 앱과 주고받기 — 캘린더 권한과 실제 일정이 필요해 켜 보지 않았다",
+    "실제 결제 · 구매 복원 · 선물 — 누르기 전까지만 봤다",
+    "교대 근무 · 이월 · 휴가 종류와 색 편집 · 타임머신 · 방학 넣기의 결과",
+    "Siri 와 단축어",
+    "iPad · visionOS · macOS 판"
   ],
   "suspects": [
     {
-      "id": "QA-S1",
-      "title": "나라가 미국인데 나라 고르기 아래에 \"You're in custom mode, so there are no built-in holidays\" 라고 적혀 있다",
+      "id": "QA-S6",
+      "title": "릴리즈 노트는 한 해 휴가 플랜을 캘린더 탭에서 볼 수 있다고만 하는데 무료에서는 Plus 잠금이다",
+      "severity": "low",
+      "locale": "ko, en-US",
+      "test": ""
+    },
+    {
+      "id": "QA-S7",
+      "title": "앱 안 \"새로운 기능\" 에 2026.53.1 릴리즈 노트의 세 가지가 하나도 없다",
       "severity": "low",
       "locale": "en-US",
       "test": ""
     },
     {
-      "id": "QA-S2",
-      "title": "추천의 '일정에 담기' 를 처음 누른 순간 후원 창이 위를 덮는다(추천은 담김)",
+      "id": "QA-S8",
+      "title": "주말을 금 · 토로 바꿔도 휴가 넣기 달력의 요일 줄은 일요일이 빨간색이다(캘린더 탭은 맞게 바뀐다)",
       "severity": "low",
       "locale": "en-US",
       "test": ""
     },
     {
-      "id": "QA-S3",
-      "title": "복수형: \"1 day of leave → 1 days off\", \"1 leave days required\"",
+      "id": "QA-S9",
+      "title": "영어 스토어 설명의 나라 수가 안 맞는다: 제목은 42개인데 본문은 다섯 나라 + 36개 = 41개, 앱에는 43개",
       "severity": "low",
       "locale": "en-US",
-      "test": ""
-    },
-    {
-      "id": "QA-S4",
-      "title": "캘린더 날짜 칸의 VoiceOver 이름이 \"8 days, Annual Leave\" 이고, 범례는 연차를 Green 이라 읽는데 화면은 금색이다",
-      "severity": "low",
-      "locale": "en-US",
-      "test": ""
-    },
-    {
-      "id": "QA-S5",
-      "title": "데모(스크린샷) 모드가 현황 제안 카드에 답한 것을 안 비운다 — 화면 시험 · 스크린샷이 앞 실행에 따라 달라짐",
-      "severity": "low",
-      "locale": "",
       "test": ""
     }
   ],
-  "device": "iPhone 16 Plus 실기기 (POS-KJ29XWKT6H)",
-  "locales": ["ko", "en-US"],
+  "device": "iPhone 16 Plus 시뮬레이터 (iOS 27.0)",
+  "locales": [
+    "ko",
+    "en-US"
+  ],
   "failures": [
     {
-      "feature": "휴가 자료 초기화",
-      "what": "데이터 관리에서 '휴가 자료 초기화' 를 눌렀는데 확인 창이 안 뜨고 자료도 그대로다",
-      "test": "GoldweekUITests/QAButtonTests/testResetData_asksBeforeDeleting",
+      "feature": "휴가 넣기의 금색 날 안내",
+      "what": "안내는 금색 날이 더 길게 쉰다고 하는데 표시된 칸은 회색이었다",
+      "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold",
       "locale": "en-US"
+    },
+    {
+      "feature": "자세한 휴가 양식",
+      "what": "길이와 휴가 종류 사이에 아무것도 없는 빈 줄이 하나 있었다",
+      "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow",
+      "locale": "en-US"
+    }
+  ],
+  "checks": [
+    {
+      "area": "버튼",
+      "feature": "휴가 자료 초기화",
+      "what": "지난번 실패. 새로 깐 앱에서 누르니 지우기 전에 확인 창이 떴고, 취소하니 자료가 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAButtonTests/testResetData_asksBeforeDeleting"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "첫 안내(영어)",
+      "what": "새로 깐 앱에서 총 연차를 16일로 정하니 현황이 16일로 시작하고, 다시 켜도 안내 없이 16일이었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAFirstRunTests/testOnboarding_en_setsTotalLeave_andDoesNotRepeat"
+    },
+    {
+      "area": "다국어",
+      "feature": "첫 안내(한국어)",
+      "what": "새로 깐 앱에서 끝까지 지나갔다. 나라가 한국으로 골라져 있고 번역 안 된 글이 없었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "GoldweekUITests/QAFirstRunTests/testOnboarding_ko_isFullyKorean"
+    },
+    {
+      "area": "저장",
+      "feature": "휴가 스타일(새로 깐 앱)",
+      "what": "선호하는 길이를 1-2일로 고르고 다시 켜니 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAFirstRunTests/testVacationStyle_freshInstall_survivesRelaunch"
+    },
+    {
+      "area": "버튼",
+      "feature": "새로운 기능 안내",
+      "what": "시트 위를 다른 말풍선이 가리지 않았다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAFirstRunTests/testWhatsNew_isNotCoveredByTip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "연휴 추천 담기",
+      "what": "추천 카드를 일정에 담으니 휴가 내역에 있고, 다시 켜도 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testRecommendation_addToSchedule_appearsInHistory"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "휴가 넣기",
+      "what": "현황의 +로 넣으니 남은 연차가 줄고, 다시 켜도 내역에 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testAddLeave_reducesRemaining_andSurvivesRelaunch"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "반차 기록",
+      "what": "0.5일로 빠지고 다시 켜도 내역에 0.5일로 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testHalfDay_recordedAsHalf"
+    },
+    {
+      "area": "저장",
+      "feature": "오늘 날짜에서 반차",
+      "what": "진짜 오늘에서 넣으니 남은 연차가 0.5일 줄고 다시 켜도 같은 숫자였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testHalfDay_today_remainingSurvivesRelaunch"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "캘린더에서 날짜 눌러 등록",
+      "what": "누른 날짜로 넣기 화면이 열리고 저장하니 달력에 휴가로 표시됐다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testCalendar_tapDate_addsLeave"
+    },
+    {
+      "area": "저장",
+      "feature": "휴가 고치기",
+      "what": "이틀 휴가를 반차로 바꾸니 날 수가 바뀌고 다시 켜도 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testEditLeave_changeLength_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "휴가 지우기",
+      "what": "지우니 남은 연차가 돌아오고 다시 켜도 없었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testDeleteLeave_staysDeletedAfterRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "총 연차 설정",
+      "what": "21일로 바꾸니 현황에 나오고 다시 켜도 21일이었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testTotalLeave_setting_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "나라 바꾸기",
+      "what": "미국에서 일본으로 바꾸니 공휴일 목록이 바뀌고 다시 켜도 일본이었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testCountry_change_swapsHolidays_andSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "공휴일 직접 넣기",
+      "what": "넣은 공휴일이 목록에 있고 다시 켜도 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testCustomHoliday_add_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "한 주의 시작 요일",
+      "what": "월요일로 바꾸니 캘린더 첫 칸이 월요일이고 다시 켜도 월요일이었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testWeekStart_monday_changesCalendar"
+    },
+    {
+      "area": "버튼",
+      "feature": "사진 불러오기 · 휴가 계획 공유로 가는 길",
+      "what": "현황의 더 보기에 두 줄이 모두 있었다(들어가는 길까지만)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QACoreTests/testMoreMenu_hasImportAndShare"
+    },
+    {
+      "area": "저장",
+      "feature": "지역 고르기",
+      "what": "캘리포니아를 고르니 세자르 차베스의 날이 더해지고 다시 켜도 캘리포니아였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QASettingsTests/testRegion_california_addsLocalHoliday_andSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "공휴일 끄기",
+      "what": "끈 공휴일이 캘린더에서 사라지고 다시 켜도 꺼져 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QASettingsTests/testHolidayOff_hidesFromCalendar_andSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "파트타임 쉬는 요일",
+      "what": "금요일을 쉬는 날로 두니 연차에서 빠지지 않고 다시 켜도 남았다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QASettingsTests/testPartTime_fridayOff_notDeducted_andSurvivesRelaunch"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "반반차 기록",
+      "what": "하나 넣으니 남은 연차가 12.75일로 보였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QASettingsTests/testQuarterDay_recordedAsQuarter"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "반반차를 VoiceOver 로 듣기",
+      "what": "읽어 주는 숫자도 화면과 같은 12.75일이었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QASettingsTests/testQuarterDay_voiceOverReadsSameNumber"
+    },
+    {
+      "area": "버튼",
+      "feature": "연휴를 링크로 보내기",
+      "what": "공유 창이 뜨고 복사하니 캘린더로 돌아왔다(받는 쪽은 못 봄)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QASettingsTests/testSendBreakAsLink_opensShareSheet"
+    },
+    {
+      "area": "저장",
+      "feature": "주말 요일 바꾸기",
+      "what": "금 · 토로 바꾸니 일요일이 연차로 세어지고 다시 켜도 금 · 토였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAMoreTests/testWeekend_friSat_changesLeaveCount_andSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "성수기 피하기 스위치",
+      "what": "바꾸고 다시 켜도 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAMoreTests/testVacationStyle_switch_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "성수기 피하기 스위치(보통으로 켠 앱)",
+      "what": "데모 모드가 아닌 앱에서 바꾸고 다시 켜도 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAMoreTests/testVacationStyle_plainLaunch_survivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "가족 기념일",
+      "what": "넣은 기념일이 목록에 있고 다시 켜도 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAMoreTests/testFamilyOccasion_add_survivesRelaunch"
+    },
+    {
+      "area": "버튼",
+      "feature": "도움말 · 지원 안쪽",
+      "what": "앱 안 화면 8개를 하나씩 눌러 모두 열렸다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAMoreTests/testHelpRows_openAndReturn"
+    },
+    {
+      "area": "버튼",
+      "feature": "요금제 화면",
+      "what": "가격 · 구매 복원 · 약관이 보이고 사지 않고 돌아왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAButtonTests/testPaywall_showsPrices_andCanLeave"
+    },
+    {
+      "area": "버튼",
+      "feature": "캘린더 보기 범위와 달 넘기기",
+      "what": "1 · 2 · 3 · 6개월 · 1년과 앞뒤 달이 모두 반응했다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAButtonTests/testCalendar_rangeAndMonthButtons"
+    },
+    {
+      "area": "버튼",
+      "feature": "휴가 넣기 닫기",
+      "what": "다가올 · 지난 휴가를 오가고 닫으니 아무것도 안 들어갔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAButtonTests/testAddSheet_toggleAndClose_addsNothing"
+    },
+    {
+      "area": "버튼",
+      "feature": "휴가 내역 거르기",
+      "what": "연도 · 필터 · 종류별 합계가 모두 반응했다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAButtonTests/testHistory_filtersRespond"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 주요 화면",
+      "what": "현황 · 넣기 · 내역 · 고치기 · 캘린더 · 설정 아래 11개 화면에 번역 안 된 글과 막다른 화면이 없었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QALocaleTests/testEnglishUS_mainScreens"
+    },
+    {
+      "area": "다국어",
+      "feature": "한국어 주요 화면",
+      "what": "같은 화면들에 번역 안 된 글과 막다른 화면이 없었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "GoldweekUITests/QALocaleTests/testKorean_mainScreens"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "새해에도 이어지는 연휴",
+      "what": "오늘(2027-01-02)로 켜니 현황에 1월 18일부터 다가오는 공휴일이, 캘린더에 2027년 추천이 보였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testUpcomingHolidays_shownForRealToday"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "한 해 휴가 플랜 자리",
+      "what": "캘린더 탭 맨 아래에 있고, 무료에서 누르니 Plus 요금제 화면이 떴다(플랜 내용은 못 봄)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testYearPlan_isInCalendarTab"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "42개 나라",
+      "what": "대륙마다 세니 홍콩 · 대만까지 43개였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testCountryList_has42Countries"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 단수 표기",
+      "what": "하루만 고르니 \"1 day of leave → 1 day off\" 로 적혔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testSingleDay_usesSingular"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "휴가 넣기의 금색 날 안내",
+      "what": "안내는 금색 날이 더 길게 쉰다고 하는데 표시된 칸은 회색이었다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testAddSheet_goldDaysAreGold"
+    },
+    {
+      "area": "버튼",
+      "feature": "자세한 휴가 양식",
+      "what": "길이와 휴가 종류 사이에 아무것도 없는 빈 줄이 하나 있었다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAReleaseTests/testLeaveForm_hasNoEmptyRow"
+    },
+    {
+      "area": "버튼",
+      "feature": "현황 제안 카드",
+      "what": "앱을 지우고 다시 깔아도 이 기기에서는 카드가 안 떠서 눌러 보지 못했다",
+      "result": "skip",
+      "locale": "",
+      "test": "GoldweekUITests/QAButtonTests/testHomeOfferCard_buttonsRespond"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "한 해 휴가 플랜 내용",
+      "what": "Plus 결제가 있어야 열려서 못 봤다",
+      "result": "skip",
+      "locale": "",
+      "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "홈 화면 위젯",
+      "what": "위젯 글자 크기와 숫자를 자동으로 보지 못했다(릴리즈 노트에 적힌 것)",
+      "result": "skip",
+      "locale": "",
+      "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "따로 받은 휴가와 만료일",
+      "what": "Pro 결제가 있어야 해서 못 봤다",
+      "result": "skip",
+      "locale": "",
+      "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "사진으로 휴가 내역 불러오기",
+      "what": "사진 고르기와 글자 인식은 자동으로 못 본다",
+      "result": "skip",
+      "locale": "",
+      "test": ""
+    },
+    {
+      "area": "저장",
+      "feature": "iCloud 백업 · 복원 · 일정 공유",
+      "what": "시뮬레이터에 iCloud 계정이 없다",
+      "result": "skip",
+      "locale": "",
+      "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "캘린더 앱과 주고받기",
+      "what": "캘린더 권한과 실제 일정이 필요해 켜 보지 않았다",
+      "result": "skip",
+      "locale": "",
+      "test": ""
+    },
+    {
+      "area": "버튼",
+      "feature": "실제 결제 · 구매 복원 · 선물",
+      "what": "누르기 전까지만 봤다",
+      "result": "skip",
+      "locale": "",
+      "test": ""
     }
   ]
 }

@@ -56,6 +56,14 @@ final class QASettingsTests: QATestCase {
     func testPartTime_fridayOff_notDeducted_andSurvivesRelaunch() throws {
         app = qaLaunchDemo(.en)
         openSettingsRow("Country & Language")
+        // 주말은 데모로 다시 켜도 남는다 — 앞 시험이 금 · 토로 두었으면 금요일 단추가 없으므로 토 · 일로 되돌린다.
+        let weekend = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Weekend, '")).firstMatch
+        XCTAssertTrue(weekend.waitForExistence(timeout: 5))
+        if !weekend.label.contains("Sun") {
+            weekend.tap()
+            app.buttons["Sat · Sun"].tap()
+            XCTAssertTrue(app.buttons["Weekend, Sat · Sun"].waitForExistence(timeout: 4))
+        }
         app.buttons.matching(label(contains: "Part-time")).firstMatch.tap()
         let fri = app.buttons["Fri"]
         XCTAssertTrue(fri.waitForExistence(timeout: 5) && scrollTo(fri), "정해진 쉬는 요일을 고를 수 있어야 한다")
