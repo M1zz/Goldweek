@@ -551,6 +551,19 @@ final class CulturalFestivalTests: XCTestCase {
     // MARK: - 휴가 넣기 요약
 
     /// 하루짜리는 하루로 적는다 ("1 days off" 가 아니라 "1 day off").
+    /// 주말에 열어 1월 15일을 한 번 누르면 15일 하루다 — 미리 골라져 있던 1월 3일부터 이어지지 않는다
+    @MainActor
+    func testQuickAddFirstTapStartsFresh() {
+        let cal = Calendar.app
+        func d(_ n: Int) -> Date { cal.date(from: DateComponents(year: 2027, month: 1, day: n))! }
+        let first = QuickAddLeaveSheet.range(afterTapping: d(15), start: d(3), end: d(3), hasPicked: false, calendar: cal)
+        XCTAssertEqual(first.0, d(15)); XCTAssertEqual(first.1, d(15))
+        let second = QuickAddLeaveSheet.range(afterTapping: d(18), start: first.0, end: first.1, hasPicked: true, calendar: cal)
+        XCTAssertEqual(second.0, d(15)); XCTAssertEqual(second.1, d(18))
+        let third = QuickAddLeaveSheet.range(afterTapping: d(20), start: second.0, end: second.1, hasPicked: true, calendar: cal)
+        XCTAssertEqual(third.0, d(20)); XCTAssertEqual(third.1, d(20))
+    }
+
     func testQuickAddSummaryUsesSingularForOneDay() {
         let savedLang = LanguageManager.shared.currentLanguage
         defer { LanguageManager.shared.currentLanguage = savedLang }

@@ -334,6 +334,8 @@ struct LeaveHistoryView: View {
             HStack {
                 Label(Strings.statsByKindTitle, systemImage: "chart.bar.doc.horizontal")
                     .font(.body.weight(.semibold))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.5)
                 Spacer()
                 Image(systemName: "chevron.forward")
                     .font(.body)
@@ -504,10 +506,14 @@ struct StatCard: View {
         VStack(spacing: 4) {
             Text(title)
                 .font(.body)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)  // 가장 큰 글자에서 '사용…' 으로 잘리지 않게
                 .foregroundStyle(AppTheme.Colors.inkSoft)
 
             Text(value)
                 .font(.title3.bold())
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .foregroundStyle(color)
                 .leeoRolling(value)
 
@@ -516,6 +522,7 @@ struct StatCard: View {
                 .foregroundStyle(AppTheme.Colors.inkSoft)
                 .leeoRolling(count)
         }
+        .fixedSize(horizontal: false, vertical: true)  // 높이에 눌려 글자가 더 줄지 않게, 폭이 모자랄 때만 줄인다
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
         .background(Color(.systemBackground))
@@ -646,6 +653,8 @@ struct StatusBadge: View {
     var body: some View {
         Text(Strings.leaveStatusName(status))
             .font(.body.weight(.medium))
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)  // 'Plann-ed' 로 꺾이지 않게
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
             .background(color.opacity(0.2))
