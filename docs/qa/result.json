@@ -1,19 +1,20 @@
 {
   "date": "2027-01-02",
-  "commit": "bdda9a3",
+  "commit": "f267eb6",
   "verdict": "needs-human",
-  "passed": 54,
+  "passed": 56,
   "failed": 1,
   "bugs": [
     {
-      "id": "QA-6",
-      "title": "글자를 가장 크게 쓰면 휴가 넣기 달력의 영어 요일 이름이 M… T… W… T… 로 잘린다",
+      "id": "QA-7",
+      "title": "글자를 크게 쓰면 캘린더 탭의 영어 요일 이름이 잘린다(가장 큰 글자에서 S… … T… … T… Fri S…)",
       "severity": "low",
       "locale": "en-US",
-      "test": "GoldweekUITests/QADeepTests/testLargestText_addSheet_weekdayNamesAreReadable"
+      "test": "GoldweekUITests/QAExplore/testExplore"
     }
   ],
   "notChecked": [
+    "이번은 좁힌 재검사라 새 시험 쓰기와 새 문제 찾기는 다음 정기 검사로 미뤘다",
     "다국어 나머지 23개 언어(de, es, fr, it, ja, pt-BR, zh-Hans, zh-Hant, ru, id, nl, sv, nb, da, fi, pl, cs, el, tr, th, vi, en-GB, ar) — 이번 실행 범위 밖",
     "현황 제안 카드 — 앱을 지우고 다시 깔아도 이 기기에서는 카드가 안 떠서 눌러 보지 못했다",
     "한 해 휴가 플랜 내용 — Plus 결제가 있어야 열려서 못 봤다",
@@ -25,21 +26,15 @@
     "Siri 와 단축어",
     "iPad · visionOS · macOS 판",
     "캘린더 앱과 주고받기 — 보내기는 결제가 있어야 켜지고, 가져오기는 실제 일정이 필요해 못 봤다",
-    "이월이 다음 해 숫자에 반영되는지 · 교대 근무표 바꾸기 · 휴가 못 쓰는 기간을 추천이 피하는지 · 종류 색 바꾸기 · 시간 단위 휴가"
+    "이월이 다음 해 숫자에 반영되는지 · 교대 근무표 바꾸기 · 휴가 못 쓰는 기간을 추천이 피하는지 · 종류 색 바꾸기 · 시간 단위 휴가",
+    "새로 깐 앱에서 저절로 뜨는 '새로운 기능' 안내 — 안내가 안 떠서 말풍선이 가리는지 보지 못했다(도움말에서 직접 여는 것은 열린다)"
   ],
   "suspects": [
     {
-      "id": "QA-S10",
-      "title": "주말에 휴가 넣기를 열면 어제부터 골라져 있어, 1월 15일을 한 번 누르면 하루가 아니라 1월 1일부터 연차 10일이 잡히고 저장도 켜진다",
-      "severity": "medium",
-      "locale": "ko, en-US",
-      "test": ""
-    },
-    {
-      "id": "QA-S11",
-      "title": "가장 큰 글자에서 다른 화면도 잘린다: 내역의 사용 완료 · Totals by leave type, 현황의 더 보기(점 하나만 보임), 설정의 나라 이름",
+      "id": "QA-S14",
+      "title": "가장 큰 글자의 내역에서는 위쪽 카드가 화면을 거의 다 차지하고 카드를 잡고 밀면 움직이지 않아, 목록은 아래 한 건 남짓만 보인다",
       "severity": "low",
-      "locale": "ko, en-US",
+      "locale": "en-US",
       "test": ""
     },
     {
@@ -76,6 +71,13 @@
       "severity": "low",
       "locale": "en-US",
       "test": ""
+    },
+    {
+      "id": "QA-S15",
+      "title": "휴가 넣기를 처음 열면 금색 날이 보이지만 무슨 뜻인지 적은 안내는 날짜를 한 번 눌러야 나온다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": ""
     }
   ],
   "device": "iPhone 16 Plus 시뮬레이터 (iOS 27.0)",
@@ -85,9 +87,9 @@
   ],
   "failures": [
     {
-      "feature": "가장 큰 글자에서 요일 이름 읽기",
-      "what": "휴가 넣기 달력을 가장 큰 글자로 여니 화요일과 목요일이 똑같이 T… 로 나왔다",
-      "test": "GoldweekUITests/QADeepTests/testLargestText_addSheet_weekdayNamesAreReadable",
+      "feature": "가장 큰 글자에서 캘린더 탭 요일 읽기",
+      "what": "캘린더 탭을 가장 큰 글자로 여니 요일이 S… … T… … T… Fri S… 로 잘려 구별할 수 없다",
+      "test": "GoldweekUITests/QAExplore/testExplore",
       "locale": "en-US"
     }
   ],
@@ -127,8 +129,8 @@
     {
       "area": "버튼",
       "feature": "새로운 기능 안내",
-      "what": "시트 위를 다른 말풍선이 가리지 않았다",
-      "result": "pass",
+      "what": "앱을 지우고 다시 돌려도 안내가 안 떠서, 말풍선이 가리는지 보지 못했다",
+      "result": "skip",
       "locale": "en-US",
       "test": "GoldweekUITests/QAFirstRunTests/testWhatsNew_isNotCoveredByTip"
     },
@@ -199,7 +201,7 @@
     {
       "area": "저장",
       "feature": "나라 바꾸기",
-      "what": "미국에서 일본으로 바꾸니 공휴일 목록이 바뀌고 다시 켜도 일본이었다",
+      "what": "미국에서 일본으로 바꾸니 공휴일 목록이 바뀌고 다시 켜도 일본이었다(시험이 뒤로 단추를 한 번 더 누르던 것을 고쳐 다시 돌림)",
       "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QACoreTests/testCountry_change_swapsHolidays_andSurvivesRelaunch"
@@ -415,7 +417,7 @@
     {
       "area": "버튼",
       "feature": "현황 제안 카드",
-      "what": "이 기기에서는 제안 카드가 안 떠서 눌러 보지 못했다",
+      "what": "앱을 지우고 다시 돌려도 시험하는 동안 제안 카드가 안 떠서 눌러 보지 못했다",
       "result": "skip",
       "locale": "",
       "test": "GoldweekUITests/QAButtonTests/testHomeOfferCard_buttonsRespond"
@@ -591,10 +593,34 @@
     {
       "area": "버튼",
       "feature": "가장 큰 글자에서 요일 이름 읽기",
-      "what": "휴가 넣기 달력을 가장 큰 글자로 여니 화요일과 목요일이 똑같이 T… 로 나왔다",
-      "result": "fail",
+      "what": "지난번 실패. 이번에는 가장 큰 글자에서도 휴가 넣기 달력의 요일 이름이 Sun ~ Sat 로 모두 읽혔다",
+      "result": "pass",
       "locale": "en-US",
       "test": "GoldweekUITests/QADeepTests/testLargestText_addSheet_weekdayNamesAreReadable"
+    },
+    {
+      "area": "버튼",
+      "feature": "가장 큰 글자에서 캘린더 탭 요일 읽기",
+      "what": "캘린더 탭을 가장 큰 글자로 여니 요일이 S… … T… … T… Fri S… 로 잘려 구별할 수 없다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAExplore/testExplore"
+    },
+    {
+      "area": "버튼",
+      "feature": "가장 큰 글자에서 내역의 사용 · 예정 카드",
+      "what": "날 수와 건수가 크게 잘 보이고 글자가 잘리지 않았다(화면으로 확인)",
+      "result": "pass",
+      "locale": "ko, en-US",
+      "test": "GoldweekUITests/QAExplore/testExplore"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "휴가 넣기의 날짜 고르기",
+      "what": "토요일인 오늘 열어 1월 15일을 한 번 누르니 그날 하루만, 1월 18일을 더 누르니 그날까지 골라졌다(화면으로 확인)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "GoldweekUITests/QAExplore/testExplore"
     }
   ]
 }

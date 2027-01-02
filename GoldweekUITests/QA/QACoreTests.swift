@@ -390,8 +390,11 @@ final class QACoreTests: QATestCase {
         // 설정 첫 화면으로 돌아간다(몇 단계인지는 화면에 맡긴다).
         goTab(0); goTab(2)
         var guardCount = 0
-        while app.navigationBars.buttons["BackButton"].exists && guardCount < 4 {
-            app.navigationBars.buttons["BackButton"].tap(); guardCount += 1
+        // 화면이 넘어가는 동안에는 사라질 뒤로 단추가 아직 잡힌다 — 넘어간 뒤에 보고, 설정 첫 화면이면 멈춘다.
+        while !app.navigationBars["Settings"].exists && guardCount < 4 {
+            let back = app.navigationBars.buttons["BackButton"]
+            if back.exists && back.isHittable { back.tap() }
+            sleep(1); guardCount += 1
         }
         let row = app.buttons.matching(label(contains: "Country & Language")).firstMatch
         XCTAssertTrue(scrollTo(row))
