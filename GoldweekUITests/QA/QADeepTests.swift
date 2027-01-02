@@ -59,6 +59,57 @@ final class QADeepTests: QATestCase {
         XCTAssertGreaterThan(largest, 0.15, "가장 큰 글자에서 화요일과 목요일이 똑같이 T… 로 보인다")
     }
 
+    /// 가장 큰 글자에서도 캘린더 탭의 요일 이름이 잘리지 않고 구별된다(2027-01-02 에 "S… … T… … T… Fri S…" 로 나오던 것을 지킨다).
+    /// ① 잘린 글은 자리의 가로세로 비가 보통 크기보다 훨씬 좁아진다 ② 화 · 목, 토 · 일은 잘리면 그림이 같아진다 — 둘 다 본다.
+    @MainActor
+    func testLargestText_calendarTab_weekdayNamesAreReadable() throws {
+        let days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+        func measure(_ size: String) -> (ratio: [String: CGFloat], tueThu: Double, satSun: Double) {
+            // 켠 뒤 몇 초 있으면 앱이 스스로 창(베타 초대)을 띄워 달력을 덮기도 한다 — 덮였으면 다시 켜서 잰다.
+            for _ in 0..<3 {
+                app = qaLaunchDemo(.en, tab: 1, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(size)"])
+                XCTAssertTrue(app.staticTexts["Jun 2026"].waitForExistence(timeout: 20), "캘린더가 떠야 한다")
+                usleep(700_000)
+                // 아래 추천 카드에도 요일이 있다 — 맨 위 달력 것은 가장 위에 있는 것이다.
+                let texts = app.staticTexts.matching(NSPredicate(format: "label IN %@", days)).allElementsBoundByIndex.map { ($0.label, $0.frame) }
+                let screen = XCUIScreen.main.screenshot()
+                let covered = !app.tabBars.firstMatch.isHittable
+                let top = texts.map(\.1.midY).min() ?? 0
+                let row = Dictionary(texts.filter { $0.1.midY - top < 15 }, uniquingKeysWith: { a, _ in a })
+                if covered { app.terminate(); continue }
+                let kept = XCTAttachment(screenshot: screen)
+                kept.name = "calendar-weekdays-\(size)"; kept.lifetime = .keepAlways
+                add(kept)
+                XCTAssertEqual(row.count, 7, "\(size): 요일 일곱 개가 한 줄에 있어야 한다: \(row)")
+                let shot = screen.image.cgImage!
+                let scale = CGFloat(shot.width) / app.windows.firstMatch.frame.width
+                func word(_ d: String) -> CGImage {
+                    let f = row[d]!
+                    let c = shot.cropping(to: CGRect(x: f.minX * scale, y: f.minY * scale, width: f.width * scale, height: f.height * scale))!
+                    return c.cropping(to: inkBounds(c))!
+                }
+                let r = (row.mapValues { $0.width / $0.height }, difference(word("Tue"), word("Thu")), difference(word("Sat"), word("Sun")))
+                print("QA| 캘린더 요일 \(size): 비 \(days.map { String(format: "%@ %.2f", $0, r.0[$0]!) }) 화목 \(r.1) 토일 \(r.2)")
+                app.terminate()
+                return r
+            }
+            XCTFail("\(size): 세 번 켜도 다른 창이 달력을 덮는다")
+            return ([:], 0, 0)
+        }
+        let normal = measure("L")
+        XCTAssertGreaterThan(normal.tueThu, 0.15, "보통 크기에서는 Tue 와 Thu 가 달라 보여야 한다(재는 법 확인)")
+        XCTAssertGreaterThan(normal.satSun, 0.15, "보통 크기에서는 Sat 와 Sun 이 달라 보여야 한다(재는 법 확인)")
+        continueAfterFailure = true
+        for size in ["AccessibilityXL", "AccessibilityXXL", "AccessibilityXXXL"] {
+            let big = measure(size)
+            for d in days {
+                XCTAssertGreaterThan(big.ratio[d] ?? 0, (normal.ratio[d] ?? 9) * 0.85, "\(size): \(d) 가 잘렸다")
+            }
+            XCTAssertGreaterThan(big.tueThu, 0.15, "\(size): 화요일과 목요일이 똑같이 보인다")
+            XCTAssertGreaterThan(big.satSun, 0.15, "\(size): 토요일과 일요일이 똑같이 보인다")
+        }
+    }
+
     /// 맨 아래 글자 줄 하나. 아래에서 위로 훑어 글자를 만난 뒤, 빈 줄이 gap 만큼 이어지면 거기서 끊는다.
     private func lowestLine(_ i: CGImage, gap: Int) -> CGRect {
         let w = i.width, h = i.height
@@ -120,6 +171,7 @@ final class QADeepTests: QATestCase {
     @MainActor
     func testCulturalFestival_on_survivesRelaunch() throws {
         app = qaLaunchDemo(.en)
+        showAllFeatures()   // 새로 깐 앱은 이 줄을 '모든 기능 보기' 뒤에 둔다 — 앞 시험이 꺼내 둔 것에 기대지 않는다
         openSettingsRow("Country & Language")
         let sw = app.switches.matching(NSPredicate(format: "label BEGINSWITH 'Hindu'")).firstMatch
         reveal(sw)
@@ -139,6 +191,7 @@ final class QADeepTests: QATestCase {
     func testBlackoutDates_add_survivesRelaunch() throws {
         app = qaLaunchDemo(.en)
         func open() {
+            showAllFeatures()   // 새로 깐 앱은 이 줄을 '모든 기능 보기' 뒤에 둔다 — 앞 시험이 꺼내 둔 것에 기대지 않는다
             openSettingsRow("Annual Leave Settings")
             let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Blackout dates'")).firstMatch   // 넣고 나면 뒤에 개수가 붙는다
             XCTAssertTrue(app.navigationBars["Annual Leave Settings"].waitForExistence(timeout: 5))
@@ -159,6 +212,7 @@ final class QADeepTests: QATestCase {
     @MainActor
     func testNewLeaveType_survivesRelaunch_andIsSelectable() throws {
         app = qaLaunchDemo(.en)
+        showAllFeatures()   // 새로 깐 앱은 이 줄을 '모든 기능 보기' 뒤에 둔다 — 앞 시험이 꺼내 둔 것에 기대지 않는다
         openSettingsRow("Annual Leave Settings")
         let types = app.buttons["Leave Types & Colors"]
         XCTAssertTrue(app.navigationBars["Annual Leave Settings"].waitForExistence(timeout: 5))
@@ -218,6 +272,7 @@ final class QADeepTests: QATestCase {
     @MainActor
     func testCarryOver_setting_survivesRelaunch() throws {
         app = qaLaunchDemo(.en)
+        showAllFeatures()   // 새로 깐 앱은 이 줄을 '모든 기능 보기' 뒤에 둔다 — 앞 시험이 꺼내 둔 것에 기대지 않는다
         openSettingsRow("Annual Leave Settings")
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Carry Over Unused Leave'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
