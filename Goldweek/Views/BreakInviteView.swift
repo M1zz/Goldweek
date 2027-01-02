@@ -155,8 +155,11 @@ struct BreakInviteView: View {
                     } label: {
                         Text(verbatim: calendar.shortStandaloneWeekdaySymbols[weekday - 1])
                             .font(.body.weight(.semibold))
+                            // 앱의 `weekdayLabel()` 과 같은 규칙 — 앱 클립에는 그 파일이 없어 여기 적는다
                             .lineLimit(1)
-                            .minimumScaleFactor(0.6)
+                            .minimumScaleFactor(0.4)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .padding(.horizontal, 1)
                             .frame(maxWidth: .infinity, minHeight: 40)
                             .foregroundStyle(isOn ? Self.navy : .secondary)
                             .background(isOn ? Self.gold.opacity(0.85) : Color.secondary.opacity(0.12), in: .rect(cornerRadius: 10))

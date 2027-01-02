@@ -103,6 +103,15 @@ extension View {
     func cellLabel(minScale: CGFloat = 0.7) -> some View {
         modifier(CellLabel(minScale: minScale))
     }
+
+    /// 일곱 칸으로 나눈 줄의 요일 이름. 칸은 넓힐 수 없으니 한 줄에 맞춰 줄이고(아랍어 요일은 두 줄로 꺾였다)
+    /// 글자도 여기까지만 키운다 — 더 키우면 화 · 목이 똑같이 'T…' 가 되고 요일마다 크기가 달라진다.
+    func weekdayLabel() -> some View {
+        lineLimit(1)
+            .minimumScaleFactor(0.4)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .padding(.horizontal, 1)
+    }
 }
 
 // MARK: - VoiceOver Label Builders
