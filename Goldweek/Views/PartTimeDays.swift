@@ -40,8 +40,7 @@ struct PartTimeDaysPicker: View {
                     } label: {
                         Text(Strings.weekdays[day - 1])
                             .font(.body.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.6)
+                            .weekdayLabel()
                             .frame(maxWidth: .infinity, minHeight: 36)
                             .background(isOn ? AppTheme.Colors.brand : Color(.systemGray5))
                             .foregroundStyle(isOn ? .white : .primary)
