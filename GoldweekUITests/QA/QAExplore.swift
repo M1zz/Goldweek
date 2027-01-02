@@ -72,6 +72,12 @@ final class QAExplore: XCTestCase {
                 tap(b.exists ? b : nil, cmd)
             case "up": app.swipeUp(velocity: .slow)
             case "down": app.swipeDown(velocity: .slow)
+            case "drag":   // drag <x1> <y1> <x2> <y2> (0~1) — 민 자리를 정해서 천천히 끈다
+                let a = arg.split(separator: " ").compactMap { Double($0) }
+                if a.count == 4 {
+                    app.coordinate(withNormalizedOffset: CGVector(dx: a[0], dy: a[1]))
+                        .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: a[2], dy: a[3])))
+                }
             case "left": app.swipeLeft()
             case "right": app.swipeRight()
             case "dump": print(qaDump(app, arg))

@@ -85,6 +85,10 @@ final class QAReleaseTests: QATestCase {
         app = qaLaunchDemo(.en)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
         app.buttons["Register Leave"].tap()
+        // 안내는 시작일을 누른 뒤에 나온다("Tap an end date to make a range. Gold days …").
+        let start = app.buttons["Tuesday, June 23, 2026"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
         XCTAssertTrue(app.staticTexts.matching(label(contains: "Gold days")).firstMatch.waitForExistence(timeout: 5), "안내가 금색 날을 말한다")
         sleep(2)
         let day = app.buttons["Monday, June 22, 2026"]

@@ -36,12 +36,17 @@ final class QADeepTests: QATestCase {
             qaShot(app, "weekday-names-\(size)")
             let shot = XCUIScreen.main.screenshot().image.cgImage!
             let scale = CGFloat(shot.width) / app.windows.firstMatch.frame.width
-            // 요일 줄은 날짜 첫 줄 바로 위에 있다. 글자가 있는 만큼만 잘라 견준다.
+            // 요일 줄은 날짜 첫 줄 바로 위에 있다. 그 위의 달 이름이 섞이지 않게, 날짜 칸에서 가장 가까운 글자 줄 하나만 잘라 견준다.
             func header(_ day: XCUIElement) -> CGImage {
                 let f = day.frame
-                let cell = shot.cropping(to: CGRect(x: f.minX * scale, y: (f.minY - 52) * scale, width: f.width * scale, height: 46 * scale))!
-                add(XCTAttachment(image: UIImage(cgImage: cell)))
-                return cell.cropping(to: inkBounds(cell))!
+                let above = shot.cropping(to: CGRect(x: f.minX * scale, y: (f.minY - 70) * scale, width: f.width * scale, height: 68 * scale))!
+                let word = above.cropping(to: lowestLine(above, gap: Int(4 * scale)))!
+                let cut = word.cropping(to: inkBounds(word))!
+                let kept = XCTAttachment(image: UIImage(cgImage: cut))
+                kept.name = "weekday-cut-\(size)-\(day.label.prefix(3))"
+                kept.lifetime = .keepAlways
+                add(kept)
+                return cut
             }
             let d = difference(header(tue), header(thu))
             print("QA| \(size): 화 · 목 요일 이름이 다른 정도 \(d)")
@@ -52,6 +57,24 @@ final class QADeepTests: QATestCase {
         let largest = measure("AccessibilityXXXL")
         XCTAssertGreaterThan(normal, 0.15, "보통 크기에서는 Tue 와 Thu 가 달라 보여야 한다(재는 법 확인)")
         XCTAssertGreaterThan(largest, 0.15, "가장 큰 글자에서 화요일과 목요일이 똑같이 T… 로 보인다")
+    }
+
+    /// 맨 아래 글자 줄 하나. 아래에서 위로 훑어 글자를 만난 뒤, 빈 줄이 gap 만큼 이어지면 거기서 끊는다.
+    private func lowestLine(_ i: CGImage, gap: Int) -> CGRect {
+        let w = i.width, h = i.height
+        var p = [UInt8](repeating: 0, count: w * h)
+        let c = CGContext(data: &p, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
+                          space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)!
+        c.draw(i, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var top: Int?, bottom: Int?
+        for y in stride(from: h - 1, through: 0, by: -1) {
+            if p[(y * w)..<((y + 1) * w)].contains(where: { $0 < 190 }) {
+                if bottom == nil { bottom = y }
+                top = y
+            } else if let t = top, t - y >= gap { break }
+        }
+        guard let top, let bottom else { return CGRect(x: 0, y: 0, width: w, height: h) }
+        return CGRect(x: 0, y: top, width: w, height: bottom - top + 1)
     }
 
     /// 글자(바탕보다 어두운 점)가 있는 네모.
@@ -255,7 +278,8 @@ final class QADeepTests: QATestCase {
         XCTAssertTrue(day.waitForExistence(timeout: 5))
         day.tap()
         sleep(1)
-        if app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 day of leave'")).firstMatch.exists == false { day.tap(); sleep(1) }
+        // 첫 누름이 늘 새 시작일이다 — 한 번 누르면 그 날 하루만 골라져야 한다.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 day of leave'")).firstMatch.waitForExistence(timeout: 3), "한 번 누르면 하루만 골라져야 한다")
         app.buttons["Save"].tap()
         dismissInterruptions()
         XCTAssertTrue(app.staticTexts["0 of 20 days used, 19 remaining"].waitForExistence(timeout: 5), "하루를 넣었으면 19일이 남아야 한다")

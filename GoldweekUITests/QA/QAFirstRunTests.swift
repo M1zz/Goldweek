@@ -157,8 +157,8 @@ final class QAFirstRunTests: QATestCase {
         XCTAssertTrue(day.waitForExistence(timeout: 5), "다음 달 날짜가 보여야 한다")
         day.tap()
         sleep(1)
-        // 첫날이 미리 골라져 있어 첫 누름은 '끝나는 날' 이 된다 — 한 번 더 눌러 그 날 하루만 고른다.
-        if !app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '연차 1일'")).firstMatch.exists { day.tap(); sleep(1) }
+        // 첫 누름이 늘 새 시작일이다 — 한 번 누르면 그 날 하루만 골라져야 한다.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '연차 1일'")).firstMatch.waitForExistence(timeout: 3), "한 번 누르면 하루만 골라져야 한다")
         XCTAssertTrue(save.isEnabled, "하루를 골랐으면 저장할 수 있어야 한다")
         qaShot(app, "first-card-picked")
         save.tap()

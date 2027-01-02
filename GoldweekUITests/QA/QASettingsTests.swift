@@ -74,6 +74,7 @@ final class QASettingsTests: QATestCase {
         app.buttons["Register Leave"].tap()
         let end = app.buttons["Friday, June 26, 2026"]
         XCTAssertTrue(end.waitForExistence(timeout: 5))
+        app.buttons["Thursday, June 18, 2026"].tap()   // 첫 누름은 늘 새 시작일, 한 번 더 누르면 그날까지
         end.tap()
         // 6/18(목)~6/26(금): 19 공휴일 · 20~21 주말 · 26 금요일을 빼면 18, 22, 23, 24, 25 = 5일
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '5 days of leave'")).firstMatch.waitForExistence(timeout: 4),
